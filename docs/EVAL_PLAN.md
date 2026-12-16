@@ -1,6 +1,6 @@
 # Evaluation plan, version 1
 
-Status: DRAFT
+Status: APPROVED
 
 Written before any model was trained on HAM10000. Once approved it is tagged `eval-plan-v1`, and
 the code refuses to open the test set if this file changes after the tag.

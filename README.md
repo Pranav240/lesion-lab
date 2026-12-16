@@ -10,7 +10,7 @@ Testing honestly how well a small neural network recognises melanoma in dermatos
 | Part | State |
 |---|---|
 | Data checks, lesion-grouped splits, metrics, training code, tests | Built |
-| Evaluation plan | [Draft, awaiting approval](docs/EVAL_PLAN.md) |
+| Evaluation plan | [Approved and locked on 16 December 2026](docs/EVAL_PLAN.md), before any training |
 | Model results | None yet. No model has been trained |
 | MySQL, Airflow, chat assistant, Neo4j, Azure comparisons | Planned, not built |
 
