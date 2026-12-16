@@ -40,6 +40,13 @@ def cmd_prepare(args: argparse.Namespace) -> None:
     print(f"wrote {out}")
 
 
+def cmd_overview(args: argparse.Namespace) -> None:
+    from lesionlab.evaluate.plots import dataset_overview
+
+    meta = load_ham(args.data / "raw")
+    print(dataset_overview(meta, REPO_ROOT / "results" / "eda" / "dataset_overview.png"))
+
+
 def cmd_split(args: argparse.Namespace) -> None:
     meta = load_ham(args.data / "raw")
     merged = REPO_ROOT / "splits" / "merged_lesions.csv"
@@ -65,16 +72,39 @@ def cmd_train(args: argparse.Namespace) -> None:
             run_fold(arm, k, meta, images, args.runs, workers=args.workers)
 
 
-def cmd_report(args: argparse.Namespace) -> None:
-    from lesionlab.evaluate import report
-    from lesionlab.evaluate.analysis import load_cv
+def cmd_time(args: argparse.Namespace) -> None:
+    """Measure speed only. No loss or score is printed, so this cannot leak a result."""
+    import tempfile
+
+    from lesionlab.data.images import open_cache
+    from lesionlab.train.loop import Recipe, run_fold
 
     meta = ham_with_folds(args.data)
-    scored, rules = {}, {}
+    images = open_cache(args.data / "cache" / "ham_256.npy", meta["image_id"].tolist())
+    recipe, quick = Recipe(), Recipe(learning_rates=(3e-4,), max_epochs=2)
+    total = 0.0
+    for arm in args.arms:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = run_fold(arm, 0, meta, images, Path(tmp), quick, workers=args.workers)
+            seconds = pd.read_csv(folder / "history.csv")["seconds"].iloc[-1]
+        longest = seconds * recipe.max_epochs * len(recipe.learning_rates) * N_FOLDS / 3600
+        total += longest
+        print(f"{arm}: {seconds:.0f} s per epoch, at most {longest:.1f} h for all folds")
+    print(f"total: at most {total:.1f} h; early stopping usually makes it shorter")
+
+
+def cmd_report(args: argparse.Namespace) -> None:
+    from lesionlab.evaluate import report
+    from lesionlab.evaluate.analysis import fold_row, load_cv
+
+    meta = ham_with_folds(args.data)
+    scored, per_fold = {}, []
     for arm in (a for a in ARMS if (args.runs / a).exists()):
-        scored[arm], fold_rules, _ = load_cv(args.runs / arm, meta)
-        rules[arm] = [{"temperature": r.temperature, "cutoff": r.cutoff} for r in fold_rules]
-    report.write(scored, args.out, {"rules": rules})
+        scored[arm], rules, folds = load_cv(args.runs / arm, meta)
+        per_fold += [fold_row(k, *pair) for k, pair in enumerate(zip(folds, rules, strict=True))]
+    if not scored:
+        raise SystemExit(f"no finished runs in {args.runs}")
+    report.write(scored, args.out, {"per_fold": per_fold})
     print((args.out / "tables.md").read_text(encoding="utf-8"))
 
 
@@ -97,6 +127,9 @@ def parser() -> argparse.ArgumentParser:
     s = sub.add_parser("prepare", help="resize all training images once")
     s.set_defaults(run=cmd_prepare)
 
+    s = sub.add_parser("overview", help="draw the dataset figure")
+    s.set_defaults(run=cmd_overview)
+
     s = sub.add_parser("split", help="write the lesion-grouped folds")
     s.set_defaults(run=cmd_split)
 
@@ -106,6 +139,11 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--runs", type=Path, default=Path("runs"))
     s.add_argument("--workers", type=int, default=2)
     s.set_defaults(run=cmd_train)
+
+    s = sub.add_parser("time", help="measure training speed without showing any score")
+    s.add_argument("--arms", nargs="+", choices=list(ARMS), default=list(ARMS))
+    s.add_argument("--workers", type=int, default=2)
+    s.set_defaults(run=cmd_time)
 
     s = sub.add_parser("report", help="cross-validation tables and figures from saved logits")
     s.add_argument("--runs", type=Path, default=Path("runs"))

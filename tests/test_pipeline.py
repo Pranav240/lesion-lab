@@ -22,7 +22,7 @@ from lesionlab.data.images import (
 )
 from lesionlab.data.splits import assign_folds
 from lesionlab.evaluate import report
-from lesionlab.evaluate.analysis import compare, load_cv
+from lesionlab.evaluate.analysis import compare, fold_row, load_cv
 from lesionlab.train.loop import Recipe, run_fold
 
 COLOURS = np.array(
@@ -117,6 +117,11 @@ def test_it_learns_an_easy_problem_and_writes_a_report(world, runs, tmp_path):
     assert (scored.pred == scored.y).mean() > 0.8
     assert len(rules) == len(folds) == N_FOLDS
     np.testing.assert_allclose(scored.prob.sum(1), 1)
+
+    per_fold = [fold_row(k, f, r) for k, (f, r) in enumerate(zip(folds, rules, strict=True))]
+    assert sum(row["melanomas"] for row in per_fold) == 20
+    hits = sum(row["melanomas"] * row["melanoma_recall_at_cutoff"] for row in per_fold)
+    assert hits == pytest.approx((scored.flagged & (scored.y == MEL)).sum())
 
     result = report.write({"baseline_cnn": scored}, tmp_path, {}, n_resamples=50)
     saved = json.loads((tmp_path / "metrics.json").read_text(encoding="utf-8"))

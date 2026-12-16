@@ -173,6 +173,23 @@ def summarise(s: Scored, n_resamples: int | None = None) -> dict:
     }
 
 
+def fold_row(k: int, s: Scored, rule: FoldRule) -> dict:
+    """One outer fold on its own, to show how much results move between training runs."""
+    mel = s.y == MEL
+    recall, specificity = recall_specificity(s.flagged, mel)
+    return {
+        "arm": s.arm,
+        "fold": k,
+        "melanomas": int(mel.sum()),
+        "melanoma_recall_at_cutoff": recall,
+        "specificity_at_cutoff": specificity,
+        "melanoma_auroc": melanoma_ranking(s.y, s.prob)["auroc"],
+        "balanced_accuracy": balanced_accuracy(s.y, s.pred),
+        "temperature": rule.temperature,
+        "cutoff": rule.cutoff,
+    }
+
+
 def slices(s: Scored) -> list[dict]:
     """Where the model works less well. Small groups are listed with their size, not hidden."""
     d = s.lesions
