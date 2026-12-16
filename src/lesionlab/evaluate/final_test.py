@@ -1,0 +1,60 @@
+"""Score the locked ISIC 2018 Task 3 test set with the five models of every arm."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pandas as pd
+import torch
+
+from lesionlab.config import N_FOLDS
+from lesionlab.data.images import TEST_ZIPS, build_cache, eval_transform, index_zips, open_cache
+from lesionlab.data.metadata import TEST_FILE, load
+from lesionlab.evaluate import report
+from lesionlab.evaluate.analysis import ensemble, load_cv, score
+from lesionlab.evaluate.testlock import open_test_set
+from lesionlab.models.nets import ARMS, build
+from lesionlab.train.loop import LOGIT_COLUMNS
+
+
+@torch.inference_mode()
+def _logits(net: torch.nn.Module, images, size: int, device: torch.device) -> torch.Tensor:
+    transform, out = eval_transform(size), []
+    for start in range(0, len(images), 32):
+        batch = torch.from_numpy(images[start : start + 32].copy()).permute(0, 3, 1, 2)
+        out.append(net(transform(batch).to(device)).float().cpu())
+    return torch.cat(out)
+
+
+def run(repo: Path, data: Path, runs: Path, ham: pd.DataFrame, reason: str | None = None) -> dict:
+    entry = open_test_set(repo, reason)
+    raw = data / "raw"
+    meta = load(raw / TEST_FILE)
+    # ISIC_0035068 has a label but no image in the archive, so it cannot be scored.
+    zips = [raw / z for z in TEST_ZIPS]
+    available = meta["image_id"].isin(index_zips(zips))
+    dropped = meta.loc[~available, "image_id"].tolist()
+    meta = meta[available].reset_index(drop=True)
+    cache = data / "cache" / "test_256.npy"
+    if not cache.exists():
+        build_cache(zips, meta["image_id"].tolist(), cache)
+    images = open_cache(cache, meta["image_id"].tolist())
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    out = repo / "results" / "final_test"
+    scored = {}
+    for arm in ARMS:
+        _, rules, _ = load_cv(runs / arm, ham)
+        parts, saved = [], []
+        for k in range(N_FOLDS):
+            net = build(arm, download=False).to(device).eval()
+            state = torch.load(runs / arm / f"fold{k}" / "model.pt", weights_only=True)
+            net.load_state_dict(state)
+            logits = _logits(net, images, ARMS[arm].image_size, device).numpy()
+            frame = pd.DataFrame(logits, columns=LOGIT_COLUMNS)
+            saved.append(frame.assign(image_id=meta["image_id"], fold=k))
+            frame = pd.concat([frame, meta[["image_id", "lesion_id", "label"]]], axis=1)
+            parts.append(score(arm, frame, rules[k], meta))
+        scored[arm] = ensemble(parts, rules)
+        pd.concat(saved).to_csv(out / f"logits_{arm}.csv", index=False, float_format="%.6g")
+    return report.write(scored, out, {"ledger": entry, "images_without_file": dropped})
