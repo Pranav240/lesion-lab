@@ -18,13 +18,15 @@ from lesionlab.data.images import eval_transform
 
 
 @torch.inference_mode()
-def embed(images: np.ndarray, batch: int = 64, net: nn.Module | None = None) -> np.ndarray:
+def embed(
+    images: np.ndarray, batch: int = 64, net: nn.Module | None = None, size: int = 112
+) -> np.ndarray:
     """Unit-length feature vector per image, the same for any flip or quarter turn."""
     if net is None:
         net = resnet18(weights=ResNet18_Weights.IMAGENET1K_V1)
         net.fc = nn.Identity()
     net.eval()
-    transform, out = eval_transform(224), []
+    transform, out = eval_transform(size), []
     for start in range(0, len(images), batch):
         x = torch.from_numpy(np.array(images[start : start + batch])).permute(0, 3, 1, 2)
         x = transform(x)
