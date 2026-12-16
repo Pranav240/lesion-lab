@@ -132,7 +132,7 @@ of lesions and find no melanoma.
   is shown as well, to give a sense of that.
 
 What the data can show, from a simulation at 60% recall: cross-validation (612 melanoma lesions) has
-68–90% power for a 5-point gap and at least 94% for 7 points. The test set (108) reaches only 54–80%
+69–90% power for a 5-point gap and at least 94% for 7 points. The test set (108) reaches only 53–79%
 for 10 points. So **models are compared in cross-validation**, and the test set checks whether the
 result holds on new data.
 
