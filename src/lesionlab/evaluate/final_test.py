@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
 
 import pandas as pd
@@ -26,7 +27,27 @@ def _logits(net: torch.nn.Module, images, size: int, device: torch.device) -> to
     return torch.cat(out)
 
 
-def run(repo: Path, data: Path, runs: Path, ham: pd.DataFrame, reason: str | None = None) -> dict:
+def check_inputs(data: Path, runs: Path, arms: Sequence[str]) -> None:
+    """Find missing files before the test set is opened, so a typo cannot use up the one look."""
+    needed = [data / "raw" / name for name in (TEST_FILE, *TEST_ZIPS)]
+    for arm in arms:
+        for k in range(N_FOLDS):
+            needed += [runs / arm / f"fold{k}" / f for f in ("model.pt", "logits.csv", "run.json")]
+    missing = [str(p) for p in needed if not p.exists()]
+    if missing:
+        raise FileNotFoundError(f"{len(missing)} files missing, e.g. {missing[0]}")
+
+
+def run(
+    repo: Path,
+    data: Path,
+    runs: Path,
+    ham: pd.DataFrame,
+    reason: str | None = None,
+    arms: Sequence[str] = tuple(ARMS),
+    n_resamples: int | None = None,
+) -> dict:
+    check_inputs(data, runs, arms)
     entry = open_test_set(repo, reason)
     raw = data / "raw"
     meta = load(raw / TEST_FILE)
@@ -43,7 +64,7 @@ def run(repo: Path, data: Path, runs: Path, ham: pd.DataFrame, reason: str | Non
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     out = repo / "results" / "final_test"
     scored = {}
-    for arm in ARMS:
+    for arm in arms:
         _, rules, _ = load_cv(runs / arm, ham)
         parts, saved = [], []
         for k in range(N_FOLDS):
@@ -57,4 +78,5 @@ def run(repo: Path, data: Path, runs: Path, ham: pd.DataFrame, reason: str | Non
             parts.append(score(arm, frame, rules[k], meta))
         scored[arm] = ensemble(parts, rules)
         pd.concat(saved).to_csv(out / f"logits_{arm}.csv", index=False, float_format="%.6g")
-    return report.write(scored, out, {"ledger": entry, "images_without_file": dropped})
+    extra = {"ledger": entry, "images_without_file": dropped}
+    return report.write(scored, out, extra, n_resamples)

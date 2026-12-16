@@ -2,6 +2,8 @@
 
 import io
 import json
+import shutil
+import subprocess
 import zipfile
 
 import numpy as np
@@ -13,6 +15,7 @@ from PIL import Image
 from lesionlab.config import CLASSES, MEL, N_FOLDS
 from lesionlab.data.images import (
     HEIGHT,
+    TEST_ZIPS,
     WIDTH,
     RandomQuarterTurn,
     build_cache,
@@ -20,9 +23,11 @@ from lesionlab.data.images import (
     open_cache,
     train_transform,
 )
+from lesionlab.data.metadata import TEST_FILE
 from lesionlab.data.splits import assign_folds
-from lesionlab.evaluate import report
+from lesionlab.evaluate import final_test, report
 from lesionlab.evaluate.analysis import compare, fold_row, load_cv
+from lesionlab.evaluate.testlock import LEDGER, PLAN, PLAN_TAG
 from lesionlab.train.loop import Recipe, run_fold
 
 COLOURS = np.array(
@@ -151,3 +156,34 @@ def test_predictions_from_another_split_are_refused(world, runs):
     meta["fold"] = (meta["fold"] + 1) % N_FOLDS
     with pytest.raises(ValueError, match="do not match the committed split"):
         load_cv(runs / "baseline_cnn", meta)
+
+
+def test_rehearsal_of_the_one_time_test_run(world, runs, tmp_path):
+    """The real run happens once, so the whole command is rehearsed here on made-up data."""
+    root, ham, _ = world
+    repo, data = tmp_path / "repo", tmp_path / "data"
+    (repo / "docs").mkdir(parents=True)
+    (repo / PLAN).write_text("Status: APPROVED\n", encoding="utf-8")
+    for args in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "plan"], ["tag", PLAN_TAG]):
+        who = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", *who, *args], cwd=repo, check=True, capture_output=True)
+
+    arms = ["baseline_cnn"]
+    with pytest.raises(FileNotFoundError, match="files missing"):
+        final_test.run(repo, data, root / "runs", ham, arms=arms)
+    assert not (repo / LEDGER).exists()  # a missing file must not count as a look
+
+    (data / "raw").mkdir(parents=True)
+    shutil.copy(root / "images.zip", data / "raw" / TEST_ZIPS[0])
+    labels = ham.drop(columns=["label", "group_id", "fold"]).assign(localization="back")
+    labels["lesion_id"] = "HAMTEST_" + labels["lesion_id"]
+    ghost = labels.iloc[[0]].assign(image_id="ISIC_no_image", lesion_id="HAMTEST_ghost")
+    pd.concat([labels, ghost]).to_csv(data / "raw" / TEST_FILE, index=False)
+
+    result = final_test.run(repo, data, root / "runs", ham, arms=arms, n_resamples=50)
+    assert result["images_without_file"] == ["ISIC_no_image"]
+    assert result["ledger"]["attempt"] == 1
+    assert result["arms"]["baseline_cnn"]["lesions"] == ham["lesion_id"].nunique()
+    assert result["arms"]["baseline_cnn"]["accuracy"] > 0.8
+    saved = pd.read_csv(repo / "results" / "final_test" / "logits_baseline_cnn.csv")
+    assert len(saved) == N_FOLDS * len(ham)
