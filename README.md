@@ -29,8 +29,12 @@ different dataset, so it is **not** comparable with anything reported here.
 
 ## What is done differently
 
-- **Split by lesion, not by image.** HAM10000 has 10,015 images but only 7,470 lesions. Random
+- **Split by lesion, not by image.** HAM10000 has 10,015 images but only 7,470 lesion IDs. Random
   splitting would put photos of the same mole in both training and test data.
+- **The lesion IDs were checked, and they are incomplete.** Comparing all 11,526 photos by small skin
+  details found 122 pairs that clearly show one mole under two IDs. Trusting the IDs would have split
+  97 of those pairs across folds. It also found 20 lesions in the official test set that may already
+  be in the training data, and these are left out. See [section 4 of the plan](docs/EVAL_PLAN.md).
 - **The headline is melanomas found at a fixed false-alarm rate**, not accuracy. Always answering
   "nevus" would be right for 72% of lesions and find no melanoma.
 - **Three models, not two**, so the effect of pretraining is separate from the effect of a newer
@@ -62,6 +66,7 @@ weights are never committed.
   under-represented and there are no skin-tone labels, so performance on darker skin is unknown.
 - **Dermatoscopic images only.** Nothing here applies to phone photos.
 - **No patient IDs.** Different lesions from the same patient may be in both training and test data.
+- **Some duplicates may remain.** The duplicate check finds 91% of repeat photos that are already known.
 - **Labels are not all biopsy-proven.** All melanomas are, but 75% of nevus lesions rest on follow-up
   or expert consensus.
 - **Possible shortcut.** 94% of the images from one source are nevi, so a model could learn to

@@ -164,6 +164,14 @@ def test_rehearsal_of_the_one_time_test_run(world, runs, tmp_path):
     repo, data = tmp_path / "repo", tmp_path / "data"
     (repo / "docs").mkdir(parents=True)
     (repo / PLAN).write_text("Status: APPROVED\n", encoding="utf-8")
+    in_training = ham["image_id"].iloc[0]
+    (repo / "splits").mkdir()
+    (repo / "splits" / "duplicate_pairs.csv").write_text(
+        "image_a,image_b,lesion_a,lesion_b,points\n"
+        f"other,{in_training},L,,40\n"  # a test photo of a training lesion
+        f"other,{ham['image_id'].iloc[-1]},L,L2,40\n",  # two training photos: no effect here
+        encoding="utf-8",
+    )
     for args in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "plan"], ["tag", PLAN_TAG]):
         who = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
         subprocess.run(["git", *who, *args], cwd=repo, check=True, capture_output=True)
@@ -183,7 +191,8 @@ def test_rehearsal_of_the_one_time_test_run(world, runs, tmp_path):
     result = final_test.run(repo, data, root / "runs", ham, arms=arms, n_resamples=50)
     assert result["images_without_file"] == ["ISIC_no_image"]
     assert result["ledger"]["attempt"] == 1
-    assert result["arms"]["baseline_cnn"]["lesions"] == ham["lesion_id"].nunique()
+    assert result["lesions_also_in_training"] == ["HAMTEST_" + ham["lesion_id"].iloc[0]]
+    assert result["arms"]["baseline_cnn"]["lesions"] == ham["lesion_id"].nunique() - 1
     assert result["arms"]["baseline_cnn"]["accuracy"] > 0.8
     saved = pd.read_csv(repo / "results" / "final_test" / "logits_baseline_cnn.csv")
     assert len(saved) == N_FOLDS * len(ham)

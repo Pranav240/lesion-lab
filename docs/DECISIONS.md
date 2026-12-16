@@ -2,7 +2,7 @@
 
 Short answers to "why did you do it that way?". Newest at the bottom.
 
-**Split by lesion, not by image.** 1,956 of the 7,470 lesions were photographed more than once. With
+**Split by lesion, not by image.** 1,956 of the 7,470 lesion IDs have more than one photo. With
 a random image split, photos of the same mole end up on both sides and the score measures memory.
 `tests/test_splits.py` checks that an image-level split is rejected.
 
@@ -34,5 +34,11 @@ recovers known probabilities.
 **No free-angle rotation.** It leaves black corners that never appear at test time. Flips and quarter
 turns give eight clean views.
 
-**The test set uses its own lesion IDs** (`HAMTEST_...`), so matching IDs cannot show that the two
-sets share no lesion. Images were compared as well; see section 4 of the evaluation plan.
+**Check the lesion IDs instead of trusting them.** The test set uses its own IDs (`HAMTEST_...`), so
+matching IDs cannot show that the two sets share no lesion. The photos were compared as well, which
+also turned up moles with two IDs inside the training data.
+
+**Skin details (SIFT) instead of a neural network for that check.** Similarity from an ImageNet
+network was tried first and did not work: for photos with a known twin, the twin was the closest
+match only 34% of the time, because it reacts to lighting and colour more than to the mole. Matching
+small details and checking that they line up finds 91% of known twins.

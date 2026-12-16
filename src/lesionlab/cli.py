@@ -13,6 +13,7 @@ from lesionlab.data.splits import assign_folds
 from lesionlab.models.nets import ARMS
 
 SPLIT_FILE = REPO_ROOT / "splits" / "ham10000_folds.csv"
+PAIRS_FILE = REPO_ROOT / "splits" / "duplicate_pairs.csv"
 
 
 def ham_with_folds(data: Path) -> pd.DataFrame:
@@ -22,6 +23,8 @@ def ham_with_folds(data: Path) -> pd.DataFrame:
     merged = meta.merge(split, on=["image_id", "lesion_id"], how="left", validate="one_to_one")
     if merged["fold"].isna().any() or len(split) != len(meta):
         raise ValueError(f"{SPLIT_FILE.name} does not match the metadata")
+    # From here on "lesion" means the real lesion, also where the dataset gave it two IDs.
+    merged = merged.rename(columns={"lesion_id": "ham_lesion_id", "scored_as": "lesion_id"})
     return merged.astype({"fold": int})
 
 
@@ -47,16 +50,28 @@ def cmd_overview(args: argparse.Namespace) -> None:
     print(dataset_overview(meta, REPO_ROOT / "results" / "eda" / "dataset_overview.png"))
 
 
+def cmd_duplicates(args: argparse.Namespace) -> None:
+    """Compare every training and test photo. Reads pixels and lesion IDs, never a diagnosis."""
+    from lesionlab.data.duplicates import all_features, find_pairs, hidden_pairs
+    from lesionlab.data.images import open_cache
+    from lesionlab.evaluate.final_test import test_images
+
+    lesion = load_ham(args.data / "raw").set_index("image_id")["lesion_id"]
+    ham = open_cache(args.data / "cache" / "ham_256.npy", lesion.index.tolist())
+    test, test_ids = test_images(args.data)
+    pairs = find_pairs(all_features([*ham, *test]), workers=args.workers)
+    hidden = hidden_pairs(pairs, [*lesion.index, *test_ids], lesion)
+    hidden.to_csv(PAIRS_FILE, index=False, lineterminator="\n")
+    print(f"{len(hidden)} photo pairs may show one lesion under two IDs; see {PAIRS_FILE}")
+
+
 def cmd_split(args: argparse.Namespace) -> None:
-    meta = load_ham(args.data / "raw")
-    merged = REPO_ROOT / "splits" / "merged_lesions.csv"
-    same = {}
-    if merged.exists():
-        same = pd.read_csv(merged).set_index("lesion_id")["group_id"].to_dict()
-    meta["group_id"] = meta["lesion_id"].map(lambda x: same.get(x, x))
+    from lesionlab.data.duplicates import add_groups
+
+    meta = add_groups(load_ham(args.data / "raw"), pd.read_csv(PAIRS_FILE))
     meta["fold"] = assign_folds(meta)
     SPLIT_FILE.parent.mkdir(exist_ok=True)
-    columns = ["image_id", "lesion_id", "group_id", "fold"]
+    columns = ["image_id", "lesion_id", "group_id", "scored_as", "fold"]
     meta[columns].to_csv(SPLIT_FILE, index=False, lineterminator="\n")
     print(pd.crosstab(meta["fold"], meta["dx"]))
 
@@ -129,6 +144,10 @@ def parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("overview", help="draw the dataset figure")
     s.set_defaults(run=cmd_overview)
+
+    s = sub.add_parser("duplicates", help="find one lesion filed under two IDs (slow, run once)")
+    s.add_argument("--workers", type=int, default=8)
+    s.set_defaults(run=cmd_duplicates)
 
     s = sub.add_parser("split", help="write the lesion-grouped folds")
     s.set_defaults(run=cmd_split)

@@ -64,10 +64,13 @@ def dataset_overview(meta: pd.DataFrame, path: Path) -> Path:
     order = list(meta["dx"].value_counts().index)
     fig, (left, right) = plt.subplots(1, 2, figsize=(11, 3.8), width_ratios=[1, 1.15])
     counts = pd.DataFrame(
-        {"images": meta["dx"].value_counts(), "lesions": meta.groupby("dx")["lesion_id"].nunique()}
+        {
+            "images": meta["dx"].value_counts(),
+            "lesion IDs": meta.groupby("dx")["lesion_id"].nunique(),
+        }
     ).loc[order]
     y = np.arange(len(order))
-    series = (("images", "#9dc8f7", -0.2), ("lesions", "#1b64be", 0.2))
+    series = (("images", "#9dc8f7", -0.2), ("lesion IDs", "#1b64be", 0.2))
     for name, colour, offset in series:
         bars = left.barh(y + offset, counts[name], height=0.36, color=colour, label=name)
         left.bar_label(bars, fmt="{:,.0f}", padding=3, fontsize=8, color=MUTED)

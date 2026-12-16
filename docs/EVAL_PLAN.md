@@ -14,7 +14,8 @@ false-alarm rate**, on lesions neither model has seen?
 
 - The metadata of both sets had been read: class counts, lesion IDs, sources, age, sex. This
   includes the test set's class counts (section 3).
-- Test images were compared with training images for duplicates, without using labels (section 4).
+- Test photos were compared with training photos to find lesions that are in both sets
+  (section 4). That used pixels and lesion IDs, not diagnoses.
 - No model had been trained or scored on any HAM10000 or test image.
 - The 2023 CNN scored 82.6% accuracy on a *different*, two-class dataset. That number is not
   comparable with anything here and is not used.
@@ -23,8 +24,11 @@ false-alarm rate**, on lesions neither model has seen?
 
 | | Images | Lesions | Melanoma images | Melanoma lesions |
 |---|---|---|---|---|
-| HAM10000, for training and cross-validation | 10,015 | 7,470 | 1,113 | 614 |
-| ISIC 2018 Task 3 test set, locked | 1,511 | 1,222 | 171 | 109 |
+| HAM10000, for training and cross-validation | 10,015 | 7,387 | 1,113 | 612 |
+| ISIC 2018 Task 3 test set, locked | 1,484 | 1,202 | 169 | 108 |
+
+These are the counts after the duplicate check in section 4. As published, HAM10000 has 7,470 lesion
+IDs and the test set has 1,511 photos of 1,222 lesions.
 
 Source: [doi:10.7910/DVN/DBW86T](https://doi.org/10.7910/DVN/DBW86T), CC BY-NC 4.0. Files are
 checked against the published MD5 sums. `ISIC_0035068` has a test label but no image in the
@@ -40,7 +44,24 @@ so a lesion photographed six times counts once.
 - Inside each outer fold, one eighth of the remaining lesions is the **inner validation set**.
   Early stopping, learning rate, temperature and the melanoma cutoff are all chosen there.
 - The outer fold is predicted once, by the model chosen on inner validation.
-- DUPLICATES_PLACEHOLDER
+
+**Lesions filed under two IDs.** The dataset's lesion IDs are not complete. Every photo in both sets
+was compared by small skin details (SIFT keypoints), counting how many line up after one shift,
+rotation and zoom. Lookalikes rarely pass 7 lined-up details, so:
+
+| Lined-up details | Training photos with different IDs | Training and test photo | Rule |
+|---|---|---|---|
+| 10 or more | 122 pairs | 28 pairs | Clearly one lesion: same fold, scored as one |
+| 8 or 9 | 26 pairs | 4 pairs | Unsure: same fold, scored separately |
+
+- If the IDs had been trusted, 97 of the 122 clear pairs would have been split across folds.
+- Any test lesion with a match of 8 or more is **left out of the test set**: 20 lesions, 27 photos.
+- One clear pair has two diagnoses, melanoma and benign keratosis. Nothing here can say which is
+  right, so the two entries share a fold and are scored separately.
+- The cutoffs were set by looking at the pairs, before any model was trained. All pairs are listed in
+  `splits/duplicate_pairs.csv`.
+- **The check is not perfect.** On photos the dataset itself marks as the same lesion, it finds 91% at
+  8 or more details. Some hidden duplicates probably remain.
 
 ## 5. Models
 
@@ -110,8 +131,8 @@ of lesions and find no melanoma.
 - The intervals cover which lesions were sampled, not the luck of a training run. Each fold's result
   is shown as well, to give a sense of that.
 
-What the data can show, from a simulation at 60% recall: cross-validation (614 melanoma lesions) has
-68–90% power for a 5-point gap and at least 94% for 7 points. The test set (109) reaches only 54–80%
+What the data can show, from a simulation at 60% recall: cross-validation (612 melanoma lesions) has
+68–90% power for a 5-point gap and at least 94% for 7 points. The test set (108) reaches only 54–80%
 for 10 points. So **models are compared in cross-validation**, and the test set checks whether the
 result holds on new data.
 
@@ -139,6 +160,7 @@ Small groups are shown with their size and not over-read.
 ## 12. Known limits that no analysis here can fix
 
 - **No patient IDs.** Different lesions from one patient may be in both training and test data.
+- **Some hidden duplicates may remain** (section 4).
 - **No skin-tone labels.** The images come from clinics in Austria and Australia. Darker skin is
   under-represented, and performance on it is unknown.
 - Dermatoscopic images only. Nothing here applies to phone photos.
