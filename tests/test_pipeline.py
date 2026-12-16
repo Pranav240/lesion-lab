@@ -172,7 +172,7 @@ def test_rehearsal_of_the_one_time_test_run(world, runs, tmp_path):
         f"other,{ham['image_id'].iloc[-1]},L,L2,40\n",  # two training photos: no effect here
         encoding="utf-8",
     )
-    for args in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "plan"], ["tag", PLAN_TAG]):
+    for args in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "plan"], ["tag", f"{PLAN_TAG}1"]):
         who = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
         subprocess.run(["git", *who, *args], cwd=repo, check=True, capture_output=True)
 

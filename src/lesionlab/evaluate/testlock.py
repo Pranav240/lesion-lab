@@ -12,7 +12,7 @@ import subprocess
 from pathlib import Path
 
 PLAN = "docs/EVAL_PLAN.md"
-PLAN_TAG = "eval-plan-v1"
+PLAN_TAG = "eval-plan-v"  # followed by 1, 2, ... An amended plan gets a new tag; old ones stay
 LEDGER = "results/final_test/ledger.jsonl"
 
 
@@ -34,10 +34,11 @@ def open_test_set(repo: Path, reason: str | None = None) -> dict:
     plan = repo / PLAN
     if not plan.exists() or "Status: APPROVED" not in plan.read_text(encoding="utf-8"):
         raise TestSetLocked(f"{PLAN} is not approved")
-    if not _git(repo, "tag", "--list", PLAN_TAG):
-        raise TestSetLocked(f"tag {PLAN_TAG} does not exist")
-    if _git(repo, "diff", "--name-only", PLAN_TAG, "--", PLAN):
-        raise TestSetLocked(f"{PLAN} changed after it was tagged {PLAN_TAG}")
+    tags = _git(repo, "tag", "--list", f"{PLAN_TAG}*", "--sort=-version:refname").splitlines()
+    if not tags:
+        raise TestSetLocked(f"the plan has no {PLAN_TAG}1 tag")
+    if _git(repo, "diff", "--name-only", tags[0], "--", PLAN):
+        raise TestSetLocked(f"{PLAN} changed after it was tagged {tags[0]}")
     if _git(repo, "status", "--porcelain"):
         raise TestSetLocked("commit or stash your changes first, so the result matches a commit")
     ledger = repo / LEDGER
@@ -51,6 +52,7 @@ def open_test_set(repo: Path, reason: str | None = None) -> dict:
         "attempt": len(previous) + 1,
         "time_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "commit": _git(repo, "rev-parse", "HEAD"),
+        "plan": tags[0],
         "reason": reason or "first and planned use",
     }
     ledger.parent.mkdir(parents=True, exist_ok=True)

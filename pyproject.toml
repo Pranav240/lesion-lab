@@ -56,3 +56,6 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "NPY", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*.ipynb" = ["F821"]  # Jupyter itself defines _exit_code after a ! command

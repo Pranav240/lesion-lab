@@ -7,6 +7,7 @@ them later. The outer fold is predicted once, by the learning rate that won on i
 from __future__ import annotations
 
 import json
+import subprocess
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -17,7 +18,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 
-from lesionlab.config import CLASSES, SEED
+from lesionlab.config import CLASSES, REPO_ROOT, SEED
 from lesionlab.data.images import LesionImages, eval_transform, train_transform
 from lesionlab.data.splits import fold_indices
 from lesionlab.models.nets import ARMS, build
@@ -44,6 +45,13 @@ def class_weights(labels: np.ndarray, power: float) -> np.ndarray:
         raise ValueError("a class has no training images")
     w = (len(labels) / counts) ** power
     return w / w[labels].mean()
+
+
+def code_version() -> str:
+    """The commit that produced a run, marked if files were changed since."""
+    cmd = ["git", "describe", "--always", "--tags", "--dirty", "--abbrev=40"]
+    done = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True, check=False)
+    return done.stdout.strip() or "unknown"
 
 
 def seed_everything(seed: int) -> None:
@@ -211,6 +219,7 @@ def run_fold(
         "seed": seed,
         "device": torch.cuda.get_device_name() if device.type == "cuda" else "cpu",
         "torch": torch.__version__,
+        "code": code_version(),
         "images": {"train": len(idx.train), "val": len(idx.val), "test": len(idx.test)},
     }
     # Written last: its presence means this fold is complete, so a restart can skip it.

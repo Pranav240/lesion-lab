@@ -19,13 +19,14 @@ def repo(tmp_path):
     plan.write_text("Status: APPROVED\n", encoding="utf-8")
     git(tmp_path, "add", "-A")
     git(tmp_path, "commit", "-qm", "plan")
-    git(tmp_path, "tag", PLAN_TAG)
+    git(tmp_path, "tag", f"{PLAN_TAG}1")
     return tmp_path
 
 
 def test_opens_once_and_records_it(repo):
     entry = open_test_set(repo)
     assert entry["attempt"] == 1
+    assert entry["plan"] == f"{PLAN_TAG}1"
     saved = [json.loads(x) for x in (repo / LEDGER).read_text(encoding="utf-8").splitlines()]
     assert saved == [entry]
 
@@ -52,9 +53,16 @@ def test_plan_edited_after_tagging_is_refused(repo):
         open_test_set(repo)
 
 
+def test_an_amended_plan_needs_its_own_tag(repo):
+    (repo / PLAN).write_text("Status: APPROVED\namended, and why\n", encoding="utf-8")
+    git(repo, "commit", "-qam", "amend")
+    git(repo, "tag", f"{PLAN_TAG}2")
+    assert open_test_set(repo)["plan"] == f"{PLAN_TAG}2"
+
+
 def test_missing_tag_is_refused(repo):
-    git(repo, "tag", "-d", PLAN_TAG)
-    with pytest.raises(TestSetLocked, match="does not exist"):
+    git(repo, "tag", "-d", f"{PLAN_TAG}1")
+    with pytest.raises(TestSetLocked, match="has no"):
         open_test_set(repo)
 
 
