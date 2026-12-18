@@ -19,6 +19,17 @@ dependencies = [
 [project.scripts]
 lesionlab = "lesionlab.cli:main"
 
+[project.optional-dependencies]
+intake = [
+    "azure-ai-documentintelligence>=1.0.2",
+    "azure-identity>=1.19",
+    "onnxruntime>=1.20",
+    "pdfplumber>=0.11",
+    "pypdfium2>=4.30",
+    "rapidocr>=3.10",
+    "reportlab>=5.1",
+]
+
 [dependency-groups]
 dev = [
     "faiss-cpu>=1.16.1",

@@ -130,6 +130,24 @@ def cmd_final_test(args: argparse.Namespace) -> None:
     print((REPO_ROOT / "results" / "final_test" / "tables.md").read_text(encoding="utf-8"))
 
 
+def cmd_intake_dev(args: argparse.Namespace) -> None:
+    from lesionlab.intake.compare import describe, run
+
+    summary, fields = run("dev", args.data, args.azure, args.data / "intake" / "dev" / "results")
+    wrong = fields[~fields["right"]]
+    print(wrong.drop(columns="right").to_string(index=False) if len(wrong) else "no wrong fields")
+    print(describe(summary))
+
+
+def cmd_intake_compare(args: argparse.Namespace) -> None:
+    from lesionlab.evaluate.testlock import DOCUMENT_TEST, open_test_set
+    from lesionlab.intake.compare import describe, run
+
+    open_test_set(REPO_ROOT, args.reason, DOCUMENT_TEST)
+    summary, _ = run("eval", args.data, args.azure, REPO_ROOT / "results" / "intake")
+    print(describe(summary))
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="lesionlab", description=__doc__)
     p.add_argument("--data", type=Path, default=data_dir())
@@ -173,6 +191,15 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--runs", type=Path, default=Path("runs"))
     s.add_argument("--reason", help="required for any repeat; must be disclosed")
     s.set_defaults(run=cmd_final_test)
+
+    s = sub.add_parser("intake-dev", help="read the synthetic development reports and list misses")
+    s.add_argument("--azure", metavar="ENDPOINT", help="also read them with Azure")
+    s.set_defaults(run=cmd_intake_dev)
+
+    s = sub.add_parser("intake-compare", help="run the locked document comparison once")
+    s.add_argument("--azure", metavar="ENDPOINT", required=True)
+    s.add_argument("--reason", help="required for any repeat; must be disclosed")
+    s.set_defaults(run=cmd_intake_compare)
     return p
 
 
