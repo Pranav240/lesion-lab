@@ -1,6 +1,6 @@
 # Document intake comparison plan, version 1
 
-Status: DRAFT
+Status: APPROVED (by Pranav on 18 December 2026; tagged once the field rules are frozen)
 
 Written before Azure has read any document, and before the evaluation set has been made. Once
 approved, and once the field rules are frozen (section 7), it is tagged `intake-plan-v1`. From then

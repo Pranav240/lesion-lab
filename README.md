@@ -12,7 +12,7 @@ Testing honestly how well a small neural network recognises melanoma in dermatos
 | Data checks, lesion-grouped splits, metrics, training code, tests | Built |
 | Evaluation plan | [Approved and locked on 16 December 2026](docs/EVAL_PLAN.md), before any training |
 | Model results | Training started on Kaggle on 18 December 2026. No results yet |
-| Reading synthetic lab reports: free local reader vs Azure | [Plan drafted](docs/INTAKE_PLAN.md), code built, not run |
+| Reading synthetic lab reports: free local reader vs Azure | [Plan approved on 18 December 2026](docs/INTAKE_PLAN.md), code built, not run |
 | MySQL, Airflow, chat assistant, Neo4j, other Azure comparisons | Planned, not built |
 
 ## Why this exists
