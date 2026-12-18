@@ -111,6 +111,112 @@ def save(folder: Path, fields: pd.DataFrame, readings: list[dict], summary: dict
     (folder / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
 
+READER_NAMES = {"local": "Local: pdfplumber + RapidOCR", "azure": "Azure: prebuilt-layout"}
+QUALITY_ORDER = ("digital", "scanned", "poor scan", "photo")
+
+
+def plot(summary: dict, path: Path) -> Path:
+    """Fields right by quality for each reader; with both readers, Azure's gap against its bar."""
+    import matplotlib.pyplot as plt
+    import numpy as np
+    from matplotlib.ticker import MultipleLocator, PercentFormatter
+
+    from lesionlab.evaluate.plots import ARM_COLOUR, INK, MUTED, _save, _style
+
+    _style()
+    colour = dict(zip(("local", "azure"), ARM_COLOUR.values(), strict=False))
+    readers = [r for r in READER_NAMES if r in summary["readers"]]
+    gap = summary.get("azure_minus_local_image_only")
+    fig, axes = plt.subplots(
+        1,
+        2 if gap else 1,
+        figsize=(10, 3.4) if gap else (6, 3.4),
+        squeeze=False,
+        gridspec_kw={"width_ratios": [3, 2]} if gap else None,
+    )
+    ax, rows = axes[0][0], np.arange(len(QUALITY_ORDER))
+    shares = {
+        r: [100 * summary["readers"][r]["by_quality"].get(q, np.nan) for q in QUALITY_ORDER]
+        for r in readers
+    }
+    for k, r in enumerate(readers):
+        y = rows + (k - (len(readers) - 1) / 2) * 0.22
+        ax.scatter(
+            shares[r],
+            y,
+            s=64,
+            color=colour[r],
+            edgecolor="white",
+            linewidth=1.5,
+            zorder=3,
+            label=READER_NAMES[r],
+        )
+        for value, at in zip(shares[r], y, strict=True):
+            ax.annotate(
+                f"{value:.1f}%",
+                (value, at),
+                xytext=(-8, 0),
+                textcoords="offset points",
+                ha="right",
+                va="center",
+                fontsize=8,
+                color=MUTED,
+            )
+    lowest = np.nanmin([v for values in shares.values() for v in values])
+    ax.set_xlim(min(90, 5 * np.floor(lowest / 5) - 5), 101.5)
+    ax.xaxis.set_major_locator(MultipleLocator(5))
+    ax.xaxis.set_major_formatter(PercentFormatter(decimals=0))
+    ax.set_yticks(rows, [q.capitalize() for q in QUALITY_ORDER], color=INK)
+    ax.invert_yaxis()
+    ax.grid(axis="x")
+    ax.set_xlabel("Fields read correctly")
+    ax.set_title(f"Fields read correctly, {summary['reports']} synthetic reports")
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -0.2), ncol=2)
+    if gap:
+        ax = axes[0][1]
+        est, low, high = (100 * gap[k] for k in ("estimate", "low", "high"))
+        ax.errorbar(
+            [est],
+            [0],
+            xerr=[[est - low], [high - est]],
+            fmt="o",
+            color=INK,
+            ms=7,
+            capsize=5,
+            lw=2,
+            zorder=3,
+        )
+        ax.annotate(
+            f"{est:+.1f} [{low:+.1f}, {high:+.1f}]",
+            (est, 0),
+            xytext=(0, 12),
+            textcoords="offset points",
+            ha="center",
+            fontsize=9,
+            color=INK,
+        )
+        ax.axvline(0, color=MUTED, lw=1)
+        ax.axvline(100 * MARGIN, color=MUTED, lw=1.2, ls=(0, (6, 4)))
+        ax.annotate(
+            "Azure must reach +5",
+            (100 * MARGIN, -0.9),
+            xytext=(4, 0),
+            textcoords="offset points",
+            fontsize=8,
+            color=MUTED,
+            va="bottom",
+        )
+        ax.set_xlim(min(-6, low - 2), max(9, high + 2))
+        ax.set_ylim(-1, 1)
+        ax.set_yticks([])
+        ax.grid(axis="x")
+        ax.set_xlabel("Azure minus local, points, image-only reports")
+        verdict = "earns" if summary["azure_earns_its_place"] else "does not earn"
+        ax.set_title(f"Gap with 95% interval: Azure {verdict} its place")
+    fig.tight_layout()
+    return _save(fig, path)
+
+
 def describe(summary: dict) -> str:
     lines = [f"{summary['reports']} reports"]
     for name, s in summary["readers"].items():
@@ -152,4 +258,5 @@ def run(
     fields = score(answers, readings)
     summary = summarise(fields, readings)
     save(out, fields, readings, summary)
+    plot(summary, out / "comparison.png")
     return summary, fields

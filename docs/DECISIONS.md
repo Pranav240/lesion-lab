@@ -65,3 +65,11 @@ photos were added on the development set. How, and what had been seen, is writte
 
 **Sign in to Azure with the CLI login, not a key.** Nothing secret is stored, so nothing can leak
 from the repo.
+
+**What the practice set showed, and why it does not count.** On the 60 practice reports the local
+reader missed two fields on poor scans: "Basal celi" for "Basal cell", and a full stop read in place
+of a comma in a date. Both rules were made more forgiving (match "basal"; accept either mark). Azure
+then read the same reports and missed two fields, both digits read wrongly on poor scans ("1.5 mm"
+for 1.6, "845655" for 846655). No rule can or should fix a wrong digit, so nothing was changed for
+Azure. The practice set therefore favours the local reader, whose misses shaped the rules, and the
+only result that counts is the fresh evaluation set read after the rules were frozen.

@@ -171,27 +171,32 @@ def _text(truth: dict, drop: str | None = None) -> str:
     return "\n".join(f"{labels[f]}: {values[f]}" for f in FIELDS if f != drop)
 
 
-def test_scoring_and_the_decision_rule():
+def _made_up_readings(local_misses_on=("poor scan",)):
+    """Azure reads every field; local misses the diagnosis on the qualities given."""
     answers = {
         f"{n:03d}": r.truth() | {"layout": r.layout, "quality": r.quality}
         for n, r in enumerate(make_reports(8, 2))
     }
     readings = []
     for name, truth in answers.items():
-        local_misses = truth["quality"] == "poor scan"
-        for reader, drop in (("azure", None), ("local", "diagnosis" if local_misses else None)):
+        miss = "diagnosis" if truth["quality"] in local_misses_on else None
+        for reader, drop in (("azure", None), ("local", miss)):
+            text = _text(truth, drop)
             readings.append(
-                {
-                    "reader": reader,
-                    "report": name,
-                    "pages": 1,
-                    "seconds": 1.0,
-                    "text": _text(truth, drop),
-                }
+                {"reader": reader, "report": name, "pages": 1, "seconds": 1.0, "text": text}
             )
-    scored = compare.score(answers, readings)
-    assert len(scored) == 2 * len(answers) * len(FIELDS)
-    summary = compare.summarise(scored, readings, n_resamples=200)
+    return answers, readings
+
+
+def _summary(local_misses_on):
+    answers, readings = _made_up_readings(local_misses_on)
+    return compare.summarise(compare.score(answers, readings), readings, n_resamples=200)
+
+
+def test_scoring_and_the_decision_rule():
+    answers, readings = _made_up_readings()
+    assert len(compare.score(answers, readings)) == 2 * len(answers) * len(FIELDS)
+    summary = _summary(("poor scan",))
     assert summary["readers"]["azure"]["fields_right_image_only"] == 1.0
     # Local misses one field in seven on poor scans, a third of the image-only reports.
     assert summary["readers"]["local"]["fields_right_image_only"] == pytest.approx(1 - 1 / 21)
@@ -199,25 +204,25 @@ def test_scoring_and_the_decision_rule():
         {"digital": 1, "scanned": 1, "poor scan": 6 / 7, "photo": 1}, abs=1e-4
     )
     gap = summary["azure_minus_local_image_only"]
-    assert gap["estimate"] == pytest.approx(1 / 21)  # under the 5-point margin
+    assert gap["estimate"] == pytest.approx(1 / 21)  # real, but under the 5-point margin
     assert gap["low"] > 0
     assert summary["azure_earns_its_place"] is False
 
     # The same miss on every poor scan and photo: a 2-in-21 gap, about 9.5 points.
-    worse = [
-        dict(r, text=_text(answers[r["report"]], "diagnosis"))
-        if r["reader"] == "local" and answers[r["report"]]["quality"] in ("poor scan", "photo")
-        else r
-        for r in readings
-    ]
-    clear = compare.summarise(compare.score(answers, worse), worse, n_resamples=200)
+    clear = _summary(("poor scan", "photo"))
     assert clear["azure_minus_local_image_only"]["estimate"] == pytest.approx(2 / 21)
     assert clear["azure_earns_its_place"] is True
 
-    even = [dict(r, text=_text(answers[r["report"]])) for r in readings]
-    tie = compare.summarise(compare.score(answers, even), even, n_resamples=200)
+    tie = _summary(())
     assert tie["azure_minus_local_image_only"]["estimate"] == 0
     assert tie["azure_earns_its_place"] is False
+
+
+def test_comparison_chart_is_drawn(tmp_path):
+    both = _summary(("poor scan", "photo"))
+    local_only = {"reports": both["reports"], "readers": {"local": both["readers"]["local"]}}
+    for name, summary in (("both", both), ("local", local_only)):
+        assert compare.plot(summary, tmp_path / f"{name}.png").stat().st_size > 10_000
 
 
 def test_sets_are_written_with_answers_and_cached_readings(tmp_path):
