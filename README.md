@@ -11,8 +11,9 @@ Testing honestly how well a small neural network recognises melanoma in dermatos
 |---|---|
 | Data checks, lesion-grouped splits, metrics, training code, tests | Built |
 | Evaluation plan | [Approved and locked on 16 December 2026](docs/EVAL_PLAN.md), before any training |
-| Model results | None yet. No model has been trained |
-| MySQL, Airflow, chat assistant, Neo4j, Azure comparisons | Planned, not built |
+| Model results | Training started on Kaggle on 18 December 2026. No results yet |
+| Reading synthetic lab reports: free local reader vs Azure | [Plan drafted](docs/INTAKE_PLAN.md), code built, not run |
+| MySQL, Airflow, chat assistant, Neo4j, other Azure comparisons | Planned, not built |
 
 ## Why this exists
 
@@ -56,6 +57,9 @@ uv run lesionlab download
 uv run lesionlab prepare
 uv run lesionlab report
 ```
+
+The document comparison needs extra packages: `uv sync --extra intake`, then
+`uv run lesionlab intake-dev` reads the synthetic development reports with the free local reader.
 
 Data is stored next to the repo in `../data`, or wherever `LESIONLAB_DATA` points. Images and
 weights are never committed.

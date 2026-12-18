@@ -42,3 +42,26 @@ also turned up moles with two IDs inside the training data.
 network was tried first and did not work: for photos with a known twin, the twin was the closest
 match only 34% of the time, because it reacts to lighting and colour more than to the mole. Matching
 small details and checking that they line up finds 91% of known twins.
+
+## Document intake
+
+**Synthetic reports only.** No real report is used, and every page says it is a synthetic test
+document. The answers are known exactly, so every field can be scored.
+
+**pdfplumber and RapidOCR for the free reader, not PyMuPDF or Tesseract.** PyMuPDF is under the AGPL,
+which would put the whole project under that licence. Tesseract needs a separate system install.
+pdfplumber (MIT) and RapidOCR (Apache 2.0) install with pip, and RapidOCR's models come inside the
+package, so the tests run in CI without downloads.
+
+**One set of field rules for both readers.** Each reader only turns pages into text; the same rules
+then find the fields. Otherwise the test would compare two people's rule-writing, not two readers.
+
+**The rules are frozen with the plan.** The lock refuses to run the comparison if any code in
+`src/lesionlab/intake/` changed after the plan's tag, so the rules cannot be tuned on the results.
+
+**Harder qualities were added after the first development run.** The local reader read every field
+of digital and good scanned reports, so the test could not separate the readers. Poor scans and phone
+photos were added on the development set. How, and what had been seen, is written in the plan.
+
+**Sign in to Azure with the CLI login, not a key.** Nothing secret is stored, so nothing can leak
+from the repo.
