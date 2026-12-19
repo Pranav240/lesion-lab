@@ -1,0 +1,34 @@
+slice,lesions,melanomas,recall,specificity,auroc,arm
+without vidir_molemax,714,107,0.7383,0.7035,0.8105,baseline_cnn
+histopathology only,527,108,0.7407,0.7327,0.8224,baseline_cnn
+age under 50,400,15,0.7333,0.9143,0.9314,baseline_cnn
+age 50 and over,521,74,0.7432,0.8635,0.9166,baseline_cnn
+sex: female,420,31,0.6774,0.9075,0.9230,baseline_cnn
+sex: male,495,56,0.7679,0.8747,0.9268,baseline_cnn
+source: external,316,32,0.7500,0.6549,0.7827,baseline_cnn
+source: rosendahl,189,35,0.7429,0.6948,0.8267,baseline_cnn
+source: vidir_modern,190,37,0.7027,0.7974,0.8230,baseline_cnn
+source: vidir_molemax,488,1,1.0000,1.0000,1.0000,baseline_cnn
+source: vienna_dias,19,3,1.0000,0.7500,1.0000,baseline_cnn
+without vidir_molemax,714,107,0.7850,0.7529,0.8531,resnet18_scratch
+histopathology only,527,108,0.7870,0.7566,0.8531,resnet18_scratch
+age under 50,400,15,0.8667,0.9377,0.9650,resnet18_scratch
+age 50 and over,521,74,0.7703,0.8680,0.9214,resnet18_scratch
+sex: female,420,31,0.7419,0.9152,0.9333,resnet18_scratch
+sex: male,495,56,0.8036,0.8884,0.9364,resnet18_scratch
+source: external,316,32,0.7812,0.7359,0.8531,resnet18_scratch
+source: rosendahl,189,35,0.8286,0.7208,0.8620,resnet18_scratch
+source: vidir_modern,190,37,0.7297,0.8170,0.8373,resnet18_scratch
+source: vidir_molemax,488,1,1.0000,1.0000,1.0000,resnet18_scratch
+source: vienna_dias,19,3,1.0000,0.7500,0.9583,resnet18_scratch
+without vidir_molemax,714,107,0.8598,0.7891,0.9168,resnet18_imagenet
+histopathology only,527,108,0.8519,0.7518,0.8990,resnet18_imagenet
+age under 50,400,15,0.8000,0.9143,0.9571,resnet18_imagenet
+age 50 and over,521,74,0.8514,0.8747,0.9562,resnet18_imagenet
+sex: female,420,31,0.8387,0.9152,0.9611,resnet18_imagenet
+sex: male,495,56,0.8393,0.8724,0.9562,resnet18_imagenet
+source: external,316,32,0.9062,0.8310,0.9305,resnet18_imagenet
+source: rosendahl,189,35,0.8286,0.7468,0.9102,resnet18_imagenet
+source: vidir_modern,190,37,0.8378,0.7647,0.9036,resnet18_imagenet
+source: vidir_molemax,488,1,0.0000,0.9979,0.9959,resnet18_imagenet
+source: vienna_dias,19,3,1.0000,0.6875,0.9792,resnet18_imagenet

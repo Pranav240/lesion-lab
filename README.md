@@ -11,8 +11,8 @@ Testing honestly how well a small neural network recognises melanoma in dermatos
 |---|---|
 | Data checks, lesion-grouped splits, metrics, training code, tests | Built |
 | Evaluation plan | [Approved and locked on 16 December 2026](docs/EVAL_PLAN.md), before any training |
-| Cross-validation | [Done on 18 December 2026](results/cv/tables.md): 3 models, 5 folds each |
-| Locked test set | Not opened yet |
+| Cross-validation | [Reported on 19 December 2026](results/cv/tables.md): 3 models, 5 folds each |
+| Locked test set | [Opened once, on 19 December 2026](results/final_test/tables.md). The result held |
 | MySQL, Airflow, chat assistant, Neo4j, Azure comparisons | Planned, not built |
 
 ## Why this exists
@@ -59,6 +59,33 @@ and are in the [full tables](results/cv/tables.md).
 - **One training run per fold.** The intervals cover which lesions were sampled, not training luck.
 
 All groups are in [`slices.csv`](results/cv/slices.csv).
+
+## Locked test set
+
+Opened once, after the cross-validation report was committed. It has 1,202 lesions, 108 of them
+melanoma. Each model here is the average of its five fold models, so these numbers are not directly
+comparable with the table above.
+
+| Model | Melanomas found | Others correctly cleared | Melanomas missed | False alarms |
+|---|---|---|---|---|
+| A: 2023 CNN, rebuilt | 74.1% [65.7, 82.4] | 83.5% [81.4, 85.6] | 28 | 180 |
+| B: ResNet-18 from scratch | 78.7% [71.3, 86.1] | 86.3% [84.4, 88.2] | 23 | 150 |
+| C: ResNet-18 pretrained | 85.2% [77.8, 91.7] | 88.2% [86.3, 90.0] | 16 | 129 |
+
+**The result held on new images.** C found 11.1 points more melanomas than A [+2.8, +19.4] and also
+cleared 4.7 points more of the other lesions [+2.6, +6.8]. With only 108 melanomas the first gap is
+uncertain, so the cross-validation figure stays the main one.
+
+- **Every model gave more false alarms than planned.** The cutoffs aimed to clear 90% of
+  non-melanomas. On this set C cleared 88%, B 86% and A 84%.
+- **The easy source matters here too.** Without `vidir_molemax`, C clears 79% of non-melanomas and
+  finds 86% of melanomas.
+- **On a source it never trained on,** labelled `external` (316 lesions, 32 melanomas), C found 29 of
+  the 32 and cleared 83% of the rest. That is encouraging, but it is a small group.
+- **20 lesions were left out** because the duplicate check found them in the training data. One more
+  image has a label but no file.
+- **Nothing was changed or retrained after this.** The [ledger](results/final_test/ledger.jsonl) shows
+  one attempt.
 
 ## What is done differently
 
