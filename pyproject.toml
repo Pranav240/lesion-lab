@@ -19,9 +19,11 @@ dependencies = [
 [project.scripts]
 lesionlab = "lesionlab.cli:main"
 lesionlab-assistant = "lesionlab.assistant.cli:main"
+lesionlab-graph = "lesionlab.graph.cli:main"
 lesionlab-retrain = "lesionlab.retrain.run:main"
 
 [project.optional-dependencies]
+graph = ["neo4j>=5.28"]
 intake = [
     "azure-ai-documentintelligence>=1.0.2",
     "azure-identity>=1.19",

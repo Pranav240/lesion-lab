@@ -39,6 +39,14 @@ ASSISTANT_TEST = Lock(
     ("src/lesionlab/assistant", "sources", "questions"),
     "assistant-frozen-v",
 )
+# The graph is frozen together with its questions, and so is everything both searches stand on.
+GRAPH_TEST = Lock(
+    "docs/GRAPH_PLAN.md",
+    "graph-plan-v",
+    "results/graph/ledger.jsonl",
+    ("src/lesionlab/graph", "graph", "src/lesionlab/assistant", "sources"),
+    "graph-frozen-v",
+)
 
 
 class TestSetLocked(RuntimeError):
