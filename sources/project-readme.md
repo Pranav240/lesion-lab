@@ -1,0 +1,245 @@
+---
+title: lesion-lab, results and limits
+publisher: This project
+url: https://github.com/Pranav240/lesion-lab/blob/c4b5988/README.md
+updated: 2026-12-19
+copied: 2026-12-19
+---
+
+## Why this exists
+
+My 2023 internship project was a CNN that reached 82.6% accuracy on 660 images, sorting lesions into
+benign or malignant. Looking back, that number has problems:
+
+- The 660 images were also used as validation data during training, so they were not truly unseen.
+- Only accuracy was reported. Nobody could tell how many cancers it missed.
+- The model was not saved, so it cannot be checked today.
+
+This project rebuilds the same network, trains it on a public dataset and compares it with a modern
+one, with the evaluation fixed in writing before any result is seen. The old 82.6% comes from a
+different dataset, so it is **not** comparable with anything reported here.
+
+## Cross-validation results
+
+Every one of the 7,387 lesions (612 melanomas) was scored by a model that never saw it. Each model's
+cutoff was set on separate lesions, aiming to clear 90% of the lesions that are not melanoma.
+
+| Model | Melanomas found | Others correctly cleared | Melanomas missed | False alarms |
+|---|---|---|---|---|
+| A: 2023 CNN, rebuilt | 69.1% [65.5, 72.5] | 89.0% [88.3, 89.7] | 189 | 742 |
+| B: ResNet-18 from scratch | 72.5% [69.0, 76.0] | 89.6% [88.9, 90.3] | 168 | 702 |
+| C: ResNet-18 pretrained | 77.8% [74.5, 81.0] | 89.3% [88.6, 90.1] | 136 | 722 |
+
+**The pretrained network finds more melanomas than the 2023 CNN: +8.7 points [+4.9, +12.4]**, with
+almost the same false-alarm rate. This was the one comparison fixed in the plan before training, and
+C was ahead in all five folds. Brackets are 95% intervals. The other two comparisons are exploratory
+and are in the full tables.
+
+**What these numbers hide:**
+
+- **The false-alarm rate depends on one easy source.** More than half of the lesions (3,922) come from
+  `vidir_molemax`, and only 16 of those are melanoma. Without it, model C clears only 75% of
+  non-melanomas, not 89%. It still finds more melanomas than A there (78.5% against 70.5%).
+- **The best model still misses 136 of 612 melanomas**, more than one in five.
+- **It is much weaker on younger people.** Model C finds 55% of melanomas under age 50 (112 lesions)
+  and 83% at 50 and over.
+- **The old CNN may be slightly undersold.** It chose the highest learning rate on offer in every
+  fold, so a higher one might have helped it.
+- **One training run per fold.** The intervals cover which lesions were sampled, not training luck.
+
+All groups are in `slices.csv`.
+
+## Locked test set
+
+Opened once, after the cross-validation report was committed. It has 1,202 lesions, 108 of them
+melanoma. Each model here is the average of its five fold models, so these numbers are not directly
+comparable with the table above.
+
+| Model | Melanomas found | Others correctly cleared | Melanomas missed | False alarms |
+|---|---|---|---|---|
+| A: 2023 CNN, rebuilt | 74.1% [65.7, 82.4] | 83.5% [81.4, 85.6] | 28 | 180 |
+| B: ResNet-18 from scratch | 78.7% [71.3, 86.1] | 86.3% [84.4, 88.2] | 23 | 150 |
+| C: ResNet-18 pretrained | 85.2% [77.8, 91.7] | 88.2% [86.3, 90.0] | 16 | 129 |
+
+**The result held on new images.** C found 11.1 points more melanomas than A [+2.8, +19.4] and also
+cleared 4.7 points more of the other lesions [+2.6, +6.8]. With only 108 melanomas the first gap is
+uncertain, so the cross-validation figure stays the main one.
+
+- **Every model gave more false alarms than planned.** The cutoffs aimed to clear 90% of
+  non-melanomas. On this set C cleared 88%, B 86% and A 84%.
+- **The easy source matters here too.** Without `vidir_molemax`, C clears 79% of non-melanomas and
+  finds 86% of melanomas.
+- **On a source it never trained on,** labelled `external` (316 lesions, 32 melanomas), C found 29 of
+  the 32 and cleared 83% of the rest. That is encouraging, but it is a small group.
+- **20 lesions were left out** because the duplicate check found them in the training data. One more
+  image has a label but no file.
+- **Nothing was changed or retrained after this.** The ledger shows
+  one attempt.
+
+## Where the model looks
+
+Exploratory, and not part of the plan. Grad-CAM shows which part of a photo raised model C's melanoma
+score. It was run on 1,036 cross-validation lesions, each with the model that never saw it. They were
+drawn at random with a fixed seed. The outer edge of the photo is 49% of its area.
+
+| Lesions | Photos | Typical share of attention on the edge | Photos with most attention on the edge |
+|---|---|---|---|
+| Melanoma, found | 300 | 28% | 0 |
+| Melanoma, missed | 136 (all) | 24% | 9 |
+| Not melanoma, false alarm | 300 | 24% | 6 |
+| Not melanoma, cleared | 300 | 20% | 44 |
+
+*Each photo is beside a copy that stays bright only where model C looked. The first four of each
+random group are shown. Photos: HAM10000 (Tschandl et al., 2018), CC BY-NC 4.0, cropped and dimmed.*
+
+- **When it finds a melanoma, it looks at the middle of the photo,** where the lesion normally is.
+- **It looks at the middle for most missed melanomas too.** So the misses are mostly not a matter of
+  looking in the wrong place.
+- **This does not rule out the camera shortcut.** Lesions are centred in these photos, and Grad-CAM
+  shows where the network looked, not why. Colour or lighting could still give the source away.
+- The map is coarse, 7 x 7 cells. In 41 photos nothing raised the melanoma score, so there is no map.
+
+Totals are in `edge_share.csv` and each photo is in
+`lesions.csv`.
+
+## What is done differently
+
+- **Split by lesion, not by image.** HAM10000 has 10,015 images but only 7,470 lesion IDs. Random
+  splitting would put photos of the same mole in both training and test data.
+- **The lesion IDs were checked, and they are incomplete.** Comparing all 11,526 photos by small skin
+  details found 122 pairs that clearly show one mole under two IDs. Trusting the IDs would have split
+  97 of those pairs across folds. It also found 20 lesions in the official test set that may already
+  be in the training data, and these are left out. See section 4 of the plan.
+- **The headline is melanomas found at a fixed false-alarm rate**, not accuracy. Always answering
+  "nevus" would be right for 72% of lesions and find no melanoma.
+- **Three models, not two**, so the effect of pretraining is separate from the effect of a newer
+  network and larger images.
+- **The test set is locked.** The code refuses to open it unless the plan is approved, tagged and
+  unchanged, and it logs every attempt.
+
+## Comparison test: reading lab reports
+
+Can a free reader on a laptop take the fields out of lab reports as well as Azure AI Document
+Intelligence? Both read the same 120 **made-up** reports, and the same rules then picked out seven
+fields. The plan was fixed first: Azure had to be at least 5 points better on
+reports that are only images.
+
+| | Local: pdfplumber + RapidOCR | Azure: prebuilt-layout |
+|---|---|---|
+| Fields right, image-only reports (90 reports, 630 fields) | 98.4% | 98.7% |
+| Good scans / poor scans / phone photos | 99.5% / 95.7% / 100% | 100% / 96.2% / 100% |
+| Reports with all seven fields right (of 120) | 94.2% | 93.3% |
+| Seconds per page | 3.4, on a laptop CPU | 4.6, including the network |
+| Price per 1,000 pages | ₹0 | about ₹929 before tax (Central India, 19 December 2026) |
+
+**Azure was 0.3 points better [-0.5, +1.3], so it did not earn a place and this project does not use
+it.** The free tier was used, so the test cost nothing.
+
+- **This was the second run.** The first lost its connection after Azure had read 61 reports. Nothing
+  was scored, saved or seen. The plan was amended so that readings are saved as they arrive, and both
+  runs are in the ledger.
+- **The field rules were first written against the local reader's practice misses,** which may favour
+  it slightly. Azure's practice misses were wrong digits, which no rule can fix.
+- **Most misses were blanks, not wrong values.** Local gave 1 wrong value and 9 blanks, Azure 3 wrong
+  values and 5 blanks. Many blanks came from one stray mark, such as "01-Sep 2025". The rules were
+  not changed afterwards.
+- **Made-up reports are cleaner and more alike than real ones,** and have no handwriting, so this says
+  little about real lab reports.
+
+## Comparison test: training on Azure Machine Learning
+
+Is Azure Machine Learning worth paying for here, when Kaggle's GPU is free? The
+plan was to run one finished Kaggle job again on the same kind of GPU. **Azure
+refused the GPU** (`ResourceNotAvailableForOffer`: not offered for this type of account), so the planned
+backup ran instead: model A, fold 0, on four CPU cores.
+
+| | Kaggle | Azure Machine Learning |
+|---|---|---|
+| Machine | T4 GPU | 4 CPU cores (`Standard_F4s_v2`) |
+| Training time, 90 epochs | 9.3 minutes | 45.2 minutes |
+| Everything else | 7.6 minutes, once for all 45 trainings | 9.9 minutes for this one |
+| Price | free | about ₹16 before tax, from the list price |
+
+**Azure Machine Learning did not earn a place, and this project does not use it.** A CPU against a GPU
+is not a fair race, so the times say little about Azure itself. The decision rests on the plan's other
+rule: nothing else in this project needs a paid GPU.
+
+**The test did find a real problem.** The two runs should have used the same photos, but their tuning
+photos differed: 148 in common out of about 1,000. The main folds were saved in this repo, but the smaller
+inner split was worked out again each time, and scikit-learn 1.8 changed how it shuffles. The published
+results are not affected: all three models used the same tuning photos in every fold, and none of those
+lesions were in training. The split that was used is now saved and read
+from the file.
+
+So the two models are not exact twins. They gave the same diagnosis for 91% of 1,475 lesions, with a
+melanoma AUROC of 0.910 on Kaggle and 0.899 on Azure. One run each cannot say how much of that comes from
+the different photos.
+
+## Simulated retraining: when may a new model replace the old one?
+
+**This is a simulation.** The dataset has no arrival dates, so "new" batches are random lesions released
+one batch at a time. The plan fixed the rule before any code was written: a new
+model takes over only if its melanoma risks are clearly better on separate gate lesions, and it does not
+find clearly fewer melanomas. Two batches were spoiled on purpose.
+
+**The gate let bad labels through.** In one spoiled batch, 172 of 571 labels were wrong. The model trained
+on it was not promoted, but it was not *clearly* worse either, so by the rule its data was kept. Two things
+followed: 172 wrong labels stayed in the training data, and the correct version of the same batch was
+refused, because those lesions were "already stored". A rule that only asks "is the new model better?"
+does not protect the data.
+
+| Batch | Log loss, new minus current (below zero is better) | Decision |
+|---|---|---|
+| Start, 1,000 lesions | | First model |
+| 1 | -0.010 [-0.017, -0.003] | **Replaced** |
+| 2 | -0.004 [-0.009, +0.000] | Kept the current model |
+| Spoiled: 50 repeated lesions | | Refused by the checks, as it should be |
+| 3 | -0.009 [-0.015, -0.003] | **Replaced** |
+| 4 | -0.000 [-0.004, +0.003] | Kept the current model |
+| Spoiled: 60% of labels shuffled | +0.003 [-0.002, +0.007] | Kept the current model. **Its data got in** |
+| 5, the correct version | | Refused: already stored |
+| 6 | +0.000 [-0.005, +0.006] | Kept the current model |
+
+**The replacements themselves held up.** On fold 4, which nothing had used and which was opened once, the
+last model beat the first: log loss fell by 0.015 [0.007, 0.023], and melanomas found at 90% specificity went
+from 56% to 60% (1,476 lesions, 123 melanomas). The model is a small classifier on ImageNet features, much
+weaker than model C. This part tests the process, not the model.
+
+### Does Airflow earn its place?
+
+The steps first ran as a plain Python script. Airflow then ran the same nine batches and had to pass three
+tests that were fixed in the plan. It made the same nine decisions, with exactly the same numbers.
+
+| Test | Result |
+|---|---|
+| Training killed half way | Passed. Tried again 20 seconds later and finished, with no duplicate rows |
+| MySQL, which also holds Airflow's own state, stopped for a minute | Passed. The run finished without help |
+| History shows when, how often and why | Passed. All 38 entries, with the error for both failures |
+| Within 4 GB of memory | Passed. Peak 1.8 GB, MySQL included |
+
+**Two things to know.** When MySQL went away, two parts of Airflow stopped, and Docker restarted them; Airflow
+did not survive alone. And it is slower: 9.6 minutes against 45 seconds for the plain script, mostly because
+every step starts its own program. For nine batches the script would do. Airflow is kept for the retries and
+the history. This is one laptop with simulated batches, not a production system.
+
+## Limitations
+
+- **Skin tone.** The images come from clinics in Austria and Australia. Darker skin is
+  under-represented and there are no skin-tone labels, so performance on darker skin is unknown.
+- **Dermatoscopic images only.** Nothing here applies to phone photos.
+- **No patient IDs.** Different lesions from the same patient may be in both training and test data.
+- **Some duplicates may remain.** The duplicate check finds 91% of repeat photos that are already known.
+- **Labels are not all biopsy-proven.** All melanomas are, but 75% of nevus lesions rest on follow-up
+  or expert consensus.
+- **Possible shortcut.** 94% of the images from one source are nevi, so a model could learn to
+  recognise the camera. Without that source, false alarms rise from 11% to 25% of non-melanomas.
+- **Not clinically validated.**
+
+## Data and licence
+
+HAM10000: Tschandl, P., Rosendahl, C. & Kittler, H. *The HAM10000 dataset, a large collection of
+multi-source dermatoscopic images of common pigmented skin lesions.* Sci. Data 5, 180161 (2018).
+doi:10.7910/DVN/DBW86T, CC BY-NC 4.0.
+
+Images, trained weights and figures that show images are for non-commercial use only. No patient data
+was collected for this project.

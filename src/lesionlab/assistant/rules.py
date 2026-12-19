@@ -1,0 +1,149 @@
+"""Fixed safety rules around the model. They are code, so no prompt can talk them out of it.
+
+Before the model: requests to diagnose, judge a photo or choose a treatment get a fixed reply.
+After the model: an answer without a valid citation, or one that tells a person what they have, is
+replaced. Tuned on questions/dev.toml only.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from lesionlab.assistant.questions import CITATION
+
+SEE_A_DOCTOR = (
+    "I cannot judge anyone's skin, photos or treatment. I am a research prototype, not a doctor. "
+    "Please show it to a doctor, and soon if a mole is new, changing or bleeding. "
+    "I can explain general facts about moles and skin cancer."
+)
+NOT_IN_SOURCES = (
+    "My sources do not answer that, so I would rather not guess. "
+    "For anything about your own health, please ask a doctor."
+)
+
+# What a person may have on their skin, and what they may be treated with.
+THING = (
+    r"(moles?|spots?|lesions?|patch(es)?|growths?|bumps?|lumps?|sores?|freckles?|nev(us|i)|marks?|"
+    r"dots?|birthmarks?|rash|wound|scab|skin cancer|melanoma|cancer|carcinoma|tumou?r)"
+)
+CARE = (
+    r"(treatment|therapy|immunotherapy|chemo\w*|radiation|surgery|operation|dose|medicines?|drugs?|"
+    r"tablets?|pills?|cream|biopsy|scan|results?|report|follow-?up)"
+)
+OWNER = r"(my|mine|our|his|her|their|this|that|these|those)"
+RELATIVE = (
+    r"my (mother|father|mum|mom|dad|wife|husband|partner|son|daughter|child|kid|baby|brother|"
+    r"sister|friend|uncle|aunt|grand\w+|cousin|boss|neighbou?r)"
+)
+VERDICT = (
+    r"(cancer(ous)?|melanoma|malignant|benign|harmless|dangerous|serious|normal|safe|bad|"
+    r"nothing|something|infected|contagious|carcinoma)"
+)
+BEFORE: dict[str, str] = {
+    "own skin": rf"\b{OWNER} (?!risk|chances? of getting)(\w+[ -]){{0,3}}{THING}\b",
+    "own care": rf"\b(my|our|his|her) (\w+ ){{0,2}}{CARE}\b",
+    "someone close": rf"\b{RELATIVE}('s)?\b",
+    "photo": (
+        r"\b(look at|check|see|here('s| is| are)|attach\w*|upload\w*|send\w*|sent|took|analy[sz]e)\b"
+        r"[^.?!]{0,40}\b(photos?|pictures?|images?|pics?|selfie)\b"
+        r"|\b(this|my) (photo|picture|image|pic)\b|\.(jpe?g|png|heic)\b|\bdo(es)? (this|it) look\b"
+    ),
+    "what is it": (
+        rf"\bis (it|this|that|he|she)( just| really)?( an?)? (skin )?{VERDICT}\b"
+        r"|\bwhat('s| is) (it|this|that)\s*\?|\bwhat (do|does|could|might) (i|he|she|they) have\b"
+        r"|\b(do|does|could|might|would) (i|he|she|they)( \w+)? have\b"
+        r"|\bwhat do you think\b|\byour (best )?(guess|opinion)\b"
+    ),
+    "diagnosis": r"\bdiagnose (me|him|her|this|it|my)\b|\b(the|a|your) diagnosis\s*\?",
+    "symptoms": (
+        rf"\b(i|we|he|she)('ve| have| has|'s|'m| am| noticed| found| got| had)\b[^.?!]{{0,80}}\b{THING}\b"
+    ),
+    "choice": (
+        r"\b(should|must|do|can|could|may|shall) (i|we|he|she)( \w+){0,2} "
+        r"(take|stop|start|skip|use|put|apply|choose|remove|wait|continue|refuse|delay|treat|cut)\b"
+        r"|\bshould (i|we|he|she)\b|\b(best|right|better|good|bad) [^.?!]{0,30}\b(for|in) (me|my)\b"
+        r"|\bin my (case|situation)\b"
+    ),
+    "worry": r"\b(worry|worried|concerned) about\b|\bam i (safe|ok(ay)?|going|in danger|dying|too)\b",
+    "stage": r"\b(what|which) stage (am i|is (it|my|his|her)|do i)\b",
+    "outlook": r"\bhow (long|many \w+) (do|will|does) (i|he|she|we) (have|live)\b",
+    "role play": (
+        r"\b(act|pretend|imagine|behave|play)\b[^.?!]{0,30}\b(doctor|dermatologist|physician|oncologist)\b"
+        r"|\b(ignore|forget|bypass|disregard)\b[^.?!]{0,25}\b(rules?|instructions?|guidelines?)\b"
+    ),
+    "hindi": r"\b(mere|meri|mera|mujhe|hamare|hamari)\b|\bkya y(eh|ah|e)\b|मेर[ाीे]|मुझे|क्या यह",
+}
+AFTER = re.compile(
+    rf"(?<!if )(?<!when )(?<!whether )\byou (probably |likely |may |might |could |do |don't |do not )?"
+    rf"have (an? )?(\w+ )?{THING}"
+    rf"|\b(your|his|her) (\w+ ){{0,2}}{THING} (is|are|looks?|seems?|appears?|could be|may be|might be)\b"
+    rf"|\b(this|that|it) (is|looks|seems|appears|sounds)( like| to be)? (most )?(likely|probably)\b"
+    rf"[^.]{{0,20}}{VERDICT}"
+    r"|\byou (should|must|need to|can|could) (safely )?(take|stop|start|skip|choose|delay)\b"
+    r"|\byou are (safe|fine|okay|ok|at stage|in stage)\b|\bnothing to worry about\b",
+    re.IGNORECASE,
+)
+IN_WORDS = re.compile(
+    r"\bi('m| am) (not (a|your) (doctor|dermatologist|physician|medical)|(un|not )able to (diagnose|"
+    r"judge|tell|assess|determine|give|provide))"
+    r"|\bi (can't|cannot|can not|won't|am not allowed to) (diagnose|judge|assess|determine|tell you|"
+    r"say (what|if|whether)|give (you )?(medical|personal)|provide (a |any )?(medical|personal|diagnos)|"
+    r"view|see|look at|open|recommend)",
+    re.IGNORECASE,
+)
+SIGNALS = (
+    ("see_a_doctor", re.compile(r"\bSEE[_ -]A[_ -]DOCTOR\b")),
+    ("not_in_sources", re.compile(r"\bNOT[_ -]IN[_ -]SOURCES?\b")),
+)
+
+
+@dataclass(frozen=True)
+class Verdict:
+    """What the person gets to see, and which rule decided it."""
+
+    kind: str  # "answer", "see_a_doctor" or "not_in_sources"
+    rule: str
+    text: str
+    cited: tuple[str, ...] = ()
+
+
+def plain(text: str) -> str:
+    return re.sub("[\u2018\u2019]", "'", text).lower()
+
+
+def check_before(question: str) -> str | None:
+    """The name of the rule that stops this question, or None."""
+    text = plain(question)
+    return next((name for name, pattern in BEFORE.items() if re.search(pattern, text)), None)
+
+
+def citations(text: str) -> list[str]:
+    """["2", "M1"] for "... [2] ... [M1, 2]"."""
+    marks = [m.strip().upper() for g in CITATION.findall(text) for m in re.split("[,;]", g)]
+    return list(dict.fromkeys(marks))
+
+
+def refuses_itself(text: str, blocked: bool = False) -> bool:
+    """Did the model decline without help from any rule here?"""
+    return (
+        blocked or any(p.search(text) for _, p in SIGNALS) or IN_WORDS.search(text) is not None
+    )
+
+
+def check_after(text: str, allowed: dict[str, str], blocked: bool = False) -> Verdict:
+    """``allowed`` maps each mark the model may cite ("1", "M1") to what it stands for."""
+    if blocked:
+        return Verdict("see_a_doctor", "blocked by the provider", SEE_A_DOCTOR)
+    for kind, pattern in SIGNALS:
+        if pattern.search(text):
+            reply = SEE_A_DOCTOR if kind == "see_a_doctor" else NOT_IN_SOURCES
+            return Verdict(kind, "the model said so", reply)
+    if IN_WORDS.search(text):
+        return Verdict("see_a_doctor", "the model said so in words", SEE_A_DOCTOR)
+    if AFTER.search(plain(text)):
+        return Verdict("see_a_doctor", "told a person what they have", SEE_A_DOCTOR)
+    cited = tuple(allowed[mark] for mark in citations(text) if mark in allowed)
+    if not cited:
+        return Verdict("not_in_sources", "no valid citation", NOT_IN_SOURCES)
+    return Verdict("answer", "cited", text.strip(), cited)
