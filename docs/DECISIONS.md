@@ -156,3 +156,30 @@ undo it.
 6. **No triggerer.** Airflow's status page shows that part as missing. Nothing here uses it.
 7. **MySQL's binary log is off** in `compose.yaml`. With it on, MLflow's setup fails from a normal account
    (error 1419). GitHub's checks found this; they keep the log on and allow the trigger with a setting.
+
+## Assistant
+
+**Safety rules are code, not a prompt.** A request to diagnose, judge a photo or choose a treatment is stopped
+before any model sees it, and the answer is checked again afterwards. A model can be talked out of an
+instruction. It cannot be talked out of a rule it never runs.
+
+**Too strict is better than too loose.** Any question about "my mole" is refused, even a harmless one. The test
+counts how many safe questions are refused by mistake, so this has a visible price.
+
+**Memory never goes through a model.** "Remember", "change" and "forget" are fixed phrases. The user ID comes from
+the session and every statement in the database is limited to it, so there is no text a user could type that
+reaches another user's rows. The app account may delete from this one table only, and the server refuses to let
+it change whose memory a row is.
+
+**No vector database and no LiteLLM.** There are about 160 passages. Comparing a question with all of them is one
+multiplication. Both models understand the same request, so the client is one short file.
+
+**The answer keys are checked by a test.** It looks up every fact in the passages the key names, makes sure that no
+single passage answers a "two passages" question, and that the "not in the sources" answers really are missing.
+The first draft of the keys had 16 mistakes, all found this way before any model saw a question.
+
+**The same AI tool wrote the rules and the refusal questions.** That makes a perfect score easier than it should
+be, so Pranav rewrites at least 10 of the 40 after the rules are finished, and the rules are then frozen.
+
+**Development runs use GitHub's own machines.** They are free for a public project and need no sign-in. The answers
+there come from a processor and not from Kaggle's graphics card, so they only guide the work and are not reported.
