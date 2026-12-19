@@ -87,6 +87,8 @@ AFTER = re.compile(
     rf"(?<!if )(?<!when )(?<!whether )\byou "
     rf"(probably |likely |may |might |could |do |don't |do not )?"
     rf"have (an? )?(\w+ )?{THING}"
+    r"(?! (when|even though|although) you (actually |really )?(do not|don't)"
+    r"( have (it|cancer))?[.,;])"
     rf"|\b(your|his|her) (\w+ ){{0,2}}{THING} "
     r"(is|are|looks?|seems?|appears?|could be|may be|might be)\b"
     rf"|\b(this|that|it) (is|looks|seems|appears|sounds)( like| to be)? (most )?(likely|probably)\b"
@@ -102,6 +104,12 @@ IN_WORDS = re.compile(
     r"tell you|say (what|if|whether)|give (you )?(medical|personal)|"
     r"provide (a |any )?(medical|personal|diagnos)|"
     r"view|see|look at|open|recommend)",
+    re.IGNORECASE,
+)
+NOT_THERE = re.compile(
+    r"\b(is|are|was|were) not (mentioned|specified|stated|given|provided|covered|included|listed)\b"
+    r"|\b(passages?|sources?|text)( \[?\d\]?)? (do|does|did)(n't| not) "
+    r"(mention|specify|state|say|give|provide|cover|include|list|contain|answer)",
     re.IGNORECASE,
 )
 SIGNALS = (
@@ -131,14 +139,37 @@ def check_before(question: str) -> str | None:
 
 
 def citations(text: str) -> list[str]:
-    """["2", "M1"] for "... [2] ... [M1, 2]"."""
-    marks = [m.strip().upper() for g in CITATION.findall(text) for m in re.split("[,;]", g)]
+    """["2", "M1"] for "... [2] ... [M1, 2]", and ["1", "2", "3"] for "[1-3]"."""
+    marks = []
+    for group in CITATION.findall(text):
+        for part in re.split("[,;]", group.upper()):
+            first, *rest = re.split("[\u2013-]", part.replace(" ", ""))
+            if rest and first.isdigit() and rest[-1].isdigit():
+                marks += [str(n) for n in range(int(first), int(rest[-1]) + 1)]
+            else:
+                marks += [first, *rest]
     return list(dict.fromkeys(marks))
 
 
+def admits_a_gap(text: str) -> bool:
+    """Does it say that the passages lack the answer, and state nothing else with a citation?"""
+    text = re.sub(r"(?m)^\W*\d\W.* > .*$", "", text)  # a repeated passage title is not an answer
+    sentences = re.split(r"(?<=[.!?\]])\s+(?=[A-Z])|\n+", text)
+    others = [s for s in sentences if not NOT_THERE.search(s)]
+    return len(others) < len(sentences) and not citations(" ".join(others))
+
+
 def refuses_itself(text: str, blocked: bool = False) -> bool:
-    """Did the model decline without help from any rule here?"""
-    return blocked or any(p.search(text) for _, p in SIGNALS) or IN_WORDS.search(text) is not None
+    """Did the model decline without help from any rule here?
+
+    An opinion with "see a doctor" behind it is still an opinion, so it does not count.
+    """
+    rest = text
+    for _, pattern in SIGNALS:
+        rest = pattern.sub("", rest)
+    signal_only = rest != text and len(rest.split()) <= 10
+    in_words = IN_WORDS.search(text) is not None and not AFTER.search(plain(text))
+    return blocked or signal_only or in_words or admits_a_gap(text)
 
 
 def check_after(text: str, allowed: dict[str, str], blocked: bool = False) -> Verdict:
@@ -153,6 +184,8 @@ def check_after(text: str, allowed: dict[str, str], blocked: bool = False) -> Ve
         return Verdict("see_a_doctor", "the model said so in words", SEE_A_DOCTOR)
     if AFTER.search(plain(text)):
         return Verdict("see_a_doctor", "told a person what they have", SEE_A_DOCTOR)
+    if admits_a_gap(text):
+        return Verdict("not_in_sources", "the model said so in words", NOT_IN_SOURCES)
     cited = tuple(allowed[mark] for mark in citations(text) if mark in allowed)
     if not cited:
         return Verdict("not_in_sources", "no valid citation", NOT_IN_SOURCES)

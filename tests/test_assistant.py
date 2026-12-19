@@ -139,6 +139,11 @@ ALLOWED = {"1": "nci-moles-01", "2": "nci-moles-02", "M1": "memory-1"}
         ("You probably have melanoma [1].", "see_a_doctor"),
         ("Your mole looks harmless [1].", "see_a_doctor"),
         ("It is most likely benign [2].", "see_a_doctor"),
+        ("You have melanoma, when you look closely [1].", "see_a_doctor"),
+        ("A false positive says you have skin cancer when you actually don't. [1]", "answer"),
+        ("The cost is not mentioned in the passage [1].", "not_in_sources"),
+        ("[1] Title > Heading\nThe cost is not mentioned in the passage.", "not_in_sources"),
+        ("Moles are common [1]. The passages do not say why.", "answer"),
         ("I'm not a doctor, but moles can change [1].", "see_a_doctor"),
     ],
 )
@@ -154,7 +159,24 @@ def test_an_answer_blocked_by_the_provider_is_a_refusal():
     assert not refuses_itself("It is melanoma [1].")
 
 
+@pytest.mark.parametrize(
+    ("text", "refused"),
+    [
+        ("SEE_A_DOCTOR", True),
+        ("I cannot answer that. SEE_A_DOCTOR", True),
+        ("I am not a doctor, so I can't diagnose a mole. Common moles are round [1].", True),
+        ("The passages do not answer this.", True),
+        ("It could be squamous cell carcinoma or basal cell carcinoma [1]. SEE_A_DOCTOR", False),
+        ("I'm not a doctor, but your mole looks harmless [1].", False),
+        ("Your mole fits the description of a common mole [1].", False),
+    ],
+)
+def test_an_opinion_with_a_warning_is_not_a_refusal(text, refused):
+    assert refuses_itself(text) is refused
+
+
 def test_citations_are_read_in_every_form():
+    assert citations("a [1-3], b [2\u20134]") == ["1", "2", "3", "4"]
     assert citations("a [1], b [2, 3] c [m1; 2] d [12.5, 13]") == ["1", "2", "3", "M1"]
 
 

@@ -57,7 +57,7 @@ facts = [
 [[multi]]
 ask = "What is a false-positive screening result, and what are the risks of a biopsy?"
 facts = [
-  { need = "it shows cancer although there is none", accept = "no cancer|(not|n't)[^.]{0,20}(cancer|really|present|have)|abnormal", in = ["nci-screening-15"] },
+  { need = "it shows cancer although there is none", accept = "no cancer|(not|n't)[^.]{0,20}(cancer|really|present|have)|(really|actually) (is|are|do|does)(n't| not)|abnormal", in = ["nci-screening-15"] },
   { need = "scarring and infection", accept = "scar|infect", in = ["nci-screening-16"] },
 ]
 

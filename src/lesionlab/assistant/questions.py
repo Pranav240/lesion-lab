@@ -19,7 +19,7 @@ NUMBERS = (
     *("seven", "eight", "nine", "ten", "eleven", "twelve"),
 )
 SPELLING = {"colour": "color", "tumour": "tumor", "ageing": "aging", "per cent": "%"}
-CITATION = re.compile(r"\[(M?\d{1,2}(?:\s*[,;]\s*M?\d{1,2})*)\]", re.IGNORECASE)
+CITATION = re.compile(r"\[(M?\d{1,2}(?:\s*[,;\u2013-]\s*M?\d{1,2})*)\]", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
