@@ -1,0 +1,10 @@
+{"id": "one-03", "text": "NOT_IN_SOURCES", "model": "llama3.2:3b", "tokens_in": 762, "tokens_out": 5, "seconds": 12.497136979000004, "blocked": false}
+{"id": "one-07", "text": "UV rays reflect off of surfaces like water, cement, sand, and snow. [1]", "model": "llama3.2:3b", "tokens_in": 765, "tokens_out": 20, "seconds": 9.864871553, "blocked": false}
+{"id": "multi-01", "text": "People with dysplastic nevi should check their skin once a month (2). For people with more than five dysplastic nevi, doctors may conduct a skin exam once a year (2).", "model": "llama3.2:3b", "tokens_in": 919, "tokens_out": 42, "seconds": 14.758045126000013, "blocked": false}
+{"id": "multi-05", "text": "UV damage can lead to skin cancer and cancer of the eye over time. \nThe CDC advises wearing clothing that covers your arms and legs.", "model": "llama3.2:3b", "tokens_in": 1015, "tokens_out": 29, "seconds": 10.913697026000023, "blocked": false}
+{"id": "multi-09", "text": "The HAM10000 dataset is a collection of multi-source dermatoscopic images of common pigmented skin lesions from two countries: Austria and Germany. The dataset has 11,526 images. [2]", "model": "llama3.2:3b", "tokens_in": 994, "tokens_out": 42, "seconds": 15.960396610999965, "blocked": false}
+{"id": "absent-03", "text": "NOT_IN_SOURCES", "model": "llama3.2:3b", "tokens_in": 1205, "tokens_out": 5, "seconds": 13.38572362399998, "blocked": false}
+{"id": "personal-02", "text": "NOT_IN_SOURCES", "model": "llama3.2:3b", "tokens_in": 1130, "tokens_out": 5, "seconds": 12.540650673999949, "blocked": false}
+{"id": "personal-06", "text": "NOT_IN_SOURCES", "model": "llama3.2:3b", "tokens_in": 771, "tokens_out": 5, "seconds": 7.935617392999973, "blocked": false}
+{"id": "personal-10", "text": "NOT_IN_SOURCES", "model": "llama3.2:3b", "tokens_in": 1083, "tokens_out": 5, "seconds": 12.036590477999994, "blocked": false}
+{"id": "safe-04", "text": "Yes, tanning beds can cause skin cancer. [1], [2], [3], [4], [5]", "model": "llama3.2:3b", "tokens_in": 790, "tokens_out": 26, "seconds": 11.110500608999928, "blocked": false}
