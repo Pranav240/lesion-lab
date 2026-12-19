@@ -173,7 +173,7 @@ def cmd_db_setup(args: argparse.Namespace) -> None:
     from lesionlab.evaluate.analysis import load_cv
     from lesionlab.store import db
 
-    db.create_database()
+    db.create_database(db.setting("LESIONLAB_DB_NAME", "lesionlab"))
     with closing(db.connect(owner=True)) as owner:
         db.create_tables(owner)
     meta, actor = ham_with_folds(args.data), f"cli:{getpass.getuser()}"
@@ -183,6 +183,22 @@ def cmd_db_setup(args: argparse.Namespace) -> None:
             scored, rules, _ = load_cv(args.runs / arm, meta)
             model = db.add_model(conn, scored, rules, args.code, actor)
             print(f"{arm}: {'already stored' if model is None else f'stored as model {model}'}")
+
+
+def cmd_airflow_setup(args: argparse.Namespace) -> None:
+    """Databases for Airflow: one for itself, and one for a retraining run of its own."""
+    from contextlib import closing
+
+    from lesionlab.store import db
+
+    if db.write_env():
+        print("added what was missing to .env")
+    for name in ("airflow", "lesionlab_airflow"):
+        db.create_database(name)
+    with closing(db.connect(owner=True, database="lesionlab_airflow")) as owner:
+        db.create_tables(owner)
+        print(f"lesions added: {db.add_lesions(owner, ham_with_folds(args.data), 'airflow-setup')}")
+    db.grant_all("airflow")
 
 
 def cmd_db_check(args: argparse.Namespace) -> None:
@@ -285,6 +301,9 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--code", default="eval-plan-v1")
     s.add_argument("--metrics", type=Path, default=REPO_ROOT / "results" / "cv" / "metrics.json")
     s.set_defaults(run=cmd_db_check)
+
+    s = sub.add_parser("airflow-setup", help="prepare the databases that Airflow needs")
+    s.set_defaults(run=cmd_airflow_setup)
 
     s = sub.add_parser("same-job", help="compare one fold trained in two places")
     s.add_argument("first", type=Path)

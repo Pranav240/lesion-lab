@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import getpass
 import json
+import sys
 import time
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
@@ -24,6 +25,7 @@ from lesionlab.retrain.schedule import FINAL_FOLD, N_START, Batch, schedule
 from lesionlab.retrain.steps import Photos, Steps
 from lesionlab.store import db
 
+REFUSED = 99  # exit code of `step check` for a batch that must not be used
 FINAL_CHECK = Lock("docs/RETRAIN_PLAN.md", "retrain-plan-v", "results/retrain/ledger.jsonl")
 
 
@@ -129,7 +131,10 @@ def main() -> None:
             run = {"commit": commit, "uncommitted_changes": changed, "seconds": seconds}
             write_json(args.out / "run.json", run)
         elif args.command == "step":
-            print(run_step(steps, args.name, args.batch))
+            result = run_step(steps, args.name, args.batch)
+            print(f"{args.batch}: {args.name}: {result}")
+            if (args.name, result) == ("check", "False"):
+                sys.exit(REFUSED)
         elif args.command == "history":
             write_history(args.out, steps.history())
         elif args.command == "champion":

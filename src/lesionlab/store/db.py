@@ -26,7 +26,11 @@ if TYPE_CHECKING:  # these bring in PyTorch, which storing and retraining do not
 
 ENV_FILE = REPO_ROOT / ".env"
 APP_USER = "lesionlab_app"
-PASSWORDS = ("LESIONLAB_DB_ROOT_PASSWORD", "LESIONLAB_DB_APP_PASSWORD")
+PASSWORDS = (
+    "LESIONLAB_DB_ROOT_PASSWORD",
+    "LESIONLAB_DB_APP_PASSWORD",
+    "LESIONLAB_AIRFLOW_SECRET",  # signs messages between the parts of Airflow
+)
 
 
 def write_env(path: Path = ENV_FILE) -> list[str]:
@@ -37,7 +41,7 @@ def write_env(path: Path = ENV_FILE) -> list[str]:
     if new:
         if text and not text.endswith("\n"):
             text += "\n"
-        text += "".join(f"{name}={secrets.token_urlsafe(24)}\n" for name in new)
+        text += "".join(f"{name}={secrets.token_urlsafe(48)}\n" for name in new)
         path.write_text(text, encoding="utf-8")
     return new
 
@@ -80,10 +84,15 @@ def transaction(conn: Connection) -> Iterator[pymysql.cursors.Cursor]:
         raise
 
 
-def create_database() -> None:
-    """Make the configured database if it is not there yet."""
+def create_database(name: str) -> None:
     with closing(connect(owner=True, database="mysql")) as conn, conn.cursor() as cur:
-        cur.execute(f"CREATE DATABASE IF NOT EXISTS `{setting('LESIONLAB_DB_NAME', 'lesionlab')}`")
+        cur.execute(f"CREATE DATABASE IF NOT EXISTS `{name}`")
+
+
+def grant_all(name: str) -> None:
+    """For a database whose tables another program manages, such as Airflow's."""
+    with closing(connect(owner=True, database="mysql")) as conn, conn.cursor() as cur:
+        cur.execute(f"GRANT ALL ON `{name}`.* TO {APP_USER}")
 
 
 def create_tables(conn: Connection) -> None:
