@@ -1,12 +1,13 @@
-# Backup if the account gets no GPU: one fold of model A on 4 CPU cores. See docs/AZUREML_PLAN.md.
+# One fold of model A on 4 CPU cores: the backup job in docs/AZUREML_PLAN.md. The account was refused
+# a GPU on 19 December 2026 (ResourceNotAvailableForOffer), so the planned T4 job could not run.
 $schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
 display_name: model-a-fold-0-cpu
 experiment_name: lesionlab-comparison
 code: job
-command: bash train_fold.sh baseline_cnn cpu ${{outputs.runs}}
+command: bash train_fold.sh baseline_cnn ${{outputs.runs}}
 environment:
-  image: mcr.microsoft.com/azureml/curated/acpt-pytorch-2.8-cuda12.6:22
-compute: azureml:four-cores
+  image: mcr.microsoft.com/devcontainers/python:3.3.4-3.12-bookworm
+compute: azureml:four-cores # one Standard_F4s_v2, switched off 2 minutes after the job
 outputs:
   runs:
     type: uri_folder
