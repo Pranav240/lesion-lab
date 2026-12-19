@@ -1,0 +1,26 @@
+# Local services. Passwords come from .env, which `uv run lesionlab db-env` writes and git ignores.
+name: lesionlab
+services:
+  mysql:
+    image: mysql:8.4
+    command:
+      - --innodb-buffer-pool-size=128M
+      - --performance-schema=OFF
+      - --skip-log-bin
+      - --mysqlx=OFF
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LESIONLAB_DB_ROOT_PASSWORD:?run "uv run lesionlab db-env" first}
+      MYSQL_DATABASE: lesionlab
+    ports:
+      - "127.0.0.1:3307:3306" # this laptop only; 3306 is left free for other MySQL servers
+    volumes:
+      - mysql:/var/lib/mysql
+    mem_limit: 700m
+    healthcheck:
+      # Over the network, because the server answers on its socket before it is fully set up.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+volumes:
+  mysql:

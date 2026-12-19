@@ -14,7 +14,9 @@ Testing honestly how well a small neural network recognises melanoma in dermatos
 | Cross-validation | [Reported on 19 December 2026](results/cv/tables.md): 3 models, 5 folds each |
 | Locked test set | [Opened once, on 19 December 2026](results/final_test/tables.md). The result held |
 | Reading synthetic lab reports: free local reader vs Azure | [Done on 19 December 2026](results/intake/summary.json). Azure was not needed |
-| MySQL, Airflow, chat assistant, Neo4j, other Azure comparisons | Planned, not built |
+| MySQL store for lesions, predictions and an audit log | Built. SQL recounts the cross-validation results and they match |
+| Azure Machine Learning comparison | [Plan approved on 19 December 2026](docs/AZUREML_PLAN.md). No result yet |
+| Airflow, chat assistant, Neo4j, Azure OpenAI comparison | Planned, not built |
 
 ## Why this exists
 
@@ -180,6 +182,20 @@ uv run lesionlab gradcam
 
 The document comparison needs extra packages: `uv sync --extra intake`, then
 `uv run lesionlab intake-dev` reads the synthetic development reports with the free local reader.
+
+The MySQL store needs Docker. It runs on this machine only, with random passwords kept in `.env`,
+which git ignores:
+
+```bash
+uv sync --all-extras
+uv run lesionlab db-env
+docker compose up -d --wait mysql
+uv run lesionlab db-setup
+uv run lesionlab db-check
+```
+
+`db-check` counts found and missed melanomas from the stored risks and cutoffs, and fails if any
+number differs from the published report.
 
 Data is stored next to the repo in `../data`, or wherever `LESIONLAB_DATA` points. The dataset
 and the weights are never committed; the only photos here are the 16 in the Grad-CAM picture.

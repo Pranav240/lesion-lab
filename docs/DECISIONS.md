@@ -78,3 +78,24 @@ only result that counts is the fresh evaluation set read after the rules were fr
 set Azure was 0.3 points better [-0.5, +1.3] on image-only reports, and the plan asked for at least 5.
 Many of the blank fields on both sides could be recovered with looser rules, but the rules stay as
 they were frozen: changing them after seeing this set would make its result meaningless.
+
+## MySQL store
+
+**What it is for.** One place for lesions, images, predictions, cutoffs and a log of every change, so
+later parts (retraining, the assistant) read the same facts. Files would do for a single report. They
+would not stop two programs from writing at once or a bad row from getting in.
+
+**The rules live in the database.** A photo must belong to a known lesion, a lesion to one fold, and a
+risk must lie between 0 and 1. A load either finishes completely or leaves nothing behind.
+
+**Two accounts.** The owner creates tables. The app account can only read and add rows.
+
+**The audit log cannot be edited.** Changing or deleting an entry is refused, even for the owner. The
+owner could still drop the whole table, so this protects against mistakes and not against an attacker
+who has the owner's password.
+
+**Cutoffs are stored, not decisions.** Found and missed are worked out in SQL from each risk and its
+fold's cutoff, so the count is a real second check of the Python report.
+
+**Limits.** This is one small server on a laptop with about 7,400 lesions. It shows sound design, not
+experience with large databases.

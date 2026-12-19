@@ -29,6 +29,9 @@ intake = [
     "rapidocr>=3.10",
     "reportlab>=5.1",
 ]
+store = [
+    "pymysql[rsa]>=1.1",
+]
 
 [dependency-groups]
 dev = [
