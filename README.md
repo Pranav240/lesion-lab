@@ -100,6 +100,11 @@ drawn at random with a fixed seed. The outer edge of the photo is 49% of its are
 | Not melanoma, false alarm | 300 | 24% | 6 |
 | Not melanoma, cleared | 300 | 20% | 44 |
 
+![Photos beside copies that stay bright only where the model looked](results/gradcam/gradcam.png)
+
+*Each photo is beside a copy that stays bright only where model C looked. The first four of each
+random group are shown. Photos: HAM10000 (Tschandl et al., 2018), CC BY-NC 4.0, cropped and dimmed.*
+
 - **When it finds a melanoma, it looks at the middle of the photo,** where the lesion normally is.
 - **It looks at the middle for most missed melanomas too.** So the misses are mostly not a matter of
   looking in the wrong place.
@@ -141,8 +146,8 @@ uv run lesionlab report
 uv run lesionlab gradcam
 ```
 
-Data is stored next to the repo in `../data`, or wherever `LESIONLAB_DATA` points. Images and
-weights are never committed.
+Data is stored next to the repo in `../data`, or wherever `LESIONLAB_DATA` points. The dataset
+and the weights are never committed; the only photos here are the 16 in the Grad-CAM picture.
 
 ## Limitations
 
