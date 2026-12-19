@@ -13,9 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: >-
-          ${{ fromJSON(startsWith(github.ref_name, 'run/memory') && '["memory"]'
-          || '["1/4", "2/4", "3/4", "4/4", "memory practice"]') }}
+        task: ["find"]
     env:
       LESIONLAB_DB_ROOT_PASSWORD: ci-only
       LESIONLAB_DB_APP_PASSWORD: ci-only-app
@@ -43,7 +41,7 @@ jobs:
       - run: uv sync --locked --all-extras
       - name: Download the two models
         run: |
-          for model in llama3.2:3b nomic-embed-text; do
+          for model in nomic-embed-text; do
             curl -sf --retry 5 --retry-all-errors http://localhost:11434/api/pull \
               -d "{\"model\": \"$model\", \"stream\": false}"
           done
@@ -57,6 +55,7 @@ jobs:
         env:
           PART: ${{ strategy.job-index }}
           TASK: ${{ matrix.task }}
+      - run: uv run python exp/find.py
       - name: Memory check
         if: startsWith(matrix.task, 'memory')
         run: |
