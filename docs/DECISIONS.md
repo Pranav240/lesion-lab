@@ -78,3 +78,23 @@ only result that counts is the fresh evaluation set read after the rules were fr
 set Azure was 0.3 points better [-0.5, +1.3] on image-only reports, and the plan asked for at least 5.
 Many of the blank fields on both sides could be recovered with looser rules, but the rules stay as
 they were frozen: changing them after seeing this set would make its result meaningless.
+
+## Azure Machine Learning
+
+**Cut after one measured run.** The job worked on the first try. The account was refused a GPU, training
+on a CPU took five times as long as on Kaggle, and no later part of the project needs a paid GPU.
+
+**Steps done by hand.** Kaggle: open the notebook, choose the GPU, run it, download the results. Azure:
+switch on eight services, add a command-line tool, sign in again with a second step, ask for a GPU,
+create a workspace and a machine, send the job, download the results, delete everything. Most of the
+Azure steps are needed only once, and a script can do nearly all of them.
+
+**The planned Microsoft image was not used.** It is 16 GB and made for GPUs. The CPU job used a small
+Python image with the PyTorch version Kaggle had.
+
+## The inner split is now a file
+
+Kaggle's scikit-learn was older than 1.8. Its version was not recorded, but rebuilding the split with 1.5,
+1.6 and 1.7 gives the same photos in all five folds, and 1.8 and 1.10 give different ones. A fixed seed is
+not enough when a library can change what the seed means. `splits/inner_validation.csv` was made from the
+photos the published runs saved. Rebuilding the cross-validation report afterwards gave identical files.
