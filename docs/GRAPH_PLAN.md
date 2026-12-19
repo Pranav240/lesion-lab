@@ -1,9 +1,9 @@
 # Neo4j against plain search plan, version 1
 
-Status: DRAFT, waiting for Pranav's approval
+Status: APPROVED by Pranav on 19 December 2026
 
 Drafted on 19 December 2026, before any locked test question of the assistant had been opened, so its results did not
-shape this plan. Once approved, it is tagged `graph-plan-v1` and nothing in it changes without a new version.
+shape this plan. It is tagged `graph-plan-v1`, and nothing in it changes without a new version.
 
 **Research prototype, not medical advice.**
 
@@ -23,7 +23,9 @@ uses a virus work, and for which stage is it used?" The second passage is reache
 | **Words** | Closeness, plus a bonus for passages that contain the terms in the question. No graph |
 | **Graph** | Starts from the closest passages and the question's terms, then follows links in Neo4j for at most two steps |
 
-Each one keeps its five best. **"Words" is there to keep the comparison fair.** The graph also uses terms. If simple word matching does as well as the
+Each one keeps its five best.
+
+**"Words" is there to keep the comparison fair.** The graph also uses terms. If simple word matching does as well as the
 graph, the links add nothing and a graph database is not needed.
 
 Everything else is the same: the 164 passages, `nomic-embed-text` for closeness, five passages, `llama3.2:3b`, its prompt and
