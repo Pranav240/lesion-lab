@@ -18,7 +18,8 @@ Testing honestly how well a small neural network recognises melanoma in dermatos
 | MySQL store for lesions, predictions and an audit log | Built. SQL recounts the cross-validation results and they match |
 | Simulated retraining with a fixed promotion rule | [Done on 19 December 2026](results/retrain/batches.csv). Shuffled labels got past the gate |
 | Airflow runs the retraining steps | [Passed its three tests on 19 December 2026](results/airflow/recovery_test.json), so it stays |
-| Chat assistant, Neo4j, Azure OpenAI comparison | Planned, not built |
+| Chat assistant with memory, and its Azure OpenAI comparison | Built, not tested yet. The [plan](docs/ASSISTANT_PLAN.md) is locked |
+| Neo4j against plain search | Planned, not built |
 
 ## Why this exists
 
