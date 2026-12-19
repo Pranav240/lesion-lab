@@ -1,0 +1,5 @@
+group,lesions,no_heat,median_edge_share,mostly_edge,edge_area
+"Melanoma, found",300,0,0.2763,0.0000,0.4898
+"Melanoma, missed",136,1,0.2353,0.0662,0.4898
+"Not melanoma, false alarm",300,0,0.2372,0.0200,0.4898
+"Not melanoma, cleared",300,40,0.1998,0.1467,0.4898
