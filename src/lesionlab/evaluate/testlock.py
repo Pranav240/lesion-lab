@@ -23,12 +23,21 @@ class Lock:
     tag: str
     ledger: str
     frozen: tuple[str, ...] = ()  # code that must also be unchanged since the tag
+    frozen_tag: str = ""  # for code that is finished after the plan: its own tag
 
 
 IMAGE_TEST = Lock(PLAN, PLAN_TAG, LEDGER)
 # The field rules and readers are frozen with the plan, so they cannot be tuned on the results.
 DOCUMENT_TEST = Lock(
     "docs/INTAKE_PLAN.md", "intake-plan-v", "results/intake/ledger.jsonl", ("src/lesionlab/intake",)
+)
+# The plan came first. The prompts, rules, texts and questions were finished and frozen later.
+ASSISTANT_TEST = Lock(
+    "docs/ASSISTANT_PLAN.md",
+    "assistant-plan-v",
+    "results/assistant/ledger.jsonl",
+    ("src/lesionlab/assistant", "sources", "questions"),
+    "assistant-frozen-v",
 )
 
 
@@ -50,14 +59,21 @@ def open_test_set(repo: Path, reason: str | None = None, lock: Lock = IMAGE_TEST
     plan = repo / lock.plan
     if not plan.exists() or "Status: APPROVED" not in plan.read_text(encoding="utf-8"):
         raise TestSetLocked(f"{lock.plan} is not approved")
-    tags = _git(repo, "tag", "--list", f"{lock.tag}*", "--sort=-version:refname").splitlines()
-    if not tags:
-        raise TestSetLocked(f"the plan has no {lock.tag}1 tag")
-    changed = _git(repo, "diff", "--name-only", tags[0], "--", lock.plan, *lock.frozen)
-    if changed:
-        raise TestSetLocked(
-            f"changed after it was tagged {tags[0]}: {changed.replace(chr(10), ', ')}"
-        )
+    if lock.frozen_tag:
+        checks = [(lock.tag, (lock.plan,)), (lock.frozen_tag, lock.frozen)]
+    else:
+        checks = [(lock.tag, (lock.plan, *lock.frozen))]
+    newest = []
+    for prefix, paths in checks:
+        tags = _git(repo, "tag", "--list", f"{prefix}*", "--sort=-version:refname").splitlines()
+        if not tags:
+            raise TestSetLocked(f"{lock.plan} has no {prefix}1 tag")
+        changed = _git(repo, "diff", "--name-only", tags[0], "--", *paths)
+        if changed:
+            raise TestSetLocked(
+                f"changed after it was tagged {tags[0]}: {changed.replace(chr(10), ', ')}"
+            )
+        newest.append(tags[0])
     if _git(repo, "status", "--porcelain"):
         raise TestSetLocked("commit or stash your changes first, so the result matches a commit")
     ledger = repo / lock.ledger
@@ -71,7 +87,8 @@ def open_test_set(repo: Path, reason: str | None = None, lock: Lock = IMAGE_TEST
         "attempt": len(previous) + 1,
         "time_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "commit": _git(repo, "rev-parse", "HEAD"),
-        "plan": tags[0],
+        "plan": newest[0],
+        **({"frozen": newest[1]} if lock.frozen_tag else {}),
         "reason": reason or "first and planned use",
     }
     ledger.parent.mkdir(parents=True, exist_ok=True)

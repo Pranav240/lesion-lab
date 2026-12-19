@@ -1,7 +1,8 @@
 """Connect to MySQL, create the tables and store cross-validation results.
 
-Two accounts are used. The owner creates tables. The app account can read, add rows and nothing
-else, so day-to-day code cannot drop a table or rewrite a result.
+Two accounts are used. The owner creates tables. The app account can read and add rows, so
+day-to-day code cannot drop a table or rewrite a result. The one exception is the assistant's
+memories, which users can change and delete.
 """
 
 from __future__ import annotations
@@ -108,6 +109,7 @@ def create_tables(conn: Connection) -> None:
         cur.execute(f"ALTER USER {APP_USER} IDENTIFIED BY %s", (password,))
         database = conn.db.decode() if isinstance(conn.db, bytes) else conn.db
         cur.execute(f"GRANT SELECT, INSERT ON `{database}`.* TO {APP_USER}")
+        cur.execute(f"GRANT UPDATE (text), DELETE ON `{database}`.memories TO {APP_USER}")
         # MLflow manages its own tables, so it gets its own database and full rights only there.
         cur.execute(f"CREATE DATABASE IF NOT EXISTS `{database}_mlflow`")
         cur.execute(f"GRANT ALL ON `{database}_mlflow`.* TO {APP_USER}")

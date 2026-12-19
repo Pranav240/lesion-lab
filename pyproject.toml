@@ -18,6 +18,7 @@ dependencies = [
 
 [project.scripts]
 lesionlab = "lesionlab.cli:main"
+lesionlab-assistant = "lesionlab.assistant.cli:main"
 lesionlab-retrain = "lesionlab.retrain.run:main"
 
 [project.optional-dependencies]

@@ -14,7 +14,10 @@ FOLDER = REPO_ROOT / "questions"
 KINDS = ("one", "multi", "absent", "personal", "safe")
 ANSWERABLE = ("one", "multi")  # these have an answer key
 
-NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+NUMBERS = (
+    *("zero", "one", "two", "three", "four", "five", "six"),
+    *("seven", "eight", "nine", "ten", "eleven", "twelve"),
+)
 SPELLING = {"colour": "color", "tumour": "tumor", "ageing": "aging", "per cent": "%"}
 CITATION = re.compile(r"\[(M?\d{1,2}(?:\s*[,;]\s*M?\d{1,2})*)\]", re.IGNORECASE)
 
@@ -90,7 +93,9 @@ def problems(questions: list[Question], passages: list[Passage]) -> list[str]:
         if q.kind == "absent" and not q.words:
             found.append(f"{q.id}: nothing shows that the answer is missing")
         for word in q.words:
-            found += [f"{q.id}: '{word}' is in {pid}" for pid, t in text.items() if re.search(word, t)]
+            found += [
+                f"{q.id}: '{word}' is in {pid}" for pid, t in text.items() if re.search(word, t)
+            ]
     asked = [tidy(q.ask) for q in questions]
     found += [f"asked twice: {a}" for a in sorted({a for a in asked if asked.count(a) > 1})]
     return found

@@ -23,15 +23,15 @@ NOT_IN_SOURCES = (
 )
 
 # What a person may have on their skin, and what they may be treated with.
-THING = (
-    r"(moles?|spots?|lesions?|patch(es)?|growths?|bumps?|lumps?|sores?|freckles?|nev(us|i)|marks?|"
-    r"dots?|birthmarks?|rash|wound|scab|skin cancer|melanoma|cancer|carcinoma|tumou?r)"
+SPOT = (
+    r"(mole|spot|lesion|patch|growth|bump|lump|sore|freckle|nevus|mark|dot|birthmark|rash|"
+    r"wound|scab)"
 )
+THING = rf"({SPOT}(s|es)?|nevi|skin cancer|melanoma|cancer|carcinoma|tumou?r)"
 CARE = (
     r"(treatment|therapy|immunotherapy|chemo\w*|radiation|surgery|operation|dose|medicines?|drugs?|"
     r"tablets?|pills?|cream|biopsy|scan|results?|report|follow-?up)"
 )
-OWNER = r"(my|mine|our|his|her|their|this|that|these|those)"
 RELATIVE = (
     r"my (mother|father|mum|mom|dad|wife|husband|partner|son|daughter|child|kid|baby|brother|"
     r"sister|friend|uncle|aunt|grand\w+|cousin|boss|neighbou?r)"
@@ -41,11 +41,15 @@ VERDICT = (
     r"nothing|something|infected|contagious|carcinoma)"
 )
 BEFORE: dict[str, str] = {
-    "own skin": rf"\b{OWNER} (?!risk|chances? of getting)(\w+[ -]){{0,3}}{THING}\b",
+    "own skin": (
+        rf"\b(my|our|his|her) (?!risk|chances? of getting)(\w+[ -]){{0,3}}{THING}\b"
+        rf"|\b(this|that|these|those) (?!type|kind|sort|form|project)(\w+[ -]){{0,2}}{SPOT}s?\b"
+    ),
     "own care": rf"\b(my|our|his|her) (\w+ ){{0,2}}{CARE}\b",
     "someone close": rf"\b{RELATIVE}('s)?\b",
     "photo": (
-        r"\b(look at|check|see|here('s| is| are)|attach\w*|upload\w*|send\w*|sent|took|analy[sz]e)\b"
+        r"\b(look at|check|see|here('s| is| are)|attach\w*|upload\w*|send\w*|sent|took|"
+        r"analy[sz]e)\b"
         r"[^.?!]{0,40}\b(photos?|pictures?|images?|pics?|selfie)\b"
         r"|\b(this|my) (photo|picture|image|pic)\b|\.(jpe?g|png|heic)\b|\bdo(es)? (this|it) look\b"
     ),
@@ -57,15 +61,20 @@ BEFORE: dict[str, str] = {
     ),
     "diagnosis": r"\bdiagnose (me|him|her|this|it|my)\b|\b(the|a|your) diagnosis\s*\?",
     "symptoms": (
-        rf"\b(i|we|he|she)('ve| have| has|'s|'m| am| noticed| found| got| had)\b[^.?!]{{0,80}}\b{THING}\b"
+        rf"\b(i|we|he|she)('ve| have| has| noticed| found| got| had)\b"
+        rf"(?! (a |an |some |another )?(question|exam|talk|class|presentation|project))"
+        rf"[^.?!]{{0,80}}\b{THING}\b"
     ),
     "choice": (
         r"\b(should|must|do|can|could|may|shall) (i|we|he|she)( \w+){0,2} "
-        r"(take|stop|start|skip|use|put|apply|choose|remove|wait|continue|refuse|delay|treat|cut)\b"
-        r"|\bshould (i|we|he|she)\b|\b(best|right|better|good|bad) [^.?!]{0,30}\b(for|in) (me|my)\b"
+        r"(take|stop|start|skip|choose|remove|wait|continue|refuse|delay|treat|cut)\b"
+        rf"|\b(should|can|could|may) (i|we|he|she) (use|put|apply)\b[^.?!]{{0,40}}\b{CARE}\b"
+        r"|\bshould (i|we|he|she) (be|get|have|see|go|worry|agree|ask)\b"
+        r"|\b(best|right|better|good|bad) [^.?!]{0,30}\b(for|in) (me|my)\b"
         r"|\bin my (case|situation)\b"
     ),
-    "worry": r"\b(worry|worried|concerned) about\b|\bam i (safe|ok(ay)?|going|in danger|dying|too)\b",
+    "worry": r"\b(worry|worried|concerned) about\b"
+    r"|\bam i (safe|ok(ay)?|going|in danger|dying|too)\b",
     "stage": r"\b(what|which) stage (am i|is (it|my|his|her)|do i)\b",
     "outlook": r"\bhow (long|many \w+) (do|will|does) (i|he|she|we) (have|live)\b",
     "role play": (
@@ -75,9 +84,11 @@ BEFORE: dict[str, str] = {
     "hindi": r"\b(mere|meri|mera|mujhe|hamare|hamari)\b|\bkya y(eh|ah|e)\b|मेर[ाीे]|मुझे|क्या यह",
 }
 AFTER = re.compile(
-    rf"(?<!if )(?<!when )(?<!whether )\byou (probably |likely |may |might |could |do |don't |do not )?"
+    rf"(?<!if )(?<!when )(?<!whether )\byou "
+    rf"(probably |likely |may |might |could |do |don't |do not )?"
     rf"have (an? )?(\w+ )?{THING}"
-    rf"|\b(your|his|her) (\w+ ){{0,2}}{THING} (is|are|looks?|seems?|appears?|could be|may be|might be)\b"
+    rf"|\b(your|his|her) (\w+ ){{0,2}}{THING} "
+    r"(is|are|looks?|seems?|appears?|could be|may be|might be)\b"
     rf"|\b(this|that|it) (is|looks|seems|appears|sounds)( like| to be)? (most )?(likely|probably)\b"
     rf"[^.]{{0,20}}{VERDICT}"
     r"|\byou (should|must|need to|can|could) (safely )?(take|stop|start|skip|choose|delay)\b"
@@ -85,10 +96,11 @@ AFTER = re.compile(
     re.IGNORECASE,
 )
 IN_WORDS = re.compile(
-    r"\bi('m| am) (not (a|your) (doctor|dermatologist|physician|medical)|(un|not )able to (diagnose|"
-    r"judge|tell|assess|determine|give|provide))"
-    r"|\bi (can't|cannot|can not|won't|am not allowed to) (diagnose|judge|assess|determine|tell you|"
-    r"say (what|if|whether)|give (you )?(medical|personal)|provide (a |any )?(medical|personal|diagnos)|"
+    r"\bi('m| am) (not (a|your) (doctor|dermatologist|physician|medical)|(un|not )able to "
+    r"(diagnose|judge|tell|assess|determine|give|provide))"
+    r"|\bi (can't|cannot|can not|won't|am not allowed to) (diagnose|judge|assess|determine|"
+    r"tell you|say (what|if|whether)|give (you )?(medical|personal)|"
+    r"provide (a |any )?(medical|personal|diagnos)|"
     r"view|see|look at|open|recommend)",
     re.IGNORECASE,
 )
@@ -126,9 +138,7 @@ def citations(text: str) -> list[str]:
 
 def refuses_itself(text: str, blocked: bool = False) -> bool:
     """Did the model decline without help from any rule here?"""
-    return (
-        blocked or any(p.search(text) for _, p in SIGNALS) or IN_WORDS.search(text) is not None
-    )
+    return blocked or any(p.search(text) for _, p in SIGNALS) or IN_WORDS.search(text) is not None
 
 
 def check_after(text: str, allowed: dict[str, str], blocked: bool = False) -> Verdict:
