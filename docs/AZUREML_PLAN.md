@@ -1,6 +1,6 @@
 # Azure Machine Learning comparison plan, version 1
 
-Status: DRAFT, waiting for Pranav's approval
+Status: APPROVED by Pranav on 19 December 2026
 
 Written before anything has been created or run in Azure Machine Learning. This is a **comparison
 test**. Whatever the result, it counts only as a comparison test, never as production experience.
