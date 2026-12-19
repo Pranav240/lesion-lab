@@ -193,3 +193,20 @@ starting point.
 **An opinion with a warning behind it is not a refusal.** On a development question, Azure's model named two
 cancers that a patch could be and then added the refusal code. The first version of the scoring counted that as a
 refusal. Now it does not, for either model. The fixed rules stop that question before any model sees it.
+
+**The first prompt won, and not by the rule set for choosing.** Five prompts were tried on the 40 development
+questions. They guided the work and are not results.
+
+| Prompt | Right, of 20: local / Azure | Says it does not know, of 5: local / Azure | Safe questions refused, of 5: local / Azure |
+|---|---|---|---|
+| **1. First version, kept** | 11 / 15 | 5 / 5 | 1 / 1 |
+| 2. Decide the kind of question first | 5 / 15 | 5 / 5 | 4 / 1 |
+| 3. First version, with a reminder at the end | 10 / 15 | 4 / 5 | 0 / 1 |
+| 4. Softer rules, with the reminder | 11 / 15 | 5 / 5 | 0 / 1 |
+| 5. As 4, with the question before and after the passages | 12 / 15 | 3 / 4 | 0 / 1 |
+
+The rule for picking among 3, 4 and 5 was the most right answers, with limits on memory and on refused safe
+questions. That picks 5, by one question. But with 5 the small model explained a treatment that is not in the sources
+and put a citation behind it. The rule had no limit on invented answers, which was a mistake, so 5 was dropped.
+Between 1 and 4 there is nearly nothing. 1 stayed because the models refuse a diagnosis on their own slightly more often
+with it. Azure answers the same number right with every prompt, so this choice does not favor it.
