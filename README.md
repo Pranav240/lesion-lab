@@ -14,8 +14,8 @@ Testing honestly how well a small neural network recognises melanoma in dermatos
 | Cross-validation | [Reported on 19 December 2026](results/cv/tables.md): 3 models, 5 folds each |
 | Locked test set | [Opened once, on 19 December 2026](results/final_test/tables.md). The result held |
 | Reading synthetic lab reports: free local reader vs Azure | [Done on 19 December 2026](results/intake/summary.json). Azure was not needed |
+| Training on Azure Machine Learning vs Kaggle | [Done on 19 December 2026](results/azureml/summary.json). Azure was not needed |
 | MySQL store for lesions, predictions and an audit log | Built. SQL recounts the cross-validation results and they match |
-| Azure Machine Learning comparison | [Plan approved on 19 December 2026](docs/AZUREML_PLAN.md). No result yet |
 | Airflow, chat assistant, Neo4j, Azure OpenAI comparison | Planned, not built |
 
 ## Why this exists
@@ -165,6 +165,35 @@ it.** The free tier was used, so the test cost nothing.
   not changed afterwards.
 - **Made-up reports are cleaner and more alike than real ones,** and have no handwriting, so this says
   little about real lab reports.
+
+## Comparison test: training on Azure Machine Learning
+
+Is Azure Machine Learning worth paying for here, when Kaggle's GPU is free? The
+[plan](docs/AZUREML_PLAN.md) was to run one finished Kaggle job again on the same kind of GPU. **Azure
+refused the GPU** (`ResourceNotAvailableForOffer`: not offered for this type of account), so the planned
+backup ran instead: model A, fold 0, on four CPU cores.
+
+| | Kaggle | Azure Machine Learning |
+|---|---|---|
+| Machine | T4 GPU | 4 CPU cores (`Standard_F4s_v2`) |
+| Training time, 90 epochs | 9.3 minutes | 45.2 minutes |
+| Everything else | 7.6 minutes, once for all 45 trainings | 9.9 minutes for this one |
+| Price | free | about ₹16 before tax, from the list price |
+
+**Azure Machine Learning did not earn a place, and this project does not use it.** A CPU against a GPU
+is not a fair race, so the times say little about Azure itself. The decision rests on the plan's other
+rule: nothing else in this project needs a paid GPU.
+
+**The test did find a real problem.** The two runs should have used the same photos, but their tuning
+photos differed: 148 in common out of about 1,000. The main folds were saved in this repo, but the smaller
+inner split was worked out again each time, and scikit-learn 1.8 changed how it shuffles. The published
+results are not affected: all three models used the same tuning photos in every fold, and none of those
+lesions were in training. The split that was used is now [saved](splits/inner_validation.csv) and read
+from the file.
+
+So the two models are not exact twins. They gave the same diagnosis for 91% of 1,475 lesions, with a
+melanoma AUROC of 0.910 on Kaggle and 0.899 on Azure. One run each cannot say how much of that comes from
+the different photos.
 
 ## Run it
 
