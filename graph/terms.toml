@@ -1,0 +1,422 @@
+# The terms of the graph, and the links between them. Rules: docs/GRAPH_PLAN.md, section 3.
+#
+# Drafted with an AI coding assistant from the passages alone, before any test question existed.
+# names:     other ways of writing the term. Text is tidied before it is searched: lower case, "two" as 2.
+# explained: the passages that say what the term is. Passages that only mention it are found by code.
+# links:     [term, how, term, the passage that says so]. A test checks that the passage holds both terms.
+
+[terms]
+# --- skin ---
+"epidermis" = { names = ["outer layer", "upper layer", "top layer"], explained = ["cdc-basics-01", "nci-melanoma-treatment-01", "nci-prevention-03", "nci-screening-03"] }
+"dermis" = { names = ["inner layer", "lower layer", "deeper layer"], explained = ["cdc-basics-01", "nci-melanoma-treatment-01", "nci-prevention-03"] }
+"squamous cell" = { names = [], explained = ["cdc-basics-01", "nci-melanoma-treatment-01", "nci-prevention-03", "nci-screening-03"] }
+"basal cell" = { names = [], explained = ["cdc-basics-01", "nci-melanoma-treatment-01", "nci-prevention-03", "nci-screening-03"] }
+"melanocyte" = { names = ["pigment cell"], explained = ["cdc-basics-01", "nci-melanoma-treatment-01", "nci-prevention-03", "nci-screening-04"] }
+"melanin" = { names = [], explained = ["cdc-basics-01", "cdc-prevention-04", "nci-prevention-03", "nci-screening-04"] }
+
+# --- kinds of skin cancer and moles ---
+"skin cancer" = { names = ["cancer of the skin"], explained = ["cdc-basics-01", "cdc-basics-02", "nci-prevention-04"] }
+"melanoma" = { names = [], explained = ["nci-moles-10", "nci-melanoma-treatment-02", "cdc-basics-02"] }
+"nonmelanoma skin cancer" = { names = ["nonmelanoma", "keratinocyte carcinoma"], explained = ["nci-prevention-04", "nci-prevention-05", "nci-screening-05", "nci-melanoma-treatment-03"] }
+"basal cell carcinoma" = { names = ["basal cell skin cancer"], explained = ["cdc-symptoms-02", "cdc-basics-02", "nci-screening-03"] }
+"squamous cell carcinoma" = { names = ["squamous cell skin cancer", "scc"], explained = ["cdc-symptoms-03", "cdc-basics-02", "nci-screening-03"] }
+"actinic keratosis" = { names = ["actinic keratoses", "actinic lesion"], explained = ["nci-prevention-10", "nci-prevention-11"] }
+"uveal melanoma" = { names = ["ocular melanoma", "intraocular", "in the eye"], explained = ["nci-melanoma-treatment-04", "nci-moles-10"] }
+"mole" = { names = ["nevus", "nevi"], explained = ["nci-moles-01"] }
+"common mole" = { names = [], explained = ["nci-moles-01", "nci-moles-02"] }
+"dysplastic nevus" = { names = ["dysplastic nevi", "atypical mole", "atypical nevus", "atypical nevi", "unusual mole"], explained = ["nci-moles-04", "nci-moles-05"] }
+"many moles" = { names = ["many small mole", "many small or", "several large", "large number of moles"], explained = ["nci-moles-21"] }
+
+# --- what raises or lowers the risk ---
+"risk factor" = { names = [], explained = ["nci-prevention-01", "nci-prevention-02", "nci-melanoma-treatment-05"] }
+"protective factor" = { names = [], explained = ["nci-prevention-01", "nci-prevention-02", "nci-prevention-06"] }
+"uv radiation" = { names = ["uv", "ultraviolet", "uv ray"], explained = ["cdc-prevention-01", "nci-prevention-07"] }
+"sunlight" = { names = ["sun", "sun exposure"], explained = ["nci-moles-22", "cdc-prevention-02"] }
+"uv index" = { names = [], explained = ["cdc-prevention-02", "cdc-prevention-03"] }
+"indoor tanning" = { names = ["tanning bed", "tanning booth", "sunlamp", "artificial sunlight"], explained = ["cdc-prevention-04", "nci-moles-23"] }
+"suntan" = { names = ["tan", "base tan", "tanning"], explained = ["cdc-prevention-04", "nci-moles-26"] }
+"sunburn" = { names = ["blistering sunburn"], explained = ["nci-moles-22"] }
+"sunscreen" = { names = ["spf", "sun protection factor"], explained = ["cdc-prevention-03", "nci-prevention-11", "nci-prevention-20"] }
+"protective clothing" = { names = ["clothing", "hat", "sunglasses", "long sleeve shirt"], explained = ["cdc-prevention-02", "nci-prevention-12"] }
+"vitamin d" = { names = [], explained = ["nci-prevention-11", "nci-prevention-21"] }
+"fair skin" = { names = ["fair complexion", "lighter natural skin color", "fair (pale) skin", "light skin"], explained = ["nci-moles-21", "nci-melanoma-treatment-05", "cdc-risk-factors-01"] }
+"dark skin" = { names = ["darker skin", "black people"], explained = ["nci-moles-11", "nci-moles-12"] }
+"family history" = { names = ["runs in families", "close relative"], explained = ["nci-moles-24"] }
+"personal history" = { names = ["already had skin cancer", "people who have had melanoma"], explained = ["nci-moles-23"] }
+"weakened immune system" = { names = ["immunosuppressed", "immunosuppressive", "organ transplant"], explained = ["nci-moles-25"] }
+"xeroderma pigmentosum" = { names = [], explained = ["nci-moles-24"] }
+"familial atypical multiple mole melanoma syndrome" = { names = ["cdkn2a"], explained = ["nci-moles-24"] }
+"arsenic" = { names = [], explained = ["nci-prevention-08"] }
+"smoking" = { names = [], explained = ["nci-prevention-02", "nci-prevention-06"] }
+"counseling" = { names = ["counselling"], explained = ["nci-prevention-21"] }
+
+# --- prevention studies ---
+"cancer prevention" = { names = ["prevent cancer"], explained = ["nci-prevention-01", "nci-prevention-02"] }
+"chemoprevention" = { names = ["chemopreventive", "chemopreventive agent"], explained = ["nci-prevention-13"] }
+"topical fluorouracil" = { names = ["fluorouracil"], explained = ["nci-prevention-10"] }
+"beta carotene" = { names = [], explained = ["nci-prevention-14"] }
+"isotretinoin" = { names = ["retinoid"], explained = ["nci-prevention-15"] }
+"selenium" = { names = ["brewer's yeast"], explained = ["nci-prevention-16"] }
+"celecoxib" = { names = ["nsaid", "anti-inflammatory drug"], explained = ["nci-prevention-17"] }
+"dfmo" = { names = ["alpha-difluoromethylornithine", "difluoromethylornithine"], explained = ["nci-prevention-18"] }
+"nicotinamide" = { names = ["vitamin b3"], explained = ["nci-prevention-19"] }
+"clinical trial" = { names = ["prevention trial", "screening trial"], explained = ["nci-melanoma-treatment-32", "nci-prevention-22"] }
+
+# --- signs ---
+"abcde rule" = { names = ["abcde", "a-b-c-d-e"], explained = ["nci-moles-13", "nci-melanoma-treatment-07", "cdc-symptoms-04"] }
+"asymmetry" = { names = ["asymmetrical", "asymmetric"], explained = ["nci-moles-13", "cdc-symptoms-04", "nci-melanoma-treatment-07"] }
+"border" = { names = ["edge"], explained = ["nci-moles-13", "cdc-symptoms-04", "nci-moles-19"] }
+"diameter" = { names = ["millimeters wide", "larger than 6 millimeter"], explained = ["nci-moles-13", "nci-moles-17", "cdc-symptoms-04"] }
+"evolving" = { names = ["changed over the past few weeks"], explained = ["nci-moles-13", "cdc-symptoms-04", "nci-melanoma-treatment-07"] }
+"itching" = { names = ["itch", "itches", "itchy"], explained = [] }
+"bleeding" = { names = ["bleed", "ooze"], explained = [] }
+"ulceration" = { names = ["ulcerated"], explained = ["nci-melanoma-treatment-07", "nci-melanoma-treatment-21"] }
+"nail" = { names = ["fingernail", "toenail"], explained = ["nci-moles-12"] }
+
+# --- finding and diagnosing ---
+"screening" = { names = ["screening test", "screen for"], explained = ["nci-screening-01", "nci-screening-08", "nci-screening-12"] }
+"skin exam" = { names = ["skin examined", "skin check", "clinical examination"], explained = ["nci-melanoma-treatment-08", "nci-screening-09", "nci-moles-08"] }
+"self-exam" = { names = ["check their skin", "check their own skin", "checking your skin"], explained = ["nci-screening-09", "nci-moles-07"] }
+"mobile app" = { names = ["app"], explained = ["nci-screening-11"] }
+"false-negative" = { names = ["false negative"], explained = ["nci-screening-14"] }
+"false-positive" = { names = ["false positive"], explained = ["nci-screening-15"] }
+"diagnostic test" = { names = [], explained = ["nci-screening-02"] }
+"biopsy" = { names = ["biopsies"], explained = ["nci-melanoma-treatment-09", "nci-screening-10", "nci-melanoma-treatment-10"] }
+"shave biopsy" = { names = [], explained = ["nci-melanoma-treatment-10"] }
+"punch biopsy" = { names = [], explained = ["nci-melanoma-treatment-10"] }
+"incisional biopsy" = { names = [], explained = ["nci-melanoma-treatment-10"] }
+"excisional biopsy" = { names = [], explained = ["nci-melanoma-treatment-10"] }
+"scar" = { names = ["scarring"], explained = ["nci-screening-16"] }
+"pathologist" = { names = ["under a microscope"], explained = ["nci-moles-15", "nci-screening-10"] }
+"dermatologist" = { names = [], explained = ["nci-moles-20"] }
+"second opinion" = { names = ["second doctor", "second pathologist"], explained = ["nci-melanoma-treatment-19"] }
+
+# --- spread and stages ---
+"staging" = { names = ["find out the stage", "stage of melanoma"], explained = ["nci-melanoma-treatment-11", "nci-melanoma-treatment-21"] }
+"thickness" = { names = ["millimeter thick", "millimeters thick"], explained = ["nci-melanoma-treatment-21"] }
+"lymph node" = { names = [], explained = ["nci-melanoma-treatment-13"] }
+"sentinel lymph node biopsy" = { names = ["sentinel lymph node", "lymph node mapping"], explained = ["nci-melanoma-treatment-13", "nci-melanoma-treatment-33"] }
+"satellite tumor" = { names = ["microsatellite tumor"], explained = ["nci-melanoma-treatment-22"] }
+"in-transit metastases" = { names = ["in-transit metastasis", "in-transit"], explained = ["nci-melanoma-treatment-22"] }
+"ct scan" = { names = ["cat scan", "computed tomography"], explained = ["nci-melanoma-treatment-14"] }
+"pet scan" = { names = ["positron emission tomography", "radioactive glucose"], explained = ["nci-melanoma-treatment-15"] }
+"mri" = { names = ["magnetic resonance imaging", "nmri"], explained = ["nci-melanoma-treatment-16"] }
+"gadolinium" = { names = [], explained = ["nci-melanoma-treatment-16"] }
+"ultrasound" = { names = ["sonogram"], explained = ["nci-melanoma-treatment-17"] }
+"ldh" = { names = ["lactate dehydrogenase", "blood chemistry"], explained = ["nci-melanoma-treatment-18"] }
+"prognosis" = { names = ["chance of recovery"], explained = ["nci-melanoma-treatment-20"] }
+"braf" = { names = [], explained = ["nci-melanoma-treatment-20"] }
+"stage 0" = { names = ["in situ"], explained = ["nci-melanoma-treatment-23", "nci-melanoma-treatment-43"] }
+"stage i" = { names = ["stage 1", "stage ia", "stage ib", "stages ia"], explained = ["nci-melanoma-treatment-24", "nci-melanoma-treatment-44"] }
+"stage ii" = { names = ["stage 2", "stage iia", "stage iib", "stage iic", "stages iia"], explained = ["nci-melanoma-treatment-25", "nci-melanoma-treatment-45"] }
+"stage iii" = { names = ["stage 3", "stage iiia", "stage iiib", "stage iiic", "stage iiid", "stages iiia"], explained = ["nci-melanoma-treatment-26", "nci-melanoma-treatment-27", "nci-melanoma-treatment-28", "nci-melanoma-treatment-29", "nci-melanoma-treatment-46", "nci-melanoma-treatment-47"] }
+"stage iv" = { names = ["stage 4", "metastatic", "metastatic melanoma"], explained = ["nci-melanoma-treatment-30", "nci-melanoma-treatment-47"] }
+"recurrent melanoma" = { names = ["recur", "recurred", "come back", "comes back", "recurrence"], explained = ["nci-melanoma-treatment-31", "nci-melanoma-treatment-47"] }
+
+# --- treatment ---
+"surgery" = { names = ["surgical"], explained = ["nci-melanoma-treatment-33", "nci-melanoma-treatment-34"] }
+"wide local excision" = { names = ["local excision"], explained = ["nci-melanoma-treatment-33"] }
+"skin grafting" = { names = ["skin graft"], explained = ["nci-melanoma-treatment-33"] }
+"adjuvant therapy" = { names = ["adjuvant"], explained = ["nci-melanoma-treatment-34"] }
+"chemotherapy" = { names = ["chemo"], explained = ["nci-melanoma-treatment-35", "nci-melanoma-treatment-36"] }
+"hyperthermic isolated limb perfusion" = { names = ["limb perfusion", "tourniquet"], explained = ["nci-melanoma-treatment-36"] }
+"radiation therapy" = { names = ["external radiation", "high-energy x-ray"], explained = ["nci-melanoma-treatment-37"] }
+"palliative therapy" = { names = ["palliative", "relieve symptoms"], explained = ["nci-melanoma-treatment-37", "nci-melanoma-treatment-47"] }
+"immunotherapy" = { names = ["immunotherapies"], explained = ["nci-melanoma-treatment-38"] }
+"targeted therapy" = { names = ["targeted therapies"], explained = ["nci-melanoma-treatment-39"] }
+"biomarker test" = { names = ["biomarker testing"], explained = ["nci-melanoma-treatment-38", "nci-melanoma-treatment-39"] }
+"oncolytic virus therapy" = { names = ["oncolytic virus", "virus"], explained = ["nci-melanoma-treatment-40"] }
+"vaccine therapy" = { names = ["vaccine"], explained = ["nci-melanoma-treatment-41"] }
+"follow-up care" = { names = ["follow-up test", "check-up"], explained = ["nci-melanoma-treatment-42"] }
+"atezolizumab" = { names = [], explained = [] }
+"interleukin-2" = { names = ["il-2"], explained = [] }
+"ipilimumab" = { names = [], explained = [] }
+"lifileucel" = { names = [], explained = [] }
+"nivolumab" = { names = [], explained = [] }
+"relatimab" = { names = [], explained = [] }
+"pembrolizumab" = { names = [], explained = [] }
+"tebentafusp-tebn" = { names = ["tebentafusp"], explained = [] }
+"binimetinib" = { names = [], explained = [] }
+"cobimetinib" = { names = [], explained = [] }
+"dabrafenib" = { names = [], explained = [] }
+"encorafenib" = { names = [], explained = [] }
+"trametinib" = { names = [], explained = [] }
+"vemurafenib" = { names = [], explained = [] }
+"talimogene laherparepvec" = { names = ["talimogene", "t-vec"], explained = [] }
+"vusolimogene oderparepvec-wtpg" = { names = ["vusolimogene"], explained = [] }
+
+# --- this project: image model ---
+"ham10000" = { names = ["dataset"], explained = ["project-readme-24", "project-readme-10"] }
+"lesion id" = { names = [], explained = ["project-readme-10", "project-decisions-03"] }
+"duplicate check" = { names = ["duplicate", "twin", "sift", "small detail", "skin detail", "small skin detail"], explained = ["project-decisions-04", "project-readme-10"] }
+"split by lesion" = { names = ["random splitting", "image-level split", "random image split"], explained = ["project-decisions-01", "project-readme-10"] }
+"cross-validation" = { names = ["every fold", "per fold"], explained = ["project-readme-02", "project-readme-03"] }
+"locked test set" = { names = ["test set", "opened once"], explained = ["project-readme-05", "project-readme-06", "project-readme-11"] }
+"model a" = { names = ["2023 cnn", "old cnn", "old network", "2023 internship"], explained = ["project-readme-01", "project-readme-02", "project-readme-05"] }
+"model b" = { names = ["resnet-18 from scratch"], explained = ["project-readme-02", "project-readme-05"] }
+"model c" = { names = ["resnet-18 pretrained", "pretrained network", "pretraining"], explained = ["project-readme-02", "project-readme-03", "project-readme-05"] }
+"resnet-18" = { names = ["resnet"], explained = ["project-decisions-02"] }
+"false alarm" = { names = ["false-alarm"], explained = ["project-decisions-01", "project-readme-03"] }
+"accuracy" = { names = ["accurate"], explained = ["project-readme-01", "project-decisions-01"] }
+"vidir_molemax" = { names = ["easy source", "camera shortcut", "recognize the camera", "recognise the camera"], explained = ["project-readme-03", "project-readme-23"] }
+"external source" = { names = ["external"], explained = ["project-readme-06"] }
+"younger people" = { names = ["under age 50"], explained = ["project-readme-03"] }
+"learning rate" = { names = [], explained = ["project-decisions-02", "project-readme-04"] }
+"class weight" = { names = ["weighted training"], explained = ["project-decisions-02", "project-decisions-03"] }
+"pytorch" = { names = ["keras", "tensorflow"], explained = ["project-decisions-02"] }
+"grad-cam" = { names = ["where the model looks"], explained = ["project-readme-08", "project-readme-09"] }
+"ledger" = { names = ["logs every attempt"], explained = ["project-readme-11", "project-readme-07"] }
+"skin tone" = { names = ["skin-tone label"], explained = ["project-readme-23"] }
+"license" = { names = ["licence", "cc by-nc", "non-commercial", "agpl"], explained = ["project-readme-24"] }
+
+# --- this project: the other parts ---
+"lab report" = { names = ["made-up report", "synthetic report", "reports only"], explained = ["project-readme-12", "project-decisions-05"] }
+"local reader" = { names = ["free reader", "pdfplumber", "rapidocr"], explained = ["project-readme-12", "project-decisions-05"] }
+"azure document intelligence" = { names = ["document intelligence", "prebuilt-layout"], explained = ["project-readme-12", "project-readme-13", "project-decisions-08"] }
+"field rules" = { names = ["same rules", "field rule", "rules are frozen", "rules were frozen"], explained = ["project-decisions-05", "project-readme-13"] }
+"poor scan" = { names = ["phone photo"], explained = ["project-readme-12", "project-decisions-06"] }
+"azure machine learning" = { names = [], explained = ["project-readme-15", "project-readme-16", "project-decisions-09"] }
+"kaggle" = { names = [], explained = ["project-readme-15", "project-decisions-09"] }
+"gpu" = { names = [], explained = [] }
+"scikit-learn" = { names = [], explained = ["project-decisions-10", "project-readme-16"] }
+"inner split" = { names = ["tuning photo", "inner_validation"], explained = ["project-decisions-10", "project-readme-16"] }
+"mysql" = { names = ["database"], explained = ["project-decisions-11", "project-decisions-12"] }
+"audit log" = { names = ["log of every change"], explained = ["project-decisions-11"] }
+"mlflow" = { names = [], explained = ["project-decisions-16"] }
+"binary log" = { names = ["error 1419"], explained = ["project-decisions-16"] }
+"docker" = { names = [], explained = [] }
+"retraining" = { names = ["retrain", "retrained"], explained = ["project-readme-18"] }
+"promotion gate" = { names = ["gate", "gate lesion", "promoted"], explained = ["project-readme-18", "project-decisions-13"] }
+"wrong label" = { names = ["bad label", "shuffled", "labels were wrong"], explained = ["project-readme-18", "project-decisions-13"] }
+"spoiled batch" = { names = ["spoiled", "bad batch", "batches were spoiled"], explained = ["project-readme-18", "project-readme-19"] }
+"fold 4" = { names = ["final check", "final-check"], explained = ["project-readme-20"] }
+"log loss" = { names = [], explained = ["project-readme-19", "project-readme-20"] }
+"airflow" = { names = [], explained = ["project-readme-21", "project-readme-22", "project-decisions-15", "project-decisions-16"] }
+"retry" = { names = ["retries", "tried again"], explained = ["project-decisions-14", "project-decisions-15"] }
+"outage" = { names = ["mysql went away", "stopped for a minute"], explained = ["project-decisions-15", "project-readme-21", "project-readme-22"] }
+
+[links]
+all = [
+  # skin and kinds of cancer
+  ["melanocyte", "is in", "epidermis", "cdc-basics-01"],
+  ["squamous cell", "is in", "epidermis", "cdc-basics-01"],
+  ["basal cell", "is in", "epidermis", "cdc-basics-01"],
+  ["melanocyte", "makes", "melanin", "cdc-basics-01"],
+  ["skin cancer", "begins in", "epidermis", "cdc-basics-01"],
+  ["melanoma", "begins in", "melanocyte", "nci-moles-10"],
+  ["squamous cell carcinoma", "begins in", "squamous cell", "nci-prevention-04"],
+  ["basal cell carcinoma", "begins in", "basal cell", "nci-prevention-04"],
+  ["melanoma", "is a kind of", "skin cancer", "cdc-basics-02"],
+  ["nonmelanoma skin cancer", "is a kind of", "skin cancer", "nci-prevention-04"],
+  ["squamous cell carcinoma", "is a kind of", "nonmelanoma skin cancer", "nci-prevention-04"],
+  ["basal cell carcinoma", "is a kind of", "nonmelanoma skin cancer", "nci-prevention-04"],
+  ["uveal melanoma", "is a kind of", "melanoma", "nci-melanoma-treatment-04"],
+  ["common mole", "is a kind of", "mole", "nci-moles-01"],
+  ["dysplastic nevus", "is a kind of", "mole", "nci-moles-04"],
+  ["common mole", "grows from", "melanocyte", "nci-moles-01"],
+  ["common mole", "rarely becomes", "melanoma", "nci-moles-03"],
+  ["dysplastic nevus", "rarely becomes", "melanoma", "nci-moles-06"],
+  ["actinic keratosis", "may become", "squamous cell carcinoma", "nci-prevention-11"],
+  # risk
+  ["uv radiation", "raises the risk of", "skin cancer", "nci-prevention-07"],
+  ["sunlight", "gives off", "uv radiation", "nci-moles-22"],
+  ["indoor tanning", "gives off", "uv radiation", "cdc-prevention-04"],
+  ["uv index", "measures", "uv radiation", "cdc-prevention-02"],
+  ["uv radiation", "causes", "sunburn", "cdc-basics-03"],
+  ["uv radiation", "causes", "suntan", "cdc-prevention-04"],
+  ["suntan", "comes from more", "melanin", "cdc-prevention-04"],
+  ["sunburn", "raises the risk of", "melanoma", "nci-moles-22"],
+  ["suntan", "raises the risk of", "melanoma", "nci-moles-26"],
+  ["sunlight", "raises the risk of", "melanoma", "nci-moles-22"],
+  ["indoor tanning", "raises the risk of", "melanoma", "nci-moles-23"],
+  ["sunlight", "raises the risk of", "nonmelanoma skin cancer", "nci-prevention-08"],
+  ["indoor tanning", "raises the risk of", "nonmelanoma skin cancer", "nci-prevention-08"],
+  ["dysplastic nevus", "raises the risk of", "melanoma", "nci-moles-06"],
+  ["many moles", "raises the risk of", "melanoma", "nci-moles-21"],
+  ["fair skin", "raises the risk of", "melanoma", "nci-moles-21"],
+  ["fair skin", "raises the risk of", "nonmelanoma skin cancer", "nci-prevention-08"],
+  ["family history", "raises the risk of", "melanoma", "nci-moles-24"],
+  ["personal history", "raises the risk of", "melanoma", "nci-moles-23"],
+  ["weakened immune system", "raises the risk of", "melanoma", "nci-moles-25"],
+  ["weakened immune system", "raises the risk of", "nonmelanoma skin cancer", "nci-prevention-08"],
+  ["actinic keratosis", "raises the risk of", "nonmelanoma skin cancer", "nci-prevention-08"],
+  ["arsenic", "raises the risk of", "nonmelanoma skin cancer", "nci-prevention-08"],
+  ["xeroderma pigmentosum", "raises the risk of", "melanoma", "nci-moles-24"],
+  ["familial atypical multiple mole melanoma syndrome", "raises the risk of", "melanoma", "nci-moles-24"],
+  ["dark skin", "often means a late diagnosis of", "melanoma", "nci-moles-12"],
+  ["melanoma", "in dark skin is often under the", "nail", "nci-moles-12"],
+  ["smoking", "is a", "risk factor", "nci-prevention-06"],
+  ["sunscreen", "protects from", "sunburn", "nci-prevention-11"],
+  ["sunscreen", "protects from", "actinic keratosis", "nci-prevention-11"],
+  ["sunscreen", "lowers", "vitamin d", "nci-prevention-11"],
+  ["sunscreen", "is advised from 3 on the", "uv index", "cdc-prevention-03"],
+  ["protective clothing", "is advised from 3 on the", "uv index", "cdc-prevention-02"],
+  ["counseling", "improves habits around", "sunlight", "nci-prevention-21"],
+  # prevention studies
+  ["chemoprevention", "was studied for", "nonmelanoma skin cancer", "nci-prevention-13"],
+  ["beta carotene", "is a kind of", "chemoprevention", "nci-prevention-14"],
+  ["isotretinoin", "is a kind of", "chemoprevention", "nci-prevention-15"],
+  ["selenium", "is a kind of", "chemoprevention", "nci-prevention-16"],
+  ["celecoxib", "is a kind of", "chemoprevention", "nci-prevention-17"],
+  ["dfmo", "is a kind of", "chemoprevention", "nci-prevention-18"],
+  ["nicotinamide", "is a kind of", "chemoprevention", "nci-prevention-19"],
+  ["topical fluorouracil", "prevents new", "actinic keratosis", "nci-prevention-10"],
+  ["topical fluorouracil", "lowers the risk of", "squamous cell carcinoma", "nci-prevention-10"],
+  ["topical fluorouracil", "does not change the risk of", "basal cell carcinoma", "nci-prevention-10"],
+  ["isotretinoin", "prevents new cancers in people with", "xeroderma pigmentosum", "nci-prevention-15"],
+  ["selenium", "may raise the risk of", "squamous cell carcinoma", "nci-prevention-16"],
+  ["celecoxib", "was studied in people with", "actinic keratosis", "nci-prevention-17"],
+  ["dfmo", "lowers the risk of", "basal cell carcinoma", "nci-prevention-18"],
+  ["nicotinamide", "may prevent new", "actinic keratosis", "nci-prevention-19"],
+  # signs
+  ["abcde rule", "describes signs of", "melanoma", "nci-moles-13"],
+  ["asymmetry", "is part of", "abcde rule", "nci-moles-13"],
+  ["border", "is part of", "abcde rule", "nci-moles-13"],
+  ["diameter", "is part of", "abcde rule", "nci-moles-13"],
+  ["evolving", "is part of", "abcde rule", "nci-moles-13"],
+  ["itching", "is a sign of", "melanoma", "nci-melanoma-treatment-07"],
+  ["bleeding", "is a sign of", "melanoma", "nci-melanoma-treatment-07"],
+  ["bleeding", "is a sign of", "squamous cell carcinoma", "cdc-symptoms-03"],
+  ["bleeding", "is a sign of", "basal cell carcinoma", "cdc-symptoms-02"],
+  # finding
+  ["skin exam", "is used for", "screening", "nci-screening-09"],
+  ["self-exam", "is used for", "screening", "nci-screening-09"],
+  ["self-exam", "is advised once a month with", "dysplastic nevus", "nci-moles-07"],
+  ["skin exam", "is advised regularly with", "dysplastic nevus", "nci-moles-08"],
+  ["mobile app", "needs more study for", "screening", "nci-screening-11"],
+  ["false-negative", "is a risk of", "screening", "nci-screening-14"],
+  ["false-positive", "is a risk of", "screening", "nci-screening-15"],
+  ["false-positive", "often leads to a", "biopsy", "nci-screening-15"],
+  ["scar", "is a risk of", "biopsy", "nci-screening-16"],
+  ["biopsy", "is checked by a", "pathologist", "nci-screening-10"],
+  ["biopsy", "can get a", "second opinion", "nci-screening-10"],
+  ["biopsy", "diagnoses", "melanoma", "nci-melanoma-treatment-09"],
+  ["shave biopsy", "is a kind of", "biopsy", "nci-melanoma-treatment-10"],
+  ["punch biopsy", "is a kind of", "biopsy", "nci-melanoma-treatment-10"],
+  ["incisional biopsy", "is a kind of", "biopsy", "nci-melanoma-treatment-10"],
+  ["excisional biopsy", "is a kind of", "biopsy", "nci-melanoma-treatment-10"],
+  ["dermatologist", "looks at an", "dysplastic nevus", "nci-moles-20"],
+  # spread and stages
+  ["thickness", "decides", "staging", "nci-melanoma-treatment-21"],
+  ["ulceration", "decides", "staging", "nci-melanoma-treatment-21"],
+  ["lymph node", "decides", "staging", "nci-melanoma-treatment-21"],
+  ["sentinel lymph node biopsy", "looks for cancer in the", "lymph node", "nci-melanoma-treatment-13"],
+  ["sentinel lymph node biopsy", "is a test for", "staging", "nci-melanoma-treatment-21"],
+  ["ct scan", "is a test for spread of", "melanoma", "nci-melanoma-treatment-14"],
+  ["pet scan", "is a test for spread of", "melanoma", "nci-melanoma-treatment-15"],
+  ["mri", "is a test for spread of", "melanoma", "nci-melanoma-treatment-16"],
+  ["mri", "uses", "gadolinium", "nci-melanoma-treatment-16"],
+  ["ultrasound", "makes pictures of a", "lymph node", "nci-melanoma-treatment-17"],
+  ["ultrasound", "can follow a", "sentinel lymph node biopsy", "nci-melanoma-treatment-33"],
+  ["ldh", "affects", "prognosis", "nci-melanoma-treatment-20"],
+  ["braf", "affects", "prognosis", "nci-melanoma-treatment-20"],
+  ["thickness", "affects", "prognosis", "nci-melanoma-treatment-20"],
+  ["ulceration", "affects", "prognosis", "nci-melanoma-treatment-20"],
+  ["ldh", "predicts the answer to treatment in", "stage iv", "nci-melanoma-treatment-18"],
+  ["stage 0", "is only in the", "epidermis", "nci-melanoma-treatment-23"],
+  ["stage i", "is measured by", "thickness", "nci-melanoma-treatment-24"],
+  ["stage ii", "is measured by", "thickness", "nci-melanoma-treatment-25"],
+  ["stage ii", "depends on", "ulceration", "nci-melanoma-treatment-25"],
+  ["stage iii", "has spread to a", "lymph node", "nci-melanoma-treatment-26"],
+  ["satellite tumor", "can mean", "stage iii", "nci-melanoma-treatment-27"],
+  ["in-transit metastases", "can mean", "stage iii", "nci-melanoma-treatment-27"],
+  ["stage iv", "has spread to a distant", "lymph node", "nci-melanoma-treatment-30"],
+  # treatment
+  ["surgery", "treats", "stage 0", "nci-melanoma-treatment-43"],
+  ["surgery", "treats", "stage i", "nci-melanoma-treatment-44"],
+  ["surgery", "treats", "stage ii", "nci-melanoma-treatment-45"],
+  ["surgery", "treats", "stage iii", "nci-melanoma-treatment-46"],
+  ["sentinel lymph node biopsy", "is done in", "stage i", "nci-melanoma-treatment-44"],
+  ["sentinel lymph node biopsy", "is done in", "stage ii", "nci-melanoma-treatment-45"],
+  ["sentinel lymph node biopsy", "is done in", "stage iii", "nci-melanoma-treatment-46"],
+  ["pembrolizumab", "treats", "stage ii", "nci-melanoma-treatment-45"],
+  ["immunotherapy", "treats", "stage ii", "nci-melanoma-treatment-45"],
+  ["immunotherapy", "treats", "stage iii", "nci-melanoma-treatment-46"],
+  ["immunotherapy", "treats", "stage iv", "nci-melanoma-treatment-47"],
+  ["immunotherapy", "treats", "recurrent melanoma", "nci-melanoma-treatment-47"],
+  ["targeted therapy", "treats", "stage iii", "nci-melanoma-treatment-46"],
+  ["targeted therapy", "treats", "stage iv", "nci-melanoma-treatment-47"],
+  ["targeted therapy", "treats", "recurrent melanoma", "nci-melanoma-treatment-47"],
+  ["oncolytic virus therapy", "treats", "stage iii", "nci-melanoma-treatment-47"],
+  ["oncolytic virus therapy", "treats", "stage iv", "nci-melanoma-treatment-47"],
+  ["oncolytic virus therapy", "treats", "recurrent melanoma", "nci-melanoma-treatment-47"],
+  ["palliative therapy", "is used in", "stage iv", "nci-melanoma-treatment-47"],
+  ["vaccine therapy", "is being studied in", "stage iii", "nci-melanoma-treatment-41"],
+  ["skin grafting", "covers the wound of", "surgery", "nci-melanoma-treatment-33"],
+  ["skin grafting", "is done in", "stage iii", "nci-melanoma-treatment-46"],
+  ["wide local excision", "is a kind of", "surgery", "nci-melanoma-treatment-33"],
+  ["adjuvant therapy", "is given after", "surgery", "nci-melanoma-treatment-34"],
+  ["chemotherapy", "can be", "adjuvant therapy", "nci-melanoma-treatment-34"],
+  ["chemotherapy", "can be", "palliative therapy", "nci-melanoma-treatment-47"],
+  ["radiation therapy", "can be", "palliative therapy", "nci-melanoma-treatment-37"],
+  ["hyperthermic isolated limb perfusion", "is a kind of", "chemotherapy", "nci-melanoma-treatment-36"],
+  ["oncolytic virus therapy", "may help", "chemotherapy", "nci-melanoma-treatment-40"],
+  ["oncolytic virus therapy", "may help", "radiation therapy", "nci-melanoma-treatment-40"],
+  ["biomarker test", "predicts the answer to", "immunotherapy", "nci-melanoma-treatment-38"],
+  ["biomarker test", "predicts the answer to", "targeted therapy", "nci-melanoma-treatment-39"],
+  ["follow-up care", "looks for", "recurrent melanoma", "nci-melanoma-treatment-42"],
+  ["clinical trial", "tests new", "cancer prevention", "nci-prevention-22"],
+  ["atezolizumab", "is a kind of", "immunotherapy", "nci-melanoma-treatment-38"],
+  ["interleukin-2", "is a kind of", "immunotherapy", "nci-melanoma-treatment-38"],
+  ["ipilimumab", "is a kind of", "immunotherapy", "nci-melanoma-treatment-38"],
+  ["lifileucel", "is a kind of", "immunotherapy", "nci-melanoma-treatment-38"],
+  ["nivolumab", "is a kind of", "immunotherapy", "nci-melanoma-treatment-38"],
+  ["relatimab", "is a kind of", "immunotherapy", "nci-melanoma-treatment-38"],
+  ["pembrolizumab", "is a kind of", "immunotherapy", "nci-melanoma-treatment-38"],
+  ["tebentafusp-tebn", "is a kind of", "immunotherapy", "nci-melanoma-treatment-38"],
+  ["binimetinib", "is a kind of", "targeted therapy", "nci-melanoma-treatment-39"],
+  ["cobimetinib", "is a kind of", "targeted therapy", "nci-melanoma-treatment-39"],
+  ["dabrafenib", "is a kind of", "targeted therapy", "nci-melanoma-treatment-39"],
+  ["encorafenib", "is a kind of", "targeted therapy", "nci-melanoma-treatment-39"],
+  ["trametinib", "is a kind of", "targeted therapy", "nci-melanoma-treatment-39"],
+  ["vemurafenib", "is a kind of", "targeted therapy", "nci-melanoma-treatment-39"],
+  ["talimogene laherparepvec", "is a kind of", "oncolytic virus therapy", "nci-melanoma-treatment-40"],
+  ["vusolimogene oderparepvec-wtpg", "is a kind of", "oncolytic virus therapy", "nci-melanoma-treatment-40"],
+  # image model
+  ["ham10000", "has incomplete", "lesion id", "project-readme-10"],
+  ["duplicate check", "tests every", "lesion id", "project-readme-10"],
+  ["duplicate check", "removed lesions from the", "locked test set", "project-readme-07"],
+  ["split by lesion", "uses the", "lesion id", "project-decisions-01"],
+  ["model a", "is scored by", "cross-validation", "project-readme-02"],
+  ["model b", "is scored by", "cross-validation", "project-readme-02"],
+  ["model c", "is scored by", "cross-validation", "project-readme-02"],
+  ["model a", "is scored on the", "locked test set", "project-readme-05"],
+  ["model b", "is scored on the", "locked test set", "project-readme-05"],
+  ["model c", "is scored on the", "locked test set", "project-readme-05"],
+  ["model c", "finds more melanomas than", "model a", "project-readme-03"],
+  ["model c", "is a", "resnet-18", "project-readme-02"],
+  ["model b", "is a", "resnet-18", "project-readme-02"],
+  ["model c", "is weaker on", "younger people", "project-readme-03"],
+  ["vidir_molemax", "lowers the", "false alarm", "project-readme-03"],
+  ["external source", "is part of the", "locked test set", "project-readme-06"],
+  ["grad-cam", "explains", "model c", "project-readme-08"],
+  ["grad-cam", "does not rule out the shortcut of", "vidir_molemax", "project-readme-09"],
+  ["model a", "chose the highest", "learning rate", "project-readme-04"],
+  ["learning rate", "is tuned inside", "cross-validation", "project-decisions-02"],
+  ["ledger", "logs openings of the", "locked test set", "project-readme-07"],
+  ["license", "limits", "ham10000", "project-readme-24"],
+  ["model a", "was judged by", "accuracy", "project-readme-01"],
+  # the other parts
+  ["azure document intelligence", "was compared with the", "local reader", "project-readme-12"],
+  ["azure document intelligence", "read", "lab report", "project-readme-12"],
+  ["local reader", "read", "lab report", "project-readme-12"],
+  ["field rules", "were written with the", "local reader", "project-readme-13"],
+  ["poor scan", "was added for the", "local reader", "project-decisions-06"],
+  ["azure machine learning", "was compared with", "kaggle", "project-readme-15"],
+  ["azure machine learning", "refused the", "gpu", "project-readme-15"],
+  ["azure machine learning", "trained", "model a", "project-readme-15"],
+  ["kaggle", "gives a free", "gpu", "project-readme-15"],
+  ["scikit-learn", "changed the", "inner split", "project-readme-16"],
+  ["mysql", "keeps the", "audit log", "project-decisions-11"],
+  ["mysql", "holds the tables of", "mlflow", "project-decisions-16"],
+  ["mysql", "holds the tables of", "airflow", "project-decisions-16"],
+  ["binary log", "breaks the setup of", "mlflow", "project-decisions-16"],
+  ["promotion gate", "decides in", "retraining", "project-readme-18"],
+  ["wrong label", "got past the", "promotion gate", "project-decisions-13"],
+  ["spoiled batch", "had", "wrong label", "project-readme-18"],
+  ["log loss", "is measured on", "fold 4", "project-readme-20"],
+  ["airflow", "runs each", "retry", "project-decisions-15"],
+  ["airflow", "was tested with an", "outage", "project-readme-21"],
+  ["docker", "restarted parts after the", "outage", "project-readme-22"],
+  ["mysql", "caused the", "outage", "project-readme-22"],
+]

@@ -1,0 +1,74 @@
+# Ten practice questions of the third type in docs/GRAPH_PLAN.md: the second passage is reached through the
+# first. The other twenty practice questions are the answerable ones in questions/dev.toml.
+#
+# Facts are written as in questions/test.toml. "in" lists only passages that really answer that part.
+
+[[chain]]
+ask = "What does the virus used against melanoma do to cancer cells, and for which melanomas is that treatment an option?"
+facts = [
+  { need = "it infects them and breaks them down", accept = 'infect|break(s|ing)? (them |cancer cells )?down', in = ["nci-melanoma-treatment-40"] },
+  { need = "stage III that cannot be removed, stage IV or recurrent", accept = 'stage (iv|4)|recurrent|(cannot|can\W?t) be removed', in = ["nci-melanoma-treatment-47"] },
+]
+
+[[chain]]
+ask = "After surgery for stage II melanoma one drug may be given if the cancer is likely to come back. Which one, and how does that kind of treatment work?"
+facts = [
+  { need = "pembrolizumab", accept = 'pembrolizumab', in = ["nci-melanoma-treatment-45"] },
+  { need = "it helps the immune system fight cancer", accept = 'immune system', in = ["nci-melanoma-treatment-38"] },
+]
+
+[[chain]]
+ask = "What can a high level of the enzyme that is checked in the blood mean, and what else does the outlook depend on?"
+facts = [
+  { need = "a poor response to treatment", accept = 'poor response|respond (poorly|less)|response to treatment', in = ["nci-melanoma-treatment-18"] },
+  { need = "such as thickness, ulceration, spread, BRAF, age", accept = 'thick|ulcerat|braf|lymph node|spread|\bage\b', in = ["nci-melanoma-treatment-20"] },
+]
+
+[[chain]]
+ask = "Which inherited disorder comes from a defect in DNA repair, and which medicine has prevented new skin cancers in people who have it?"
+facts = [
+  { need = "xeroderma pigmentosum", accept = 'xeroderma', in = ["nci-moles-24"] },
+  { need = "high doses of isotretinoin", accept = 'isotretinoin', in = ["nci-prevention-15"] },
+]
+
+[[chain]]
+ask = "Which skin growths does topical fluorouracil prevent, and which everyday product also prevents them?"
+facts = [
+  { need = "actinic keratoses", accept = 'actinic', in = ["nci-prevention-10"] },
+  { need = "sunscreen", accept = 'sunscreen', in = ["nci-prevention-11"] },
+]
+
+[[chain]]
+ask = "What brought the stopped parts of Airflow back, and which other tool keeps its tables on the server that had gone away?"
+facts = [
+  { need = "Docker restarted them", accept = 'docker', in = ["project-readme-22", "project-decisions-15"] },
+  { need = "MLflow", accept = 'mlflow', in = ["project-decisions-16"] },
+]
+
+[[chain]]
+ask = "In which age group is the best image model weakest, and how many melanomas did that model miss on the locked test set?"
+facts = [
+  { need = "under 50", accept = '(under|below|younger than)( age)? 50|young', in = ["project-readme-03"] },
+  { need = "16", accept = '\b16\b', in = ["project-readme-05"] },
+]
+
+[[chain]]
+ask = "What is injected to find the first lymph node a melanoma would reach, and which stage is it when that test finds cancer in 1 to 3 nodes and the tumor is thin?"
+facts = [
+  { need = "a radioactive substance or blue dye", accept = 'radioactive|blue dye|\bdye\b', in = ["nci-melanoma-treatment-13"] },
+  { need = "stage IIIA", accept = 'iiia|3a', in = ["nci-melanoma-treatment-26"] },
+]
+
+[[chain]]
+ask = "Which test often follows a screening result that wrongly shows cancer, and what mark can that test leave?"
+facts = [
+  { need = "a biopsy", accept = 'biops', in = ["nci-screening-15"] },
+  { need = "a scar", accept = 'scar', in = ["nci-screening-16"] },
+]
+
+[[chain]]
+ask = "Which moles are the reason to check your skin once a month, and how much higher is the melanoma risk for someone with more than five of them?"
+facts = [
+  { need = "dysplastic nevi", accept = 'dysplastic|atypical', in = ["nci-moles-07"] },
+  { need = "about 10 times", accept = '\b10[ -]?(times|fold|x)', in = ["nci-moles-06"] },
+]
