@@ -1,0 +1,59 @@
+# Runs the assistant with the small local model on GitHub's machines. Started by pushing to a branch
+# named run/dev-... or run/memory-.... The locked test questions are never run here.
+name: assistant
+on:
+  push:
+    branches: ["run/**"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LESIONLAB_DB_ROOT_PASSWORD: ci-only
+      LESIONLAB_DB_APP_PASSWORD: ci-only-app
+    services:
+      ollama:
+        image: ollama/ollama:0.40.11
+        env:
+          OLLAMA_CONTEXT_LENGTH: 8192
+        ports:
+          - 11434:11434
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only
+        ports:
+          - 3307:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -pci-only --silent"
+          --health-interval 3s --health-timeout 5s --health-retries 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked --all-extras
+      - name: Download the two models
+        run: |
+          for model in llama3.2:3b nomic-embed-text; do
+            curl -sf --retry 5 --retry-all-errors http://localhost:11434/api/pull -d "{\"model\": \"$model\", \"stream\": false}"
+          done
+          curl -s http://localhost:11434/api/tags | jq -r '.models[] | "\(.name) \(.digest)"'
+      - name: Development questions
+        if: startsWith(github.ref_name, 'run/dev')
+        run: |
+          uv run lesionlab-assistant --out out ask --set dev
+          uv run lesionlab-assistant --out out report --set dev
+      - name: Memory check
+        if: startsWith(github.ref_name, 'run/memory')
+        run: uv run lesionlab-assistant --out out memory-check
+      - name: Show the results on the run page
+        if: always()
+        run: |
+          for f in $(find out -type f); do
+            printf '<details><summary>%s</summary>\n\n```\n' "$f"
+            cat "$f"
+            printf '\n```\n\n</details>\n\n'
+          done >> "$GITHUB_STEP_SUMMARY"
