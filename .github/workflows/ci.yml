@@ -30,4 +30,9 @@ jobs:
       - run: uv sync --locked --all-extras
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      # MLflow's setup creates a trigger. MySQL refuses that from a normal account while its binary log
+      # is on, which is the default here; compose.yaml turns the log off instead.
+      - run: >-
+          docker exec ${{ job.services.mysql.id }}
+          mysql -uroot -pci-only -e "SET GLOBAL log_bin_trust_function_creators = 1"
       - run: uv run pytest --cov=lesionlab --cov-report=term-missing

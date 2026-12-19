@@ -1,0 +1,13 @@
+{
+  "1_killed_training_is_retried": true,
+  "2_recovers_from_mysql_outage": true,
+  "3_history_shows_when_how_often_and_why": true,
+  "within_memory_limit": true,
+  "same_decisions_as_plain_python": true,
+  "peak_memory_mb": 1752,
+  "memory_samples": 123,
+  "killed": "killed 233",
+  "failed_tries": 2,
+  "training_rows": 4428,
+  "minutes": 9.6
+}

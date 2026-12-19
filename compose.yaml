@@ -36,7 +36,7 @@ services:
     command:
       - --innodb-buffer-pool-size=128M
       - --performance-schema=OFF
-      - --skip-log-bin
+      - --skip-log-bin # with it on, MLflow may not create its trigger from a normal account
       - --mysqlx=OFF
     environment:
       MYSQL_ROOT_PASSWORD: ${LESIONLAB_DB_ROOT_PASSWORD:?run "uv run lesionlab db-env" first}

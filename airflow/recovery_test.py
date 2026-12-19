@@ -9,6 +9,7 @@ Start from empty databases, with Airflow running: uv run python airflow/recovery
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import threading
 import time
@@ -78,14 +79,18 @@ def wait_for(batch: str, step: str, states: tuple[str, ...]) -> pd.Series:
     raise TimeoutError(f"{batch} {step} never became {states}")
 
 
+def megabytes(text: str) -> float:
+    """Docker writes 251.3MiB, or 0B for a container that is stopped."""
+    number, unit = re.fullmatch(r"([\d.]+)([KMG]i)?B", text).groups()
+    return float(number) * {None: 1 / 1024**2, "Ki": 1 / 1024, "Mi": 1.0, "Gi": 1024.0}[unit]
+
+
 def watch_memory(samples: list[float], stop: threading.Event) -> None:
-    units = {"KiB": 1 / 1024, "MiB": 1.0, "GiB": 1024.0}
     while not stop.is_set():
         names = compose("ps", "-q").split()
         command = ["docker", "stats", "--no-stream", "--format", "{{.MemUsage}}", *names]
         out = subprocess.run(command, capture_output=True, text=True, check=False).stdout
-        used = [line.split(" / ")[0] for line in out.splitlines() if "B" in line]
-        samples.append(sum(float(u[:-3]) * units.get(u[-3:], 0) for u in used))
+        samples.append(sum(megabytes(line.split(" / ")[0]) for line in out.splitlines()))
 
 
 def why(row: pd.Series) -> str:

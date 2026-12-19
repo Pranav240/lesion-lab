@@ -16,7 +16,9 @@ Testing honestly how well a small neural network recognises melanoma in dermatos
 | Reading synthetic lab reports: free local reader vs Azure | [Done on 19 December 2026](results/intake/summary.json). Azure was not needed |
 | Training on Azure Machine Learning vs Kaggle | [Done on 19 December 2026](results/azureml/summary.json). Azure was not needed |
 | MySQL store for lesions, predictions and an audit log | Built. SQL recounts the cross-validation results and they match |
-| Airflow, chat assistant, Neo4j, Azure OpenAI comparison | Planned, not built |
+| Simulated retraining with a fixed promotion rule | [Done on 19 December 2026](results/retrain/batches.csv). Shuffled labels got past the gate |
+| Airflow runs the retraining steps | [Passed its three tests on 19 December 2026](results/airflow/recovery_test.json), so it stays |
+| Chat assistant, Neo4j, Azure OpenAI comparison | Planned, not built |
 
 ## Why this exists
 
@@ -195,6 +197,53 @@ So the two models are not exact twins. They gave the same diagnosis for 91% of 1
 melanoma AUROC of 0.910 on Kaggle and 0.899 on Azure. One run each cannot say how much of that comes from
 the different photos.
 
+## Simulated retraining: when may a new model replace the old one?
+
+**This is a simulation.** The dataset has no arrival dates, so "new" batches are random lesions released
+one batch at a time. The [plan](docs/RETRAIN_PLAN.md) fixed the rule before any code was written: a new
+model takes over only if its melanoma risks are clearly better on separate gate lesions, and it does not
+find clearly fewer melanomas. Two batches were spoiled on purpose.
+
+**The gate let bad labels through.** In one spoiled batch, 172 of 571 labels were wrong. The model trained
+on it was not promoted, but it was not *clearly* worse either, so by the rule its data was kept. Two things
+followed: 172 wrong labels stayed in the training data, and the correct version of the same batch was
+refused, because those lesions were "already stored". A rule that only asks "is the new model better?"
+does not protect the data.
+
+| Batch | Log loss, new minus current (below zero is better) | Decision |
+|---|---|---|
+| Start, 1,000 lesions | | First model |
+| 1 | -0.010 [-0.017, -0.003] | **Replaced** |
+| 2 | -0.004 [-0.009, +0.000] | Kept the current model |
+| Spoiled: 50 repeated lesions | | Refused by the checks, as it should be |
+| 3 | -0.009 [-0.015, -0.003] | **Replaced** |
+| 4 | -0.000 [-0.004, +0.003] | Kept the current model |
+| Spoiled: 60% of labels shuffled | +0.003 [-0.002, +0.007] | Kept the current model. **Its data got in** |
+| 5, the correct version | | Refused: already stored |
+| 6 | +0.000 [-0.005, +0.006] | Kept the current model |
+
+**The replacements themselves held up.** On fold 4, which nothing had used and which was opened once, the
+last model beat the first: log loss fell by 0.015 [0.007, 0.023], and melanomas found at 90% specificity went
+from 56% to 60% (1,476 lesions, 123 melanomas). The model is a small classifier on ImageNet features, much
+weaker than model C. This part tests the process, not the model.
+
+### Does Airflow earn its place?
+
+The steps first ran as a plain Python script. Airflow then ran the same nine batches and had to pass three
+tests that were fixed in the plan. It made the same nine decisions, with exactly the same numbers.
+
+| Test | Result |
+|---|---|
+| Training killed half way | Passed. Tried again 20 seconds later and finished, with no duplicate rows |
+| MySQL, which also holds Airflow's own state, stopped for a minute | Passed. The run finished without help |
+| History shows when, how often and why | Passed. [All 40 entries](results/airflow/tries.csv), with the error for both failures |
+| Within 4 GB of memory | Passed. Peak 1.8 GB, MySQL included |
+
+**Two things to know.** When MySQL went away, two parts of Airflow stopped, and Docker restarted them; Airflow
+did not survive alone. And it is slower: 9.6 minutes against 45 seconds for the plain script, mostly because
+every step starts its own program. For nine batches the script would do. Airflow is kept for the retries and
+the history. This is one laptop with simulated batches, not a production system.
+
 ## Run it
 
 Needs [uv](https://docs.astral.sh/uv/). Training needs a GPU and runs in
@@ -225,6 +274,26 @@ uv run lesionlab db-check
 
 `db-check` counts found and missed melanomas from the stored risks and cutoffs, and fails if any
 number differs from the published report.
+
+The retraining simulation uses the same MySQL server. `features` takes about ten minutes on a laptop
+processor, and the simulation itself less than a minute:
+
+```bash
+uv run lesionlab features
+uv run lesionlab-retrain all --out retrain-check
+```
+
+Batches already stored are not processed again, so on a server that has run it before, this only writes
+the saved decisions. The fold 4 check has its own command and is meant to run once.
+
+With Airflow instead, at <http://127.0.0.1:8085>. The first build takes a few minutes, and the password for
+`admin` is printed in the log of `airflow-api`:
+
+```bash
+uv run lesionlab airflow-setup
+docker compose --profile airflow up -d --build
+uv run python airflow/recovery_test.py
+```
 
 Data is stored next to the repo in `../data`, or wherever `LESIONLAB_DATA` points. The dataset
 and the weights are never committed; the only photos here are the 16 in the Grad-CAM picture.
