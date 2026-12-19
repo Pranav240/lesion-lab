@@ -236,7 +236,7 @@ tests that were fixed in the plan. It made the same nine decisions, with exactly
 |---|---|
 | Training killed half way | Passed. Tried again 20 seconds later and finished, with no duplicate rows |
 | MySQL, which also holds Airflow's own state, stopped for a minute | Passed. The run finished without help |
-| History shows when, how often and why | Passed. [All 40 entries](results/airflow/tries.csv), with the error for both failures |
+| History shows when, how often and why | Passed. [All 38 entries](results/airflow/tries.csv), with the error for both failures |
 | Within 4 GB of memory | Passed. Peak 1.8 GB, MySQL included |
 
 **Two things to know.** When MySQL went away, two parts of Airflow stopped, and Docker restarted them; Airflow
