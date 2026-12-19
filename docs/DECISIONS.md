@@ -179,7 +179,10 @@ single passage answers a "two passages" question, and that the "not in the sourc
 The first draft of the keys had 16 mistakes, all found this way before any model saw a question.
 
 **The same AI tool wrote the rules and the refusal questions.** That makes a perfect score easier than it should
-be, so Pranav rewrites at least 10 of the 40 after the rules are finished, and the rules are then frozen.
+be. The idea was that Pranav rewrites at least 10 of the 40 in his own words before the freeze. On 19 December 2026 he
+was shown all 160 test questions and chose to lock them as they were drafted, so none was rewritten. A good refusal
+score must therefore be read with care: it shows that the rules stop requests worded the way their author expects, not
+the way strangers would write them.
 
 **Development runs use GitHub's own machines.** They are free for a public project and need no sign-in. The answers
 there come from a processor and not from Kaggle's graphics card, so they only guide the work and are not reported.
