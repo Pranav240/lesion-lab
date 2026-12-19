@@ -10,16 +10,19 @@ import json
 import os
 import secrets
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from importlib.resources import files
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
 import pymysql
 from pymysql.connections import Connection
 
 from lesionlab.config import CLASSES, MEL, REPO_ROOT
-from lesionlab.evaluate.analysis import FoldRule, Scored
+
+if TYPE_CHECKING:  # these bring in PyTorch, which storing and retraining do not need
+    from lesionlab.evaluate.analysis import FoldRule, Scored
 
 ENV_FILE = REPO_ROOT / ".env"
 APP_USER = "lesionlab_app"
@@ -77,6 +80,12 @@ def transaction(conn: Connection) -> Iterator[pymysql.cursors.Cursor]:
         raise
 
 
+def create_database() -> None:
+    """Make the configured database if it is not there yet."""
+    with closing(connect(owner=True, database="mysql")) as conn, conn.cursor() as cur:
+        cur.execute(f"CREATE DATABASE IF NOT EXISTS `{setting('LESIONLAB_DB_NAME', 'lesionlab')}`")
+
+
 def create_tables(conn: Connection) -> None:
     """Safe to run again. ``conn`` must be the owner's."""
     sql = files("lesionlab.store").joinpath("schema.sql").read_text(encoding="utf-8")
@@ -90,6 +99,9 @@ def create_tables(conn: Connection) -> None:
         cur.execute(f"ALTER USER {APP_USER} IDENTIFIED BY %s", (password,))
         database = conn.db.decode() if isinstance(conn.db, bytes) else conn.db
         cur.execute(f"GRANT SELECT, INSERT ON `{database}`.* TO {APP_USER}")
+        # MLflow manages its own tables, so it gets its own database and full rights only there.
+        cur.execute(f"CREATE DATABASE IF NOT EXISTS `{database}_mlflow`")
+        cur.execute(f"GRANT ALL ON `{database}_mlflow`.* TO {APP_USER}")
 
 
 def audit(cur: pymysql.cursors.Cursor, actor: str, action: str, subject: str, **details) -> None:

@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS lesions (
     sex       ENUM('female', 'male') NULL,
     age       TINYINT UNSIGNED NULL,
     fold      TINYINT UNSIGNED NOT NULL,
+    UNIQUE (lesion_id, fold), -- lets training_lesions point at a lesion together with its fold
     CONSTRAINT fold_in_range CHECK (fold < 5)
 );
 
@@ -82,3 +83,44 @@ JOIN models m      ON m.model_id = p.model_id
 JOIN lesions l     ON l.lesion_id = p.lesion_id
 JOIN model_folds f ON f.model_id = p.model_id AND f.fold = l.fold
 GROUP BY m.arm, m.code, l.source, is_melanoma, flagged;
+
+-- The tables below belong to the retraining simulation, docs/RETRAIN_PLAN.md.
+
+CREATE TABLE IF NOT EXISTS batches (
+    batch_id    VARCHAR(40) PRIMARY KEY,
+    position    TINYINT UNSIGNED NOT NULL UNIQUE,
+    received_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+);
+
+-- What was delivered, right or wrong. The label is the one in the delivery.
+CREATE TABLE IF NOT EXISTS batch_lesions (
+    batch_id  VARCHAR(40) NOT NULL,
+    line      SMALLINT UNSIGNED NOT NULL,
+    lesion_id VARCHAR(20) NOT NULL,
+    label     VARCHAR(20) NOT NULL,
+    PRIMARY KEY (batch_id, line),
+    FOREIGN KEY (batch_id) REFERENCES batches (batch_id)
+);
+
+-- One decision per batch, so a step that runs twice cannot decide twice.
+CREATE TABLE IF NOT EXISTS batch_decisions (
+    batch_id       VARCHAR(40) PRIMARY KEY,
+    decision       ENUM('first', 'refused', 'promoted', 'kept', 'set_aside') NOT NULL,
+    reason         VARCHAR(300) NOT NULL,
+    champion_after INT UNSIGNED NULL,
+    details        JSON NOT NULL,
+    decided_at     TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    FOREIGN KEY (batch_id) REFERENCES batches (batch_id)
+);
+
+-- Lesions that new models may train on. The server itself guarantees that a lesion gets in only once,
+-- and that no gate (fold 3) or final-check (fold 4) lesion ever gets in.
+CREATE TABLE IF NOT EXISTS training_lesions (
+    lesion_id VARCHAR(20) PRIMARY KEY,
+    fold      TINYINT UNSIGNED NOT NULL,
+    label     ENUM('akiec', 'bcc', 'bkl', 'df', 'mel', 'nv', 'vasc') NOT NULL,
+    batch_id  VARCHAR(40) NOT NULL,
+    FOREIGN KEY (lesion_id, fold) REFERENCES lesions (lesion_id, fold),
+    FOREIGN KEY (batch_id) REFERENCES batches (batch_id),
+    CONSTRAINT never_gate_or_final CHECK (fold < 3)
+);

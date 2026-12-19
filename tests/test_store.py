@@ -33,6 +33,7 @@ def server():
             db.add_lesions(owner, meta(), "test")
         yield
         cur.execute(f"DROP DATABASE {TEST_DB}")
+        cur.execute(f"DROP DATABASE {TEST_DB}_mlflow")
 
 
 @pytest.fixture

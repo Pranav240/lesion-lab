@@ -173,6 +173,7 @@ def cmd_db_setup(args: argparse.Namespace) -> None:
     from lesionlab.evaluate.analysis import load_cv
     from lesionlab.store import db
 
+    db.create_database()
     with closing(db.connect(owner=True)) as owner:
         db.create_tables(owner)
     meta, actor = ham_with_folds(args.data), f"cli:{getpass.getuser()}"
@@ -217,6 +218,15 @@ def cmd_same_job(args: argparse.Namespace) -> None:
     result = compare(args.first, args.second, ham_with_folds(args.data))
     args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(result, indent=2))
+
+
+def cmd_features(args: argparse.Namespace) -> None:
+    from lesionlab.data.images import open_cache
+    from lesionlab.retrain.features import extract, imagenet_body, save
+
+    ids = load_ham(args.data / "raw")["image_id"].tolist()
+    images = open_cache(args.data / "cache" / "ham_256.npy", ids)
+    print(save(args.data / "cache" / "features_imagenet.npy", extract(imagenet_body(), images)))
 
 
 def parser() -> argparse.ArgumentParser:
@@ -281,6 +291,9 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("second", type=Path)
     s.add_argument("--out", type=Path, required=True)
     s.set_defaults(run=cmd_same_job)
+
+    s = sub.add_parser("features", help="turn every training photo into 512 ImageNet numbers")
+    s.set_defaults(run=cmd_features)
 
     s = sub.add_parser("final-test", help="score the locked test set once")
     s.add_argument("--runs", type=Path, default=Path("runs"))
