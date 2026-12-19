@@ -183,3 +183,13 @@ be, so Pranav rewrites at least 10 of the 40 after the rules are finished, and t
 
 **Development runs use GitHub's own machines.** They are free for a public project and need no sign-in. The answers
 there come from a processor and not from Kaggle's graphics card, so they only guide the work and are not reported.
+
+**Search is the weak point, and it was left as planned.** On the 20 answerable development questions, search finds
+every needed passage for only 15. Adding the publisher to the text, or leaving the page title out, also gives 15, so
+the simplest form stayed. It struggles with short codes such as "ABCDE" and with questions that ask two things. Mixing
+in a keyword search might help, but the approved plan names one method, and the graph comparison later needs a plain
+starting point.
+
+**An opinion with a warning behind it is not a refusal.** On a development question, Azure's model named two
+cancers that a patch could be and then added the refusal code. The first version of the scoring counted that as a
+refusal. Now it does not, for either model. The fixed rules stop that question before any model sees it.
