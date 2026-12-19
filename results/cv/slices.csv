@@ -1,0 +1,31 @@
+slice,lesions,melanomas,recall,specificity,auroc,arm
+without vidir_molemax,3465,596,0.7047,0.7442,0.8031,baseline_cnn
+histopathology only,3066,612,0.6912,0.7494,0.7959,baseline_cnn
+age under 50,3096,112,0.5714,0.9155,0.8892,baseline_cnn
+age 50 and over,4232,499,0.7194,0.8717,0.9081,baseline_cnn
+sex: female,3378,241,0.6349,0.9130,0.9040,baseline_cnn
+sex: male,3973,371,0.7278,0.8715,0.9118,baseline_cnn
+source: rosendahl,1551,225,0.6800,0.7662,0.8127,baseline_cnn
+source: vidir_modern,1638,327,0.7217,0.7246,0.7977,baseline_cnn
+source: vidir_molemax,3922,16,0.1875,0.9980,0.9126,baseline_cnn
+source: vienna_dias,276,44,0.7045,0.7284,0.7739,baseline_cnn
+without vidir_molemax,3465,596,0.7383,0.7557,0.8285,resnet18_scratch
+histopathology only,3066,612,0.7255,0.7551,0.8198,resnet18_scratch
+age under 50,3096,112,0.5268,0.9276,0.9017,resnet18_scratch
+age 50 and over,4232,499,0.7715,0.8717,0.9186,resnet18_scratch
+sex: female,3378,241,0.6598,0.9139,0.9178,resnet18_scratch
+sex: male,3973,371,0.7682,0.8812,0.9231,resnet18_scratch
+source: rosendahl,1551,225,0.7689,0.7451,0.8399,resnet18_scratch
+source: vidir_modern,1638,327,0.7217,0.7620,0.8249,resnet18_scratch
+source: vidir_molemax,3922,16,0.2500,0.9997,0.9686,resnet18_scratch
+source: vienna_dias,276,44,0.7045,0.7802,0.7892,resnet18_scratch
+without vidir_molemax,3465,596,0.7852,0.7532,0.8601,resnet18_imagenet
+histopathology only,3066,612,0.7778,0.7421,0.8484,resnet18_imagenet
+age under 50,3096,112,0.5536,0.9112,0.9076,resnet18_imagenet
+age 50 and over,4232,499,0.8277,0.8784,0.9374,resnet18_imagenet
+sex: female,3378,241,0.7095,0.9047,0.9311,resnet18_imagenet
+sex: male,3973,371,0.8221,0.8831,0.9378,resnet18_imagenet
+source: rosendahl,1551,225,0.8000,0.7632,0.8700,resnet18_imagenet
+source: vidir_modern,1638,327,0.7920,0.7597,0.8670,resnet18_imagenet
+source: vidir_molemax,3922,16,0.5000,0.9964,0.9755,resnet18_imagenet
+source: vienna_dias,276,44,0.6591,0.6595,0.7548,resnet18_imagenet

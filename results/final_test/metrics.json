@@ -1,0 +1,971 @@
+{
+  "ledger": {
+    "attempt": 1,
+    "time_utc": "2026-12-19T04:51:48+00:00",
+    "commit": "9befa618e0d66f8eeaeff63579a23048adfe6205",
+    "plan": "eval-plan-v1",
+    "reason": "first and planned use"
+  },
+  "images_without_file": [
+    "ISIC_0035068"
+  ],
+  "lesions_also_in_training": [
+    "HAMTEST_0000088",
+    "HAMTEST_0000211",
+    "HAMTEST_0000235",
+    "HAMTEST_0000421",
+    "HAMTEST_0000427",
+    "HAMTEST_0000492",
+    "HAMTEST_0000567",
+    "HAMTEST_0000646",
+    "HAMTEST_0000741",
+    "HAMTEST_0000767",
+    "HAMTEST_0000810",
+    "HAMTEST_0000845",
+    "HAMTEST_0000944",
+    "HAMTEST_0000955",
+    "HAMTEST_0000986",
+    "HAMTEST_0001015",
+    "HAMTEST_0001044",
+    "HAMTEST_0001050",
+    "HAMTEST_0001163",
+    "HAMTEST_0001210"
+  ],
+  "arms": {
+    "baseline_cnn": {
+      "arm": "baseline_cnn",
+      "lesions": 1202,
+      "melanoma_lesions": 108,
+      "target_specificity": 0.9,
+      "melanoma_recall_at_cutoff": {
+        "estimate": 0.7407407407407407,
+        "low": 0.6574074074074074,
+        "high": 0.8240740740740741
+      },
+      "specificity_at_cutoff": {
+        "estimate": 0.8354661791590493,
+        "low": 0.8135283363802559,
+        "high": 0.8555758683729433
+      },
+      "melanomas_missed": 28,
+      "false_alarms": 180,
+      "balanced_accuracy": {
+        "estimate": 0.5142651313849222,
+        "low": 0.4672046135283832,
+        "high": 0.5616461145889106
+      },
+      "accuracy": 0.7146422628951747,
+      "recall_by_class": {
+        "akiec": {
+          "estimate": 0.4838709677419355,
+          "low": 0.3225806451612903,
+          "high": 0.6774193548387096
+        },
+        "bcc": {
+          "estimate": 0.5205479452054794,
+          "low": 0.410958904109589,
+          "high": 0.6301369863013698
+        },
+        "bkl": {
+          "estimate": 0.4233128834355828,
+          "low": 0.3496932515337423,
+          "high": 0.5030674846625767
+        },
+        "df": {
+          "estimate": 0.2564102564102564,
+          "low": 0.1282051282051282,
+          "high": 0.41025641025641024
+        },
+        "mel": {
+          "estimate": 0.5555555555555556,
+          "low": 0.46296296296296297,
+          "high": 0.6481481481481481
+        },
+        "nv": {
+          "estimate": 0.8601583113456465,
+          "low": 0.8350923482849604,
+          "high": 0.8839050131926122
+        },
+        "vasc": {
+          "estimate": 0.5,
+          "low": 0.3333333333333333,
+          "high": 0.7
+        }
+      },
+      "per_class": [
+        {
+          "class": "akiec",
+          "lesions": 31,
+          "recall": 0.4838709677419355,
+          "precision": 0.2777777777777778,
+          "f1": 0.35294117647058826,
+          "auroc": 0.9447949092311507
+        },
+        {
+          "class": "bcc",
+          "lesions": 73,
+          "recall": 0.5205479452054794,
+          "precision": 0.4935064935064935,
+          "f1": 0.5066666666666667,
+          "auroc": 0.9369668878993411
+        },
+        {
+          "class": "bkl",
+          "lesions": 163,
+          "recall": 0.4233128834355828,
+          "precision": 0.4791666666666667,
+          "f1": 0.4495114006514658,
+          "auroc": 0.8559551716197146
+        },
+        {
+          "class": "df",
+          "lesions": 39,
+          "recall": 0.2564102564102564,
+          "precision": 0.7142857142857143,
+          "f1": 0.37735849056603776,
+          "auroc": 0.9216879423242278
+        },
+        {
+          "class": "mel",
+          "lesions": 108,
+          "recall": 0.5555555555555556,
+          "precision": 0.39473684210526316,
+          "f1": 0.46153846153846156,
+          "auroc": 0.8859604577154852
+        },
+        {
+          "class": "nv",
+          "lesions": 758,
+          "recall": 0.8601583113456465,
+          "precision": 0.8822733423545331,
+          "f1": 0.8710754843019372,
+          "auroc": 0.9239404311963678
+        },
+        {
+          "class": "vasc",
+          "lesions": 30,
+          "recall": 0.5,
+          "precision": 0.6818181818181818,
+          "f1": 0.5769230769230769,
+          "auroc": 0.9810864618885096
+        }
+      ],
+      "melanoma_ranking": {
+        "auroc": 0.8940094116053897,
+        "auprc": 0.48123625984641993,
+        "prevalence": 0.08985024958402663
+      },
+      "confusion": [
+        [
+          15,
+          4,
+          7,
+          0,
+          4,
+          1,
+          0
+        ],
+        [
+          15,
+          38,
+          9,
+          0,
+          3,
+          7,
+          1
+        ],
+        [
+          9,
+          7,
+          69,
+          1,
+          29,
+          46,
+          2
+        ],
+        [
+          7,
+          7,
+          8,
+          10,
+          1,
+          5,
+          1
+        ],
+        [
+          3,
+          4,
+          15,
+          0,
+          60,
+          24,
+          2
+        ],
+        [
+          5,
+          9,
+          36,
+          3,
+          52,
+          652,
+          1
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          3,
+          4,
+          15
+        ]
+      ],
+      "calibration": {
+        "before": {
+          "melanoma_ece": 0.05608966847509384,
+          "brier": 0.3809994681119261
+        },
+        "after": {
+          "melanoma_ece": 0.023172093291907184,
+          "brier": 0.36777014383100215
+        }
+      },
+      "slices": [
+        {
+          "slice": "without vidir_molemax",
+          "lesions": 714,
+          "melanomas": 107,
+          "recall": 0.7383177570093458,
+          "specificity": 0.7034596375617792,
+          "auroc": 0.8105436573311366
+        },
+        {
+          "slice": "histopathology only",
+          "lesions": 527,
+          "melanomas": 108,
+          "recall": 0.7407407407407407,
+          "specificity": 0.7326968973747017,
+          "auroc": 0.8224387872359232
+        },
+        {
+          "slice": "age under 50",
+          "lesions": 400,
+          "melanomas": 15,
+          "recall": 0.7333333333333333,
+          "specificity": 0.9142857142857143,
+          "auroc": 0.9314285714285715
+        },
+        {
+          "slice": "age 50 and over",
+          "lesions": 521,
+          "melanomas": 74,
+          "recall": 0.7432432432432432,
+          "specificity": 0.8635346756152126,
+          "auroc": 0.9165608561581717
+        },
+        {
+          "slice": "sex: female",
+          "lesions": 420,
+          "melanomas": 31,
+          "recall": 0.6774193548387096,
+          "specificity": 0.9074550128534704,
+          "auroc": 0.9229621029936147
+        },
+        {
+          "slice": "sex: male",
+          "lesions": 495,
+          "melanomas": 56,
+          "recall": 0.7678571428571429,
+          "specificity": 0.8747152619589977,
+          "auroc": 0.9268223234624147
+        },
+        {
+          "slice": "source: external",
+          "lesions": 316,
+          "melanomas": 32,
+          "recall": 0.75,
+          "specificity": 0.6549295774647887,
+          "auroc": 0.7826804577464789
+        },
+        {
+          "slice": "source: rosendahl",
+          "lesions": 189,
+          "melanomas": 35,
+          "recall": 0.7428571428571429,
+          "specificity": 0.6948051948051948,
+          "auroc": 0.8267161410018553
+        },
+        {
+          "slice": "source: vidir_modern",
+          "lesions": 190,
+          "melanomas": 37,
+          "recall": 0.7027027027027027,
+          "specificity": 0.7973856209150327,
+          "auroc": 0.8229994700582937
+        },
+        {
+          "slice": "source: vidir_molemax",
+          "lesions": 488,
+          "melanomas": 1,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "auroc": 1.0
+        },
+        {
+          "slice": "source: vienna_dias",
+          "lesions": 19,
+          "melanomas": 3,
+          "recall": 1.0,
+          "specificity": 0.75,
+          "auroc": 1.0
+        }
+      ]
+    },
+    "resnet18_scratch": {
+      "arm": "resnet18_scratch",
+      "lesions": 1202,
+      "melanoma_lesions": 108,
+      "target_specificity": 0.9,
+      "melanoma_recall_at_cutoff": {
+        "estimate": 0.7870370370370371,
+        "low": 0.7127314814814815,
+        "high": 0.8611111111111112
+      },
+      "specificity_at_cutoff": {
+        "estimate": 0.8628884826325411,
+        "low": 0.8436928702010968,
+        "high": 0.8820840950639853
+      },
+      "melanomas_missed": 23,
+      "false_alarms": 150,
+      "balanced_accuracy": {
+        "estimate": 0.621493924402926,
+        "low": 0.5754310960193929,
+        "high": 0.6684832058060945
+      },
+      "accuracy": 0.7662229617304492,
+      "recall_by_class": {
+        "akiec": {
+          "estimate": 0.6129032258064516,
+          "low": 0.45161290322580644,
+          "high": 0.7741935483870968
+        },
+        "bcc": {
+          "estimate": 0.547945205479452,
+          "low": 0.4383561643835616,
+          "high": 0.6575342465753424
+        },
+        "bkl": {
+          "estimate": 0.5214723926380368,
+          "low": 0.44171779141104295,
+          "high": 0.6012269938650306
+        },
+        "df": {
+          "estimate": 0.5128205128205128,
+          "low": 0.358974358974359,
+          "high": 0.6666666666666666
+        },
+        "mel": {
+          "estimate": 0.5648148148148148,
+          "low": 0.4722222222222222,
+          "high": 0.6574074074074074
+        },
+        "nv": {
+          "estimate": 0.8905013192612137,
+          "low": 0.866754617414248,
+          "high": 0.9116094986807388
+        },
+        "vasc": {
+          "estimate": 0.7,
+          "low": 0.5333333333333333,
+          "high": 0.8666666666666667
+        }
+      },
+      "per_class": [
+        {
+          "class": "akiec",
+          "lesions": 31,
+          "recall": 0.6129032258064516,
+          "precision": 0.4318181818181818,
+          "f1": 0.5066666666666667,
+          "auroc": 0.9562271011817857
+        },
+        {
+          "class": "bcc",
+          "lesions": 73,
+          "recall": 0.547945205479452,
+          "precision": 0.5882352941176471,
+          "f1": 0.5673758865248227,
+          "auroc": 0.9535896720336824
+        },
+        {
+          "class": "bkl",
+          "lesions": 163,
+          "recall": 0.5214723926380368,
+          "precision": 0.5902777777777778,
+          "f1": 0.5537459283387622,
+          "auroc": 0.897476927437307
+        },
+        {
+          "class": "df",
+          "lesions": 39,
+          "recall": 0.5128205128205128,
+          "precision": 0.5882352941176471,
+          "f1": 0.547945205479452,
+          "auroc": 0.9594329430958838
+        },
+        {
+          "class": "mel",
+          "lesions": 108,
+          "recall": 0.5648148148148148,
+          "precision": 0.48412698412698413,
+          "f1": 0.5213675213675214,
+          "auroc": 0.9160826731667681
+        },
+        {
+          "class": "nv",
+          "lesions": 758,
+          "recall": 0.8905013192612137,
+          "precision": 0.8869908015768725,
+          "f1": 0.8887425938117183,
+          "auroc": 0.9407847821436213
+        },
+        {
+          "class": "vasc",
+          "lesions": 30,
+          "recall": 0.7,
+          "precision": 0.84,
+          "f1": 0.7636363636363637,
+          "auroc": 0.9843572241183163
+        }
+      ],
+      "melanoma_ranking": {
+        "auroc": 0.9181562732751034,
+        "auprc": 0.5756896441587412,
+        "prevalence": 0.08985024958402663
+      },
+      "confusion": [
+        [
+          19,
+          3,
+          3,
+          2,
+          3,
+          1,
+          0
+        ],
+        [
+          11,
+          40,
+          9,
+          1,
+          4,
+          8,
+          0
+        ],
+        [
+          6,
+          4,
+          85,
+          3,
+          20,
+          43,
+          2
+        ],
+        [
+          3,
+          4,
+          2,
+          20,
+          1,
+          8,
+          1
+        ],
+        [
+          2,
+          3,
+          16,
+          1,
+          61,
+          24,
+          1
+        ],
+        [
+          3,
+          10,
+          29,
+          6,
+          35,
+          675,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          1,
+          2,
+          2,
+          21
+        ]
+      ],
+      "calibration": {
+        "before": {
+          "melanoma_ece": 0.049026542464345735,
+          "brier": 0.3270024886707874
+        },
+        "after": {
+          "melanoma_ece": 0.02552648126978218,
+          "brier": 0.3254787808288797
+        }
+      },
+      "slices": [
+        {
+          "slice": "without vidir_molemax",
+          "lesions": 714,
+          "melanomas": 107,
+          "recall": 0.7850467289719626,
+          "specificity": 0.7528830313014827,
+          "auroc": 0.8530539346256294
+        },
+        {
+          "slice": "histopathology only",
+          "lesions": 527,
+          "melanomas": 108,
+          "recall": 0.7870370370370371,
+          "specificity": 0.7565632458233891,
+          "auroc": 0.8531335631574295
+        },
+        {
+          "slice": "age under 50",
+          "lesions": 400,
+          "melanomas": 15,
+          "recall": 0.8666666666666667,
+          "specificity": 0.9376623376623376,
+          "auroc": 0.9650216450216451
+        },
+        {
+          "slice": "age 50 and over",
+          "lesions": 521,
+          "melanomas": 74,
+          "recall": 0.7702702702702703,
+          "specificity": 0.8680089485458613,
+          "auroc": 0.9213676764012334
+        },
+        {
+          "slice": "sex: female",
+          "lesions": 420,
+          "melanomas": 31,
+          "recall": 0.7419354838709677,
+          "specificity": 0.9151670951156813,
+          "auroc": 0.9333278049589518
+        },
+        {
+          "slice": "sex: male",
+          "lesions": 495,
+          "melanomas": 56,
+          "recall": 0.8035714285714286,
+          "specificity": 0.8883826879271071,
+          "auroc": 0.936381386267491
+        },
+        {
+          "slice": "source: external",
+          "lesions": 316,
+          "melanomas": 32,
+          "recall": 0.78125,
+          "specificity": 0.7359154929577465,
+          "auroc": 0.8531029929577465
+        },
+        {
+          "slice": "source: rosendahl",
+          "lesions": 189,
+          "melanomas": 35,
+          "recall": 0.8285714285714286,
+          "specificity": 0.7207792207792207,
+          "auroc": 0.8619666048237477
+        },
+        {
+          "slice": "source: vidir_modern",
+          "lesions": 190,
+          "melanomas": 37,
+          "recall": 0.7297297297297297,
+          "specificity": 0.8169934640522876,
+          "auroc": 0.8373078961314254
+        },
+        {
+          "slice": "source: vidir_molemax",
+          "lesions": 488,
+          "melanomas": 1,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "auroc": 1.0
+        },
+        {
+          "slice": "source: vienna_dias",
+          "lesions": 19,
+          "melanomas": 3,
+          "recall": 1.0,
+          "specificity": 0.75,
+          "auroc": 0.9583333333333334
+        }
+      ]
+    },
+    "resnet18_imagenet": {
+      "arm": "resnet18_imagenet",
+      "lesions": 1202,
+      "melanoma_lesions": 108,
+      "target_specificity": 0.9,
+      "melanoma_recall_at_cutoff": {
+        "estimate": 0.8518518518518519,
+        "low": 0.7777777777777778,
+        "high": 0.9166666666666666
+      },
+      "specificity_at_cutoff": {
+        "estimate": 0.8820840950639853,
+        "low": 0.8628884826325411,
+        "high": 0.9003656307129799
+      },
+      "melanomas_missed": 16,
+      "false_alarms": 129,
+      "balanced_accuracy": {
+        "estimate": 0.773717397461531,
+        "low": 0.7312539085006164,
+        "high": 0.8137218903185579
+      },
+      "accuracy": 0.8577371048252912,
+      "recall_by_class": {
+        "akiec": {
+          "estimate": 0.8064516129032258,
+          "low": 0.6766129032258067,
+          "high": 0.9354838709677419
+        },
+        "bcc": {
+          "estimate": 0.7534246575342466,
+          "low": 0.6438356164383562,
+          "high": 0.8493150684931506
+        },
+        "bkl": {
+          "estimate": 0.7300613496932515,
+          "low": 0.656441717791411,
+          "high": 0.7975460122699386
+        },
+        "df": {
+          "estimate": 0.717948717948718,
+          "low": 0.5641025641025641,
+          "high": 0.8461538461538461
+        },
+        "mel": {
+          "estimate": 0.75,
+          "low": 0.6666666666666666,
+          "high": 0.8333333333333334
+        },
+        "nv": {
+          "estimate": 0.924802110817942,
+          "low": 0.9050131926121372,
+          "high": 0.9432717678100264
+        },
+        "vasc": {
+          "estimate": 0.7333333333333333,
+          "low": 0.5666666666666667,
+          "high": 0.8666666666666667
+        }
+      },
+      "per_class": [
+        {
+          "class": "akiec",
+          "lesions": 31,
+          "recall": 0.8064516129032258,
+          "precision": 0.6097560975609756,
+          "f1": 0.6944444444444444,
+          "auroc": 0.9854273986942508
+        },
+        {
+          "class": "bcc",
+          "lesions": 73,
+          "recall": 0.7534246575342466,
+          "precision": 0.8208955223880597,
+          "f1": 0.7857142857142857,
+          "auroc": 0.9869080408168217
+        },
+        {
+          "class": "bkl",
+          "lesions": 163,
+          "recall": 0.7300613496932515,
+          "precision": 0.7777777777777778,
+          "f1": 0.7531645569620253,
+          "auroc": 0.9646191181941106
+        },
+        {
+          "class": "df",
+          "lesions": 39,
+          "recall": 0.717948717948718,
+          "precision": 0.9333333333333333,
+          "f1": 0.8115942028985508,
+          "auroc": 0.9884472077077409
+        },
+        {
+          "class": "mel",
+          "lesions": 108,
+          "recall": 0.75,
+          "precision": 0.5827338129496403,
+          "f1": 0.6558704453441295,
+          "auroc": 0.9489809736610468
+        },
+        {
+          "class": "nv",
+          "lesions": 758,
+          "recall": 0.924802110817942,
+          "precision": 0.9371657754010695,
+          "f1": 0.9309428950863213,
+          "auroc": 0.975831372269367
+        },
+        {
+          "class": "vasc",
+          "lesions": 30,
+          "recall": 0.7333333333333333,
+          "precision": 0.9166666666666666,
+          "f1": 0.8148148148148148,
+          "auroc": 0.9990898748577929
+        }
+      ],
+      "melanoma_ranking": {
+        "auroc": 0.951604712573634,
+        "auprc": 0.7160954901134744,
+        "prevalence": 0.08985024958402663
+      },
+      "confusion": [
+        [
+          25,
+          1,
+          3,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          55,
+          5,
+          0,
+          4,
+          5,
+          0
+        ],
+        [
+          6,
+          3,
+          119,
+          2,
+          16,
+          16,
+          1
+        ],
+        [
+          1,
+          1,
+          4,
+          28,
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          0,
+          7,
+          0,
+          81,
+          18,
+          1
+        ],
+        [
+          4,
+          4,
+          14,
+          0,
+          35,
+          701,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          0,
+          1,
+          3,
+          22
+        ]
+      ],
+      "calibration": {
+        "before": {
+          "melanoma_ece": 0.04532341452296724,
+          "brier": 0.20786137179559241
+        },
+        "after": {
+          "melanoma_ece": 0.029571598199329082,
+          "brier": 0.20942563071120768
+        }
+      },
+      "slices": [
+        {
+          "slice": "without vidir_molemax",
+          "lesions": 714,
+          "melanomas": 107,
+          "recall": 0.8598130841121495,
+          "specificity": 0.7891268533772653,
+          "auroc": 0.9168424456111719
+        },
+        {
+          "slice": "histopathology only",
+          "lesions": 527,
+          "melanomas": 108,
+          "recall": 0.8518518518518519,
+          "specificity": 0.7517899761336515,
+          "auroc": 0.899032086979581
+        },
+        {
+          "slice": "age under 50",
+          "lesions": 400,
+          "melanomas": 15,
+          "recall": 0.8,
+          "specificity": 0.9142857142857143,
+          "auroc": 0.957056277056277
+        },
+        {
+          "slice": "age 50 and over",
+          "lesions": 521,
+          "melanomas": 74,
+          "recall": 0.8513513513513513,
+          "specificity": 0.8747203579418344,
+          "auroc": 0.9561944494830401
+        },
+        {
+          "slice": "sex: female",
+          "lesions": 420,
+          "melanomas": 31,
+          "recall": 0.8387096774193549,
+          "specificity": 0.9151670951156813,
+          "auroc": 0.9611078862260551
+        },
+        {
+          "slice": "sex: male",
+          "lesions": 495,
+          "melanomas": 56,
+          "recall": 0.8392857142857143,
+          "specificity": 0.8724373576309795,
+          "auroc": 0.9561910185486495
+        },
+        {
+          "slice": "source: external",
+          "lesions": 316,
+          "melanomas": 32,
+          "recall": 0.90625,
+          "specificity": 0.8309859154929577,
+          "auroc": 0.9304577464788732
+        },
+        {
+          "slice": "source: rosendahl",
+          "lesions": 189,
+          "melanomas": 35,
+          "recall": 0.8285714285714286,
+          "specificity": 0.7467532467532467,
+          "auroc": 0.9102040816326531
+        },
+        {
+          "slice": "source: vidir_modern",
+          "lesions": 190,
+          "melanomas": 37,
+          "recall": 0.8378378378378378,
+          "specificity": 0.7647058823529411,
+          "auroc": 0.9035506094329624
+        },
+        {
+          "slice": "source: vidir_molemax",
+          "lesions": 488,
+          "melanomas": 1,
+          "recall": 0.0,
+          "specificity": 0.997946611909651,
+          "auroc": 0.9958932238193019
+        },
+        {
+          "slice": "source: vienna_dias",
+          "lesions": 19,
+          "melanomas": 3,
+          "recall": 1.0,
+          "specificity": 0.6875,
+          "auroc": 0.9791666666666666
+        }
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "first": "resnet18_imagenet",
+      "second": "baseline_cnn",
+      "melanoma_recall_at_cutoff": {
+        "estimate": 0.11111111111111116,
+        "low": 0.02777777777777779,
+        "high": 0.19444444444444442,
+        "excludes_zero": true
+      },
+      "specificity_at_cutoff": {
+        "estimate": 0.046617915904936025,
+        "low": 0.025594149908592323,
+        "high": 0.06764168190127962,
+        "excludes_zero": true
+      },
+      "balanced_accuracy": {
+        "estimate": 0.25945226607660876,
+        "low": 0.20924403172962694,
+        "high": 0.3070161902380212,
+        "excludes_zero": true
+      }
+    },
+    {
+      "first": "resnet18_imagenet",
+      "second": "resnet18_scratch",
+      "melanoma_recall_at_cutoff": {
+        "estimate": 0.06481481481481477,
+        "low": -0.01851851851851849,
+        "high": 0.14814814814814814,
+        "excludes_zero": false
+      },
+      "specificity_at_cutoff": {
+        "estimate": 0.019195612431444187,
+        "low": 0.000914076782449813,
+        "high": 0.03656307129798908,
+        "excludes_zero": true
+      },
+      "balanced_accuracy": {
+        "estimate": 0.15222347305860506,
+        "low": 0.10180163449517496,
+        "high": 0.20329959468074343,
+        "excludes_zero": true
+      }
+    },
+    {
+      "first": "resnet18_scratch",
+      "second": "baseline_cnn",
+      "melanoma_recall_at_cutoff": {
+        "estimate": 0.04629629629629639,
+        "low": -0.0092592592592593,
+        "high": 0.11111111111111105,
+        "excludes_zero": false
+      },
+      "specificity_at_cutoff": {
+        "estimate": 0.027422303473491838,
+        "low": 0.011882998171846456,
+        "high": 0.04298446069469812,
+        "excludes_zero": true
+      },
+      "balanced_accuracy": {
+        "estimate": 0.1072287930180037,
+        "low": 0.06290489516465594,
+        "high": 0.15145077778810706,
+        "excludes_zero": true
+      }
+    }
+  ]
+}
