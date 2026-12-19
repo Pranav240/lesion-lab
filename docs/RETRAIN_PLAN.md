@@ -1,6 +1,6 @@
 # Retraining and promotion plan, version 1
 
-Status: DRAFT, waiting for Pranav's approval
+Status: APPROVED by Pranav on 19 December 2026
 
 Written before any of this code exists. It fixes when a newly trained model may replace the current
 one, so the rule cannot be bent to fit the results.
