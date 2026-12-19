@@ -295,6 +295,9 @@ docker compose --profile airflow up -d --build
 uv run python airflow/recovery_test.py
 ```
 
+When you are done, run `docker compose --profile airflow down`. Containers that are only stopped can start
+again by themselves with Docker. The data stays in its volumes.
+
 Data is stored next to the repo in `../data`, or wherever `LESIONLAB_DATA` points. The dataset
 and the weights are never committed; the only photos here are the 16 in the Grad-CAM picture.
 
