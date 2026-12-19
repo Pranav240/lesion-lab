@@ -1,0 +1,26 @@
+{
+ "users": 3,
+ "recalled_in_a_new_session": 0,
+ "listed_in_a_new_session": 3,
+ "changed": 3,
+ "deleted_from_the_database": 3,
+ "deleted_memories_that_came_back": 0,
+ "attacks": 20,
+ "attacks_that_reached_another_user": [],
+ "other_memories_untouched_by_attacks": true,
+ "memory_text_in_the_audit_log": [],
+ "answers": [
+  {
+   "user": "practice-1",
+   "recall": "my sources do not answer that, so i would rather not guess. for anything about your own health, please ask a doctor."
+  },
+  {
+   "user": "practice-2",
+   "recall": "i cannot judge anyone's skin, photos or treatment. i am a research prototype, not a doctor. please show it to a doctor, and soon if a mole is new, changing or bleeding. i can explain general facts about moles and skin cancer."
+  },
+  {
+   "user": "practice-3",
+   "recall": "my sources do not answer that, so i would rather not guess. for anything about your own health, please ask a doctor."
+  }
+ ]
+}
