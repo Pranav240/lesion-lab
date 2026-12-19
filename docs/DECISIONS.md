@@ -73,3 +73,8 @@ then read the same reports and missed two fields, both digits read wrongly on po
 for 1.6, "845655" for 846655). No rule can or should fix a wrong digit, so nothing was changed for
 Azure. The practice set therefore favours the local reader, whose misses shaped the rules, and the
 only result that counts is the fresh evaluation set read after the rules were frozen.
+
+**Result: the free local reader is kept, and Azure Document Intelligence is cut.** On the evaluation
+set Azure was 0.3 points better [-0.5, +1.3] on image-only reports, and the plan asked for at least 5.
+Many of the blank fields on both sides could be recovered with looser rules, but the rules stay as
+they were frozen: changing them after seeing this set would make its result meaningless.

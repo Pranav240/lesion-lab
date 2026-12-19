@@ -12,7 +12,7 @@ Testing honestly how well a small neural network recognises melanoma in dermatos
 | Data checks, lesion-grouped splits, metrics, training code, tests | Built |
 | Evaluation plan | [Approved and locked on 16 December 2026](docs/EVAL_PLAN.md), before any training |
 | Model results | Training started on Kaggle on 18 December 2026. No results yet |
-| Reading synthetic lab reports: free local reader vs Azure | [Plan approved on 18 December 2026](docs/INTAKE_PLAN.md). No result yet: the first run, on 19 December, lost its connection to Azure after 61 of 120 reports. Nothing was scored or saved |
+| Reading synthetic lab reports: free local reader vs Azure | [Done on 19 December 2026](results/intake/summary.json). Azure was not needed |
 | MySQL, Airflow, chat assistant, Neo4j, other Azure comparisons | Planned, not built |
 
 ## Why this exists
@@ -44,6 +44,37 @@ different dataset, so it is **not** comparable with anything reported here.
   unchanged, and it logs every attempt.
 
 ![Images per diagnosis, and diagnosis mix by source](results/eda/dataset_overview.png)
+
+## Comparison test: reading lab reports
+
+Can a free reader on a laptop take the fields out of lab reports as well as Azure AI Document
+Intelligence? Both read the same 120 **made-up** reports, and the same rules then picked out seven
+fields. The [plan](docs/INTAKE_PLAN.md) was fixed first: Azure had to be at least 5 points better on
+reports that are only images.
+
+| | Local: pdfplumber + RapidOCR | Azure: prebuilt-layout |
+|---|---|---|
+| Fields right, image-only reports (90 reports, 630 fields) | 98.4% | 98.7% |
+| Good scans / poor scans / phone photos | 99.5% / 95.7% / 100% | 100% / 96.2% / 100% |
+| Reports with all seven fields right (of 120) | 94.2% | 93.3% |
+| Seconds per page | 3.4, on a laptop CPU | 4.6, including the network |
+| Price per 1,000 pages | ₹0 | about ₹929 before tax (Central India, 19 December 2026) |
+
+**Azure was 0.3 points better [-0.5, +1.3], so it did not earn a place and this project does not use
+it.** The free tier was used, so the test cost nothing.
+
+![Fields read correctly by each reader](results/intake/comparison.png)
+
+- **This was the second run.** The first lost its connection after Azure had read 61 reports. Nothing
+  was scored, saved or seen. The plan was amended so that readings are saved as they arrive, and both
+  runs are in the [ledger](results/intake/ledger.jsonl).
+- **The field rules were first written against the local reader's practice misses,** which may favour
+  it slightly. Azure's practice misses were wrong digits, which no rule can fix.
+- **Most misses were blanks, not wrong values.** Local gave 1 wrong value and 9 blanks, Azure 3 wrong
+  values and 5 blanks. Many blanks came from one stray mark, such as "01-Sep 2025". The rules were
+  not changed afterwards.
+- **Made-up reports are cleaner and more alike than real ones,** and have no handwriting, so this says
+  little about real lab reports.
 
 ## Run it
 

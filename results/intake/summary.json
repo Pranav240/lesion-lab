@@ -1,0 +1,63 @@
+{
+  "reports": 120,
+  "readers": {
+    "azure": {
+      "fields_right_image_only": 0.9873015873015873,
+      "by_quality": {
+        "digital": 1.0,
+        "photo": 1.0,
+        "poor scan": 0.9619,
+        "scanned": 1.0
+      },
+      "by_layout_image_only": {
+        "form": 0.9952,
+        "narrative": 0.9905,
+        "table": 0.9762
+      },
+      "by_field_image_only": {
+        "body_site": 1.0,
+        "breslow_mm": 1.0,
+        "diagnosis": 0.9778,
+        "margins": 1.0,
+        "patient_code": 0.9889,
+        "report_id": 0.9778,
+        "specimen_date": 0.9667
+      },
+      "reports_all_right": 0.9333333333333333,
+      "pages": 167,
+      "seconds_per_page": 4.572
+    },
+    "local": {
+      "fields_right_image_only": 0.9841269841269841,
+      "by_quality": {
+        "digital": 1.0,
+        "photo": 1.0,
+        "poor scan": 0.9571,
+        "scanned": 0.9952
+      },
+      "by_layout_image_only": {
+        "form": 0.9857,
+        "narrative": 0.9762,
+        "table": 0.9905
+      },
+      "by_field_image_only": {
+        "body_site": 1.0,
+        "breslow_mm": 0.9889,
+        "diagnosis": 0.9778,
+        "margins": 1.0,
+        "patient_code": 0.9889,
+        "report_id": 0.9778,
+        "specimen_date": 0.9556
+      },
+      "reports_all_right": 0.9416666666666667,
+      "pages": 167,
+      "seconds_per_page": 3.384
+    }
+  },
+  "azure_minus_local_image_only": {
+    "estimate": 0.0031746031746031733,
+    "low": -0.004761904761904765,
+    "high": 0.012698412698412698
+  },
+  "azure_earns_its_place": false
+}
