@@ -9,7 +9,13 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        task: >-
+          ${{ fromJSON(startsWith(github.ref_name, 'run/memory') && '["memory"]'
+          || '["1/4", "2/4", "3/4", "4/4", "memory practice"]') }}
     env:
       LESIONLAB_DB_ROOT_PASSWORD: ci-only
       LESIONLAB_DB_APP_PASSWORD: ci-only-app
@@ -38,22 +44,49 @@ jobs:
       - name: Download the two models
         run: |
           for model in llama3.2:3b nomic-embed-text; do
-            curl -sf --retry 5 --retry-all-errors http://localhost:11434/api/pull -d "{\"model\": \"$model\", \"stream\": false}"
+            curl -sf --retry 5 --retry-all-errors http://localhost:11434/api/pull \
+              -d "{\"model\": \"$model\", \"stream\": false}"
           done
-          curl -s http://localhost:11434/api/tags | jq -r '.models[] | "\(.name) \(.digest)"'
+          mkdir -p "out/$PART"
+          curl -s http://localhost:11434/api/tags > "out/$PART/models.json"
+        env:
+          PART: ${{ strategy.job-index }}
       - name: Development questions
-        if: startsWith(github.ref_name, 'run/dev')
-        run: |
-          uv run lesionlab-assistant --out out ask --set dev
-          uv run lesionlab-assistant --out out report --set dev
+        if: contains(matrix.task, '/')
+        run: uv run lesionlab-assistant --out "out/$PART" ask --set dev --part "$TASK"
+        env:
+          PART: ${{ strategy.job-index }}
+          TASK: ${{ matrix.task }}
       - name: Memory check
-        if: startsWith(github.ref_name, 'run/memory')
-        run: uv run lesionlab-assistant --out out memory-check
-      - name: Show the results on the run page
-        if: always()
+        if: startsWith(matrix.task, 'memory')
         run: |
-          for f in $(find out -type f); do
-            printf '<details><summary>%s</summary>\n\n```\n' "$f"
-            cat "$f"
-            printf '\n```\n\n</details>\n\n'
-          done >> "$GITHUB_STEP_SUMMARY"
+          uv run lesionlab-assistant --out "out/$PART" memory-check \
+            ${{ contains(matrix.task, 'practice') && '--practice' || '' }}
+        env:
+          PART: ${{ strategy.job-index }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part-${{ strategy.job-index }}
+          path: out
+
+  # Only this job may write, and it runs none of our code or packages.
+  save:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: run-output
+          merge-multiple: true
+      - name: Put the answers on a results branch
+        run: |
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan "results/${GITHUB_REF_NAME#run/}"
+          git add run-output
+          git commit -qm "Answers from $GITHUB_REF_NAME at $GITHUB_SHA"
+          git push -f origin HEAD

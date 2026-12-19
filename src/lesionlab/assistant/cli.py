@@ -28,6 +28,8 @@ def cmd_ask(args: argparse.Namespace) -> None:
     if wrong := questions.problems(asked, texts):
         raise SystemExit("\n".join(wrong))
     model = _model(args.model, args.endpoint)
+    if args.set == "test" and args.part:
+        raise SystemExit("the test questions are asked all together")
     if args.set == "test":
         from lesionlab.evaluate.testlock import ASSISTANT_TEST, open_test_set
 
@@ -38,6 +40,9 @@ def cmd_ask(args: argparse.Namespace) -> None:
         found = trial.find(asked, texts, models.embed, out)
     else:
         raise SystemExit("run the local model first: both must get the same passages")
+    if args.part:  # several machines share the development questions
+        part, parts = map(int, args.part.split("/"))
+        asked = asked[part - 1 :: parts]
     trial.ask_all(args.model, model, asked, texts, found, out)
 
 
@@ -104,7 +109,8 @@ def cmd_memory_check(args: argparse.Namespace) -> None:
     texts, model = passages.load(), models.local_model()
     vectors = models.embed([p.shown for p in texts], "document")
     with closing(db.connect(database=name)) as conn:
-        result = memory_check.run(lambda u: _session(u, model, conn, texts, vectors), conn)
+        users = memory_check.PRACTICE if args.practice else memory_check.USERS
+        result = memory_check.run(lambda u: _session(u, model, conn, texts, vectors), conn, users)
     args.out.mkdir(parents=True, exist_ok=True)
     text = json.dumps(result, indent=1) + "\n"
     (args.out / "memory_check.json").write_text(text, encoding="utf-8", newline="\n")
@@ -126,11 +132,14 @@ def main() -> None:
 
     ask = add("ask", cmd_ask, "model")
     ask.add_argument("--set", choices=["dev", "test"], default="dev")
+    ask.add_argument("--part", help="only a share of the questions, such as 1/4")
     ask.add_argument("--reason", help="why the test set is opened again")
     add("report", cmd_report).add_argument("--set", choices=["dev", "test"], default="dev")
     add("hand-check", cmd_hand_check)
     add("chat", cmd_chat, "model").add_argument("--user", default="user-01")
-    add("memory-check", cmd_memory_check)
+    add("memory-check", cmd_memory_check).add_argument(
+        "--practice", action="store_true", help="three other users, for trying out the prompt"
+    )
     args = parser.parse_args()
     args.run(args)
 
