@@ -21,9 +21,9 @@ uses a virus work, and for which stage is it used?" The second passage is reache
 |---|---|
 | **Plain** | The five closest passages. The same as in the assistant today |
 | **Words** | Closeness, plus a bonus for passages that contain the terms in the question. No graph |
-| **Graph** | Starts from the closest passages and from the terms in the question, follows links in Neo4j for at most two steps, and keeps the five best |
+| **Graph** | Starts from the closest passages and the question's terms, then follows links in Neo4j for at most two steps |
 
-**"Words" is there to keep the comparison fair.** The graph also uses terms. If simple word matching does as well as the
+Each one keeps its five best. **"Words" is there to keep the comparison fair.** The graph also uses terms. If simple word matching does as well as the
 graph, the links add nothing and a graph database is not needed.
 
 Everything else is the same: the 164 passages, `nomic-embed-text` for closeness, five passages, `llama3.2:3b`, its prompt and
