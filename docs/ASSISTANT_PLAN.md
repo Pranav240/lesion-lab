@@ -1,6 +1,6 @@
 # Assistant and Azure OpenAI comparison plan, version 1
 
-Status: DRAFT, waiting for Pranav's approval
+Status: APPROVED by Pranav on 19 December 2026
 
 Written before any assistant code and before any model has seen a test question. Once approved, it is
 tagged `assistant-plan-v1`. The test run refuses to start if this plan, the prompts, the passages or the
