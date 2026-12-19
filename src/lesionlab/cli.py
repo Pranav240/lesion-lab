@@ -130,6 +130,15 @@ def cmd_final_test(args: argparse.Namespace) -> None:
     print((REPO_ROOT / "results" / "final_test" / "tables.md").read_text(encoding="utf-8"))
 
 
+def cmd_gradcam(args: argparse.Namespace) -> None:
+    from lesionlab.data.images import open_cache
+    from lesionlab.evaluate.explain import run
+
+    meta = ham_with_folds(args.data)
+    images = open_cache(args.data / "cache" / "ham_256.npy", meta["image_id"].tolist())
+    print(run(meta, images, args.runs, args.out).to_string(index=False))
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="lesionlab", description=__doc__)
     p.add_argument("--data", type=Path, default=data_dir())
@@ -168,6 +177,11 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--runs", type=Path, default=Path("runs"))
     s.add_argument("--out", type=Path, default=REPO_ROOT / "results" / "cv")
     s.set_defaults(run=cmd_report)
+
+    s = sub.add_parser("gradcam", help="show where the pretrained network looks (exploratory)")
+    s.add_argument("--runs", type=Path, default=Path("runs"))
+    s.add_argument("--out", type=Path, default=REPO_ROOT / "results" / "gradcam")
+    s.set_defaults(run=cmd_gradcam)
 
     s = sub.add_parser("final-test", help="score the locked test set once")
     s.add_argument("--runs", type=Path, default=Path("runs"))

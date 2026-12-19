@@ -232,3 +232,31 @@ def melanoma_roc(scored: dict[str, Scored], path: Path) -> Path:
     ax.legend(loc="lower right")
     sns.despine(ax=ax, left=True, bottom=True)
     return _save(fig, path)
+
+
+def gradcam_grid(photos: list[np.ndarray], cams: np.ndarray, groups: list[str], path: Path) -> Path:
+    """One row per group. Each photo sits next to itself, dimmed where the network did not look."""
+    _style()
+    names = list(dict.fromkeys(groups))
+    columns = max(groups.count(n) for n in names)
+    fig, axes = plt.subplots(
+        len(names),
+        2 * columns,
+        figsize=(1.55 * 2 * columns, 1.75 * len(names)),
+        squeeze=False,
+        gridspec_kw={"wspace": 0.04, "hspace": 0.28},
+    )
+    for ax in axes.flat:
+        ax.axis("off")
+    for r, name in enumerate(names):
+        for c, i in enumerate(i for i, g in enumerate(groups) if g == name):
+            height, width = photos[i].shape[:2]
+            left = (width - height) // 2  # the same centre square the network sees
+            photo = photos[i][:, left : left + height] / 255
+            cam = np.kron(cams[i], np.ones((8, 8)))  # enlarge, then sample at the photo's size
+            at = (np.arange(height) * cam.shape[0] // height).astype(int)
+            light = 0.15 + 0.85 * cam[np.ix_(at, at)][..., None]
+            axes[r, 2 * c].imshow(photo)
+            axes[r, 2 * c + 1].imshow(photo * light)
+        axes[r, 0].set_title(name, fontsize=11)
+    return _save(fig, path)

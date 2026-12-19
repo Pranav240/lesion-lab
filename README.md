@@ -87,6 +87,29 @@ uncertain, so the cross-validation figure stays the main one.
 - **Nothing was changed or retrained after this.** The [ledger](results/final_test/ledger.jsonl) shows
   one attempt.
 
+## Where the model looks
+
+Exploratory, and not part of the plan. Grad-CAM shows which part of a photo raised model C's melanoma
+score. It was run on 1,036 cross-validation lesions, each with the model that never saw it. They were
+drawn at random with a fixed seed. The outer edge of the photo is 49% of its area.
+
+| Lesions | Photos | Typical share of attention on the edge | Photos with most attention on the edge |
+|---|---|---|---|
+| Melanoma, found | 300 | 28% | 0 |
+| Melanoma, missed | 136 (all) | 24% | 9 |
+| Not melanoma, false alarm | 300 | 24% | 6 |
+| Not melanoma, cleared | 300 | 20% | 44 |
+
+- **When it finds a melanoma, it looks at the middle of the photo,** where the lesion normally is.
+- **It looks at the middle for most missed melanomas too.** So the misses are mostly not a matter of
+  looking in the wrong place.
+- **This does not rule out the camera shortcut.** Lesions are centred in these photos, and Grad-CAM
+  shows where the network looked, not why. Colour or lighting could still give the source away.
+- The map is coarse, 7 x 7 cells. In 41 photos nothing raised the melanoma score, so there is no map.
+
+Totals are in [`edge_share.csv`](results/gradcam/edge_share.csv) and each photo is in
+[`lesions.csv`](results/gradcam/lesions.csv).
+
 ## What is done differently
 
 - **Split by lesion, not by image.** HAM10000 has 10,015 images but only 7,470 lesion IDs. Random
@@ -115,6 +138,7 @@ uv run pytest
 uv run lesionlab download
 uv run lesionlab prepare
 uv run lesionlab report
+uv run lesionlab gradcam
 ```
 
 Data is stored next to the repo in `../data`, or wherever `LESIONLAB_DATA` points. Images and
