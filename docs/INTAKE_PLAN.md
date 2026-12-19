@@ -1,6 +1,6 @@
-# Document intake comparison plan, version 1
+# Document intake comparison plan, version 2
 
-Status: APPROVED (by Pranav on 18 December 2026; tagged once the field rules are frozen)
+Status: APPROVED (version 1 by Pranav on 18 December 2026, version 2 on 19 December 2026)
 
 Written before Azure has read any document, and before the evaluation set has been made. Once
 approved, and once the field rules are frozen (section 7), it is tagged `intake-plan-v1`. From then
@@ -133,5 +133,19 @@ interval comes from 5,000 resamples of reports, within each layout and quality.
 
 ## 9. Changes after approval
 
-None planned. Any change gets a date, a reason, a statement of which results had been seen, and a
-new tag `intake-plan-v2`; the old tag stays.
+Any change gets a date, a reason, a statement of which results had been seen, and a new tag; the old
+tags stay.
+
+**Amendment 1, 19 December 2026 (tag `intake-plan-v2`).**
+- **What happened:** the first evaluation run lost its connection to Azure. The local reader had
+  read all 120 reports and Azure 61 of them (86 pages). Readings were only held in memory, so all
+  of them were lost.
+- **What had been seen:** no score, no field and no text. The log held only page counts, seconds per
+  report and the error. The answer file was opened by a script only to count pages.
+- **What changes:** each evaluation reading is now saved as it arrives, as development readings
+  already were, so a run that stops can carry on. A run that carries on still needs a written reason
+  and a ledger entry.
+- **What does not change:** the evaluation reports and their seed, both readers, the field rules, the
+  scoring and the decision rule.
+- **Effect on the test:** Azure reads those 61 reports a second time. Free pages used this month come
+  to about 335 of 500.

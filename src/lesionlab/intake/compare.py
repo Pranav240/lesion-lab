@@ -241,8 +241,8 @@ def run(
 ) -> tuple[dict, pd.DataFrame]:
     """Make one set of reports, read it with the local reader (and Azure if given), and score it.
 
-    Readings of the development set are cached, so re-running it while writing the field rules
-    does not use up the free tier's pages. The evaluation set is read once, so it has no cache.
+    Every reading is saved as it arrives. Re-running the development set costs no more free pages,
+    and an evaluation run that loses its connection carries on from the report where it stopped.
     """
     from lesionlab.intake.readers import AzureReader, LocalReader
     from lesionlab.intake.synth import SETS, write_set
@@ -251,10 +251,9 @@ def run(
     folder = data / "intake" / which
     write_set(folder, seed, per_cell)
     answers = json.loads((folder / "answers.json").read_text(encoding="utf-8"))
-    cache = folder / "readings" if which == "dev" else None
     readings = []
     for reader in [LocalReader()] + ([AzureReader(endpoint)] if endpoint else []):
-        readings += read_all(folder, reader, cache, log)
+        readings += read_all(folder, reader, folder / "readings", log)
     fields = score(answers, readings)
     summary = summarise(fields, readings)
     save(out, fields, readings, summary)

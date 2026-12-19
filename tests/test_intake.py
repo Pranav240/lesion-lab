@@ -248,3 +248,33 @@ def test_sets_are_written_with_answers_and_cached_readings(tmp_path):
     assert Counting.calls == len(keep)
     assert [r["text"] for r in first] == [r["text"] for r in again]
     assert compare.score(keep, again)["right"].all()
+
+
+def test_evaluation_carries_on_after_a_lost_connection(tmp_path, monkeypatch):
+    from lesionlab.intake import readers, synth
+    from lesionlab.intake.readers import Reading
+
+    read = {"local": 0, "azure": 0}
+
+    class Fake:
+        def __init__(self, endpoint=None):
+            pass
+
+        def __call__(self, pdf):
+            if self.name == "azure" and read["azure"] == 5 and not read.get("dropped"):
+                read["dropped"] = True
+                raise ConnectionError("network drop")
+            read[self.name] += 1
+            return Reading("Margins: clear", 1.0, 1, "fake")
+
+    monkeypatch.setattr(readers, "LocalReader", type("Local", (Fake,), {"name": "local"}))
+    monkeypatch.setattr(readers, "AzureReader", type("Azure", (Fake,), {"name": "azure"}))
+    monkeypatch.setattr(synth, "SETS", {"eval": (6, 1)})
+    args = ("eval", tmp_path / "data", "https://example.invalid", tmp_path / "out", lambda _: None)
+    with pytest.raises(ConnectionError):
+        compare.run(*args)
+    assert not (tmp_path / "out").exists()  # a broken run leaves no result behind
+    summary, _ = compare.run(*args)
+    n = len(LAYOUTS) * len(QUALITIES)
+    assert (read["local"], read["azure"]) == (n, n)  # nothing was read twice
+    assert summary["reports"] == n
