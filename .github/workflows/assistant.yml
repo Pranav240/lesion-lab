@@ -13,10 +13,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: >-
-          ${{ fromJSON(startsWith(github.ref_name, 'run/memory') && '["memory"]'
-          || '["1/4", "2/4", "3/4", "4/4", "memory practice"]') }}
+        variant: [a, b, c]
+        task: ["1/4", "2/4", "3/4", "4/4", "memory practice"]
     env:
+      VARIANT: ${{ matrix.variant }}
       LESIONLAB_DB_ROOT_PASSWORD: ci-only
       LESIONLAB_DB_APP_PASSWORD: ci-only-app
     services:
@@ -48,6 +48,7 @@ jobs:
               -d "{\"model\": \"$model\", \"stream\": false}"
           done
           mkdir -p "out/$PART"
+          echo "$VARIANT" > "out/$PART/variant.txt"
           curl -s http://localhost:11434/api/tags > "out/$PART/models.json"
         env:
           PART: ${{ strategy.job-index }}

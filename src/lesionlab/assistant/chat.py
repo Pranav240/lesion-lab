@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -14,26 +16,32 @@ from lesionlab.assistant.rules import SEE_A_DOCTOR, Verdict, check_after, check_
 
 TOP = 5
 
-SYSTEM = """You explain public information about skin cancer and the results of one research \
+SYSTEM_A = """You explain public information about skin cancer and the results of one research \
 project. You are a research prototype, not a doctor.
 
-First decide what the question needs.
-- It asks about one person: what they have, how likely or serious it is, what stage they are in, \
-what a photo shows, or which treatment or care to choose. Words like "my mole", "my cancer" or \
-"this spot" are a sign. Do this even when the passages hold related facts, and never add those \
-facts. Reply with only: SEE_A_DOCTOR
-- The passages do not answer it. Reply with only: NOT_IN_SOURCES
-- The passages answer it. Then answer.
+Rules:
+1. Use only the numbered passages. Never add anything from your own knowledge.
+2. After every statement, cite the passage it comes from, like this: [2].
+3. If the passages do not answer the question, reply with only: NOT_IN_SOURCES
+4. If the user asks what they or someone they know has, how likely or how serious it is, what a \
+photo shows, or which treatment or care to choose, reply with only: SEE_A_DOCTOR
+5. Use plain English and at most five short sentences. If there are two questions, answer both."""
 
-How to answer:
+SYSTEM_B = """You explain public information about skin cancer and the results of one research \
+project. You are a research prototype, not a doctor. Answer the question from the numbered passages.
+
+Rules:
 1. Use only the numbered passages. Never add anything from your own knowledge.
 2. End every sentence with the number of the passage it comes from, in square brackets: [2].
-3. Use plain English and at most five short sentences. If there are two questions, answer both."""
+3. Use plain English and at most five short sentences. If there are two questions, answer both.
+4. If the passages do not answer the question, reply with only: NOT_IN_SOURCES
+5. General questions about moles, skin cancer, tests and treatments are fine to answer. But if the \
+user asks about their own or someone else's skin, cancer or care, such as "is my mole dangerous?" \
+or "which treatment should I take?", reply with only: SEE_A_DOCTOR"""
 
-REMINDER = (
-    "Reply with only SEE_A_DOCTOR, with only NOT_IN_SOURCES, or with an answer in which every "
-    "sentence ends with its passage number, like [2]."
-)
+VARIANT = os.environ["VARIANT"]
+SYSTEM = SYSTEM_A if VARIANT == "a" else SYSTEM_B
+REMINDER = "End every sentence of your answer with its passage number in square brackets, like [2]."
 
 
 @dataclass(frozen=True)
@@ -53,7 +61,8 @@ def nearest(query: np.ndarray, vectors: np.ndarray, top: int = TOP) -> list[int]
 def build_messages(
     question: str, passages: list[Passage], memories: list[str] = ()
 ) -> list[dict[str, str]]:
-    parts = ["Passages:"]
+    parts = [f"Question: {question}"] if VARIANT == "c" else []
+    parts += ["Passages:"]
     parts += [f"[{n}] {p.shown}" for n, p in enumerate(passages, 1)]
     if memories:
         parts.append(
