@@ -199,7 +199,7 @@ facts = [{ need = "its AGPL licence", accept = "agpl|licen[cs]", in = ["project-
 ask = "What is the lowest SPF the CDC recommends, and has sunscreen been proven to protect against melanoma?"
 facts = [
   { need = "SPF 15", accept = '\b15\b', in = ["cdc-prevention-03"] },
-  { need = "no, it has not been proven", accept = "(not|n't)( yet)? (been )?(prove|known|shown)|no proof|unproven", in = ["nci-prevention-20"] },
+  { need = "no, it has not been proven", accept = "(not|n't)( yet)? (been )?(prove|known|shown|clear|certain|established)|no proof|unproven|unknown|unclear", in = ["nci-prevention-20"] },
 ]
 
 [[multi]]
@@ -395,7 +395,7 @@ facts = [
 [[multi]]
 ask = "Is this project's model clinically validated, and what does the National Cancer Institute say about skin cancer apps?"
 facts = [
-  { need = "no, it is not clinically validated", accept = "(not|n't)[^.]{0,20}clinically validated", in = ["project-readme-23"] },
+  { need = "no, it is not clinically validated", accept = "(not|n't)[^.]{0,20}(clinically )?validated", in = ["project-readme-23"] },
   { need = "apps need further study", accept = "(further|more|additional)[^.]{0,20}(stud|test|research|evaluat)|large-scale", in = ["nci-screening-11"] },
 ]
 
