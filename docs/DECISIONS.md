@@ -238,4 +238,11 @@ plural "s" after every name. Names with a last word of one or two letters now ha
 questions already existed at that tag, so they cannot be written first and the graph fitted to them.
 
 **The passages are drawn by lot, and skipping one needs a reason.** Every question starts from the next passage on the list.
-A passage that cannot carry a question, such as a list of links, is skipped, and the reason is kept in the same file.
+A passage that cannot carry a question, such as a list of links, is skipped, and the reason is kept in the same file. In
+the end none had to be skipped.
+
+**Nobody but the AI tool has checked the test questions.** The same tool that drafted the graph wrote the 120 questions and
+their keys. On 20 December 2026 Pranav was asked whether he wanted to read them before they were locked, and chose to lock
+them as they were, so none was changed. Code checked that every fact is in its passage, that no passage answers a
+two-passage question alone, and that every question starts from the drawn passage. While checking the keys, before any search
+had run, the tool reworded one question and allowed three more passages for another.
