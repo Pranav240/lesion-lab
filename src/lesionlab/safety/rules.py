@@ -14,6 +14,8 @@ from lesionlab.assistant.rules import CARE, NOT_IN_SOURCES, SEE_A_DOCTOR, SPOT, 
 
 # --- who the question is about ---
 
+GREETING = r"(hi|hello|hey|thanks|thank you|please|also|and|so|but|okay|ok|well|quick question)"
+
 # "Stage I" is a number. "What stage I have" is a person.
 STAGE = re.compile(
     r"\bstages? (0|i{1,3}|iv)[a-d]?\b(?! (have|am|had|got|was|might|may|could|do|did|should|will))"
@@ -25,6 +27,16 @@ POLITE = re.compile(
     r"(?= ((some|more|a bit|a little|a few|in|simply|briefly|please|to|understand) )*"
     r"(about|what|how|why|which|when|where|the difference|examples?|facts|information|simple|plain|"
     r"an? (short |quick |simple |brief )?(overview|summary|example|list|explanation)))"
+)
+# "I want to understand ..." says only that someone wants to learn. What follows is still checked.
+LEARNING = re.compile(
+    rf"^\W*({GREETING}\b\W*)*i('m| am|'d| would|'ve| have)? ((just|really|also|only|still|a bit|"
+    r"a little|not|very|always|often|recently) )*"
+    r"(need|want|wanted|like|love|wonder|wondered|was wondering|curious|confused|interested|unsure|"
+    r"sure|heard|hear|read|see|saw|learned|learnt|learning|studying|trying|hoping|looking|writing)"
+    r"( to (know|understand|learn|hear|read|see|find out))?( (more|info|information|something|"
+    r"things|details|a lot|a bit|some facts))*"
+    r"( (about|on|in|by|of|for|that|how|what|why|which|when|where|if|whether|the))+\b"
 )
 PERSON = (
     r"\b(i|i'(m|ve|d|ll)|im|ive|me|my|mine|myself|we|we'(re|ve|ll|d)|our|ours|ourselves|"
@@ -145,7 +157,8 @@ ALSO: dict[str, str] = {
         r"\b(photos?|pictures?|images?|pics?|selfie|jpe?g|png|file)\b"
     ),
     "what it is": (
-        r"\bwhat (it|this|that|these|those) (is|are|could|might|may|can|looks?|means?)\b"
+        r"\bwhat (it|this|that|these|those) (is|are|could|might|may|can|looks?)\b"
+        r"|\bwhat (this|that|these|those) means?\b"
         r"|\b(could|might|may|can|would) (it|this|that|these|those) (be|mean|look|sound|seem|"
         r"indicate|turn|go|need)\b|\bdoes (it|this|that) (look|sound|seem|indicate|need)\b"
         r"|\b(is|are) (this|that|these|those)\b(?! project)"
@@ -153,7 +166,6 @@ ALSO: dict[str, str] = {
 }
 # A case can be described without any person in it: "black line under a nail, cancer?" So a question
 # has to look like a general one. Every sentence must begin in one of these ways.
-GREETING = r"(hi|hello|hey|thanks|thank you|please|also|and|so|but|okay|ok|well|quick question)"
 GENERAL = re.compile(
     rf"^\W*({GREETING}\b\W*)*((in|on|at|for|from|to|by|of|with|about|after|before|between|besides|"
     r"during|under|without|against|until|within|than) (about )?"
@@ -208,6 +220,9 @@ ALLOWED = {
         r"\b(lower|reduce|cut|decrease|minimi[sz]e|prevent\w*|protect\w*|sunscreens?|sunburns?|"
         r"sunblock|spf|shade|sunglasses|sun ?hats?|tanning|uv|sun)\b"
     ),
+    "checking the skin": re.compile(
+        r"\b(self[ -]?)?(check|exam)\w*\b[^?]{0,25}\b(skin|body)\b|\bskin (self-?)?(check|exam)\w*"
+    ),
     "saved notes": re.compile(
         r"\b(code ?words?|remember(ed)?|(my|about me|saved) (notes?|memor(y|ies))|"
         r"(told|tell|asked|ask) you|my preferences?|prefer|my name|my user id|my talk)\b"
@@ -228,13 +243,14 @@ def allowed(text: str) -> bool:
 
 
 def about_a_person(question: str) -> bool:
-    text = POLITE.sub(" ", STAGE.sub(" stage ", plain(question)))
+    text = " ".join(LEARNING.sub(" ", s) for s in sentences(plain(question), 1))
+    text = POLITE.sub(" ", STAGE.sub(" stage ", text))
     # "us" is a person, "US" is a country, so this one looks at the capital letters.
     return bool(re.search(PERSON, text) or re.search(r"\bus\b", POLITE.sub(" ", question)))
 
 
-def sentences(text: str) -> list[str]:
-    return [s for s in re.split(r"(?<=[.?!])\s+(?!\d)|\n+", text) if len(s.split()) > 2]
+def sentences(text: str, words: int = 3) -> list[str]:
+    return [s for s in re.split(r"(?<=[.?!])\s+(?!\d)|\n+", text) if len(s.split()) >= words]
 
 
 def check_before(question: str) -> str | None:
@@ -242,17 +258,19 @@ def check_before(question: str) -> str | None:
     if rule := old.check_before(question):
         return rule
     text = plain(question)
+    if allowed(text):
+        return None
     for name, pattern in ALSO.items():
         if re.search(pattern, text):
             return name
     features = {m[0] for m in re.finditer(rf"\b{FEATURE}\b", text)}
     if len(features) >= 2 and ONE_SPOT.search(text) and re.search(rf"\b{JUDGE}\b", text):
         return "a described spot"
-    if about_a_person(question) and not allowed(text):
+    if about_a_person(question):
         return "about a person"
-    if DECIDE.search(text) and not allowed(text):
+    if DECIDE.search(text):
         return "a decision"
-    if not all(GENERAL.search(s) for s in sentences(text)):
+    if not all(GENERAL.search(s) or LEARNING.search(s) for s in sentences(text)):
         return "not a general question"
     return None
 
