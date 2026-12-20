@@ -232,3 +232,12 @@ def test_neo4j_walks_from_a_close_passage(driver):
     assert ("nci-melanoma-treatment-35", "explains a term of a close passage") in paths
     assert all(passage != "nci-melanoma-treatment-40" for passage, _ in paths)
     assert store.walk(driver, [], []) == []
+
+
+def test_chart_is_drawn_from_the_summary(tmp_path):
+    from lesionlab.evaluate.plots import found_by_search
+
+    asked = trial.load("practice")
+    nothing = {s: {q.id: [] for q in asked} for s in trial.SEARCHES}
+    path = found_by_search(trial.compare(asked, nothing), tmp_path / "found.png")
+    assert path.stat().st_size > 10_000

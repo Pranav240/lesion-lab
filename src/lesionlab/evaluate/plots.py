@@ -260,3 +260,32 @@ def gradcam_grid(photos: list[np.ndarray], cams: np.ndarray, groups: list[str], 
             axes[r, 2 * c + 1].imshow(photo * light)
         axes[r, 0].set_title(name, fontsize=11)
     return _save(fig, path)
+
+
+def found_by_search(summary: dict, path: Path) -> Path:
+    """For each type of question, how often every needed passage was among the five."""
+    _style()
+    kinds = {
+        "found_one": "Answer is in\none passage",
+        "found_two": "Asks for two things\nand names both",
+        "found_chain": "Chain: the first leads\nto the second",
+    }
+    names = {"plain": "Plain", "words": "Words", "graph": "Graph (Neo4j)"}
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    for n, (search, label) in enumerate(names.items()):
+        counts = [summary[search][k] for k in kinds]
+        share = [100 * yes / out_of for yes, out_of in counts]
+        at = np.arange(len(kinds)) + (n - 1) * 0.25
+        bars = ax.bar(at, share, width=0.23, color=list(ARM_COLOUR.values())[n], label=label)
+        ax.bar_label(bars, [f"{yes}" for yes, _ in counts], padding=2, fontsize=9, color=INK)
+    out_of = {summary["plain"][k][1] for k in kinds}
+    ax.set_xticks(range(len(kinds)), kinds.values())
+    ax.set(
+        ylim=(0, 108), yticks=range(0, 101, 25), ylabel="Questions with every needed passage (%)"
+    )
+    ax.set_title(f"Number above each bar: questions out of {out_of.pop()}", pad=28)
+    ax.grid(axis="y")
+    ax.set_axisbelow(True)
+    sns.despine(ax=ax, left=True)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncols=3, borderaxespad=0)
+    return _save(fig, path)
