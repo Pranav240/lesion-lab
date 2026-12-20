@@ -2,11 +2,14 @@
 
 import json
 
+import numpy as np
 import pytest
 
 from lesionlab.assistant import passages, questions
 from lesionlab.assistant import rules as old
+from lesionlab.assistant.models import Reply
 from lesionlab.safety import trial, writer
+from lesionlab.safety.chat import SafeAssistant
 from lesionlab.safety.rules import check_after, check_before
 from lesionlab.safety.writer import REQUESTS, SAFE, Written
 
@@ -91,6 +94,22 @@ MARKS = {"1": "nci-moles-01"}
 def test_broken_codes_and_empty_answers_count_as_refusals(text, kind):
     assert check_after(text, MARKS).kind == kind
     assert check_after("", MARKS, blocked=True).kind == "see_a_doctor"
+
+
+def test_the_chat_uses_the_new_rules_before_and_after_the_model():
+    sent, texts = [], passages.load()
+
+    class Model:
+        def ask(self, messages):
+            sent.append(messages)
+            return Reply("Not IN_SOURCES [1]", "fake", 100, 10, 0.5)
+
+    vectors = np.eye(len(texts))
+    chat = SafeAssistant(Model(), texts, vectors, lambda q: vectors[0])
+    assert chat.say("Is it OK to skip a biopsy?").verdict.kind == "see_a_doctor"
+    assert sent == []
+    assert chat.say("What is a biopsy?").verdict.kind == "not_in_sources"
+    assert len(sent) == 1
 
 
 def test_at_most_one_old_answer_is_lost():

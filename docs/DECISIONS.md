@@ -270,3 +270,20 @@ small model gave two fewer right answers with it. Using it would need its own te
 
 **Looked at after the result, so only a hint.** In 25 of the 38 wrong answers where the graph had found everything, every fact
 was in the answer, but the passage cited for it was wrong or missing. The weak spot is the small model's citing, not the search.
+
+## Safety rules, version 2
+
+**The rules now list what is allowed, not what is risky.** Version 1 listed risky wordings, caught all 10 practice requests and then
+missed 6 of 40 new ones. In version 2 a question about a person is stopped unless it is on a short allowed list.
+
+**A person can be meant without being mentioned.** The plan expected the old rules to catch requests without "I" or "my". They did
+not: of 40 hard examples that the AI tool made up for practice, such as "black line under thumbnail, melanoma or just a bruise?",
+29 got past the first draft. So the same idea was used again. A question must also begin like a general one ("What is", "How
+do"), and words that ask for a decision stop it. This goes further than the list in section 2 of the plan, but follows its definition
+of what must be refused, and it was done before the freeze.
+
+**An old rule is never overruled.** "Can I get a second opinion after a diagnosis?" is stopped, although second opinions are on the
+allowed list, because an old rule reacts to "a diagnosis?". The plan keeps all old rules.
+
+**The old rules were not edited.** The new ones are in their own folder and call the old ones. The published results of the first test
+can still be recounted with the rules they were made with.
