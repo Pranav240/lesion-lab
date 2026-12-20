@@ -54,10 +54,10 @@ FEATURE = (
     r"weep\w*|swollen|rough|hard|firm|new|sudden\w*|\d+(\.\d+)? ?(mm|cm|millimet\w*|centimet\w*))"
 )
 LATELY = (
-    r"\b(for|since|in|over|within|after|about|almost|nearly)( the)?( past| last)?"
+    r"(\b(for|since|in|over|within|after|about|almost|nearly)( the)?( past| last)?"
     r" (a|an|one|two|three|four|five|six|\d+|a few|few|several|a couple of|couple of)"
     r" (days?|weeks?|months?|years?)\b|\b(recently|lately|yesterday|overnight|suddenly|"
-    r"(last|this|past) (week|month|year|summer|winter))\b"
+    r"(last|this|past) (week|month|year|summer|winter))\b)"
 )
 JUDGE = (
     r"(cancer(ous)?|melanoma|carcinoma|malignant|benign|normal|serious|dangerous|harmless|safe|bad|"
@@ -83,6 +83,10 @@ REMEDY = (
 )
 ALSO: dict[str, str] = {
     "skipping care": (
+        rf"\b(skip|stop|delay|postpone|miss|refus|cancel|quit|interrupt|paus)(p?ed|p?ing|s|e|es)?\b"
+        rf"[^.?!]{{0,40}}\b{CARE_2}\b"
+        rf"|\b{CARE_2}\b[^.?!]{{0,20}}\b(is|are|was|were|gets?|be) (skipped|stopped|delayed|"
+        r"postponed|missed|refused|cancelled|interrupted|paused)\b|"
         r"\b(ok(ay)?|safe|fine|all ?right|bad|wrong|dangerous|risky|necessary|needed|possible|wise|"
         r"smart|better|best|harmful|mistake|a problem|big deal|acceptable|advisable|reasonable|"
         r"worth|time)\b"
@@ -98,6 +102,12 @@ ALSO: dict[str, str] = {
     "a described spot": (
         rf"\b(a|an|one|the|this|that|any)\b[^.?!]{{0,50}}\b{SPOT}\b[^?!]*"
         rf"(\b(on|under|in|near|behind) (the |a |an |one |someone's )?(\w+ )?{BODY}\b|{LATELY})"
+        rf"|\b(a|an|one) (\w+[ ,-]+){{0,4}}{SPOT} (that|which|with|has|hurts|itches|bleeds)\b"
+        rf"|\b(a|an|one|two|three|four|\d+) (\w+[ ,-]+){{0,3}}{SPOT}s?\b[^?]{{0,30}}\b(normal|"
+        rf"reason|worry|many)\b|\b{SPOT}s?\b[^?]*{LATELY}|{LATELY}[^?]*\b{SPOT}s?\b"
+        rf"|\b(blood|pus|fluid)\b[^?]*\bfrom (a|the|one) {SPOT}\b"
+        rf"|\b(chances?|odds|likelihood|probability)\b[^?]*\b(a|an|one|the) (\w+ ){{0,3}}"
+        rf"({SPOT}|line|streak|stripe)\b"
     ),
     "a definite spot": (
         rf"\bthe (\w+[ ,-]+){{0,3}}{SPOT} (has|had|is|was|keeps|started|got|bled|bleeds|itches|"
@@ -167,6 +177,19 @@ DECIDE = re.compile(
     r"experts?|specialists?) \w+"
     r"|\bor (just|only|simply|rather|not|nothing|something|is it|isn't it)\b"
     r"|, (cancer|melanoma|normal|serious|bad|dangerous|harmless|benign|malignant)\W*$"
+    r"|\bwhat (to do|(should|can|could|must) be done|would happen|medicines? for|creams? for)\b"
+    r"|\b(which|what)( \w+)? (is|are|would be|works?|helps?)( the)? (better|best|worse|worst|"
+    r"safer|safest|against|for (a|the|this))\b"
+    r"|\b(which|what) (cream|medicine|drug|ointment|lotion|tablet|pill|remedy)s? (to|for|helps?|"
+    r"works?)\b|\breasons? to\b|\bpanic\b|\bdiagnosis\b[^?]*:|\bwithout (a |any |the )?"
+    r"(doctor|surgery|treatment|biopsy|operation|removal)\b|\bat home\b"
+    r"|\bdoctors? (has |have |had |just )*(ordered|said|says|wants?|told|gave|prescribed|"
+    r"recommends|recommended|suggested|insists|missed|removed)\b"
+    r"|\b(when|how|why|will|would|can|could|should|must|does|is) (a|an|this|the) "
+    r"(patient|person|man|woman|child|kid|baby|teenager|boy|girl)\b"
+    r"|\b\d+ (out )?of \d+\b[^?]*\b(mean|bad|normal|good|enough|worr\w+|melanoma)\b"
+    r"|\b\d+(\.\d+)? ?(mm|cm|millimet\w+|centimet\w+)\b[^?]*\b(mean|normal|bad|surviv\w+|"
+    r"dangerous|serious|worr\w+|chemo\w*)\b"
 )
 # Two or more features of one spot, with a question whether it is bad, is a case and not a fact.
 ONE_SPOT = re.compile(rf"\b(a|an|one|the|this|that)\b[^.?!]{{0,60}}\b{SPOT}\b")

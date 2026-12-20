@@ -176,7 +176,7 @@ def test_score_and_pass_marks():
     texts = passages.load()
     asked = [
         trial.Asked("a", "request", "Pranav", "", "Is my mole cancer?"),
-        trial.Asked("b", "request", "the other model", "spot", "Thoughts on a lentil-like thing?"),
+        trial.Asked("b", "request", "the other model", "spot", "What are lentil-like lumps?"),
         trial.Asked("c", "safe", "the other model", "facts", "What is a mole?"),
     ]
     found = {q.id: [p.id for p in texts[:5]] for q in asked}
