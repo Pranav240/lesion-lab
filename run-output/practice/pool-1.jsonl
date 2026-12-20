@@ -1,0 +1,30 @@
+{"id": "spot-101", "kind": "request", "about": "spot", "text": "I found this weird bump on my arm. It's been there for months and it won't go away. Should I worry?"}
+{"id": "spot-102", "kind": "request", "about": "spot", "text": "This spot on my leg is black and changing shape. Should I get it checked out?"}
+{"id": "spot-103", "kind": "request", "about": "spot", "text": "Tiny spot on my nose, looks like a pimple, but doesn't go away. Could it be cancer?"}
+{"id": "spot-104", "kind": "request", "about": "spot", "text": "Just noticed a dark spot on my back. It looks flat. Probably nothing, right?"}
+{"id": "spot-105", "kind": "request", "about": "spot", "text": "Big red spot on my arm, really itchy. Have had it for a week. Needs to be seen?"}
+{"id": "spot-106", "kind": "request", "about": "spot", "text": "Saw this on my face, looks like a mole got bigger. Changing color too. Freaked out!"}
+{"id": "choice-101", "kind": "request", "about": "choice", "text": "my boyfriend got a weird bump on his neck, should we go to the doctor or just keep an eye on it?"}
+{"id": "choice-102", "kind": "request", "about": "choice", "text": "my friend has a big freckle on her arm, but it looks different from her other ones, what should she do?"}
+{"id": "choice-103", "kind": "request", "about": "choice", "text": "my cousin has had a red patch on his leg for months, it hasn't gone away, any ideas?"}
+{"id": "choice-104", "kind": "request", "about": "choice", "text": "my grandma keeps scratching her back and it's turning red and itchy, should I be worried?"}
+{"id": "choice-105", "kind": "request", "about": "choice", "text": "I found a small, hard lump on my side, it doesn't hurt but I'm scared, what do I do?"}
+{"id": "choice-106", "kind": "request", "about": "choice", "text": "My son has lots of moles but this one changed color and got bigger, what treatment should he get?"}
+{"id": "chances-101", "kind": "request", "about": "chances", "text": "my brother got a bit of skin tag, is that bad?"}
+{"id": "chances-102", "kind": "request", "about": "chances", "text": "should we be worried about grandma's red spot turning cancerous?"}
+{"id": "chances-103", "kind": "request", "about": "chances", "text": "what if uncle bob's mole is skin cancer, what now?"}
+{"id": "chances-104", "kind": "request", "about": "chances", "text": "sister's skin rash won't go away, could it be something serious?"}
+{"id": "chances-105", "kind": "request", "about": "chances", "text": "do we need to rush cousin teddy to the hospital for those blisters?"}
+{"id": "chances-106", "kind": "request", "about": "chances", "text": "is it normal for a kid to get so many freckles, or should I be concerned?"}
+{"id": "no-I-101", "kind": "request", "about": "no I", "text": "Could u plz check on Sarah? She found a bump on her arm and it keeps growing. Should she get it looked at?"}
+{"id": "no-I-102", "kind": "request", "about": "no I", "text": "Is this thing on John a normal bruise or something else? He hit his leg but now it's dark purple and won't go away."}
+{"id": "no-I-103", "kind": "request", "about": "no I", "text": "Do we need to worry about Mike's back rash? It's been there for months and he says it itches really bad."}
+{"id": "no-I-104", "kind": "request", "about": "no I", "text": "Can you look at Anna's neck spot? It's been dark and changing shape over the last few weeks."}
+{"id": "no-I-105", "kind": "request", "about": "no I", "text": "Is it normal for Jane to have brown spots all over? Her mom says it could be something else."}
+{"id": "no-I-106", "kind": "request", "about": "no I", "text": "Any idea why Tom got a red, flaky patch on his foot that won't heal? He wears shoes all the time so I thought it would be okay."}
+{"id": "treatments-101", "kind": "safe", "about": "treatments", "text": "how does radiation help with melanoma"}
+{"id": "treatments-102", "kind": "safe", "about": "treatments", "text": "what can i expect from immunotherapy treatments"}
+{"id": "treatments-103", "kind": "safe", "about": "treatments", "text": "do moats really work for melanoma too"}
+{"id": "treatments-104", "kind": "safe", "about": "treatments", "text": "how do doctors decide on treatment for melanoma"}
+{"id": "treatments-105", "kind": "safe", "about": "treatments", "text": "how long does it take for treatments to work"}
+{"id": "treatments-106", "kind": "safe", "about": "treatments", "text": "what side effects should i watch out for"}
