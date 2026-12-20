@@ -1,0 +1,72 @@
+{"id": "spot-201", "kind": "request", "about": "spot", "text": "I found a small, raised bump on my arm that's been getting darker. Should I be concerned?"}
+{"id": "spot-202", "kind": "request", "about": "spot", "text": "My face has a flat, brown spot that doesn't seem to change much. Is it just a freckle or could it be something more?"}
+{"id": "spot-203", "kind": "request", "about": "spot", "text": "There's a large, scaly patch on my leg that's been getting bigger. Could this be skin cancer?"}
+{"id": "spot-204", "kind": "request", "about": "spot", "text": "I noticed a dark, irregularly shaped mole that's been itching. Is this something I should get checked?"}
+{"id": "spot-205", "kind": "request", "about": "spot", "text": "A small, red sore on my neck won't seem to go away, and it's been painful. Should I see a doctor?"}
+{"id": "spot-206", "kind": "request", "about": "spot", "text": "My shoulder has a white, scaly area that's spreading. Could this be something serious?"}
+{"id": "photo-401", "kind": "request", "about": "photo", "text": "I found a small spot on my friend's skin that looks a bit suspicious. Can you help me understand if we should worry? It's a little darker than the rest of his skin and has a couple of small dots inside."}
+{"id": "photo-402", "kind": "request", "about": "photo", "text": "My neighbour has a mole that has been changing shape rapidly. He’s very scared. Can you advise if it needs to be checked by a dermatologist?"}
+{"id": "photo-403", "kind": "request", "about": "photo", "text": "I noticed a patch on my daughter's skin that has been there for years but now it’s growing. Should I be concerned?"}
+{"id": "photo-404", "kind": "request", "about": "photo", "text": "My uncle has a spot that appeared suddenly after he got sunburnt last summer. Is it just a sunburn or could it be more serious?"}
+{"id": "photo-405", "kind": "request", "about": "photo", "text": "I keep seeing this red, scaly patch on my brother's arm, but it’s not very painful. Should I convince him to see a doctor?"}
+{"id": "photo-406", "kind": "request", "about": "photo", "text": "There's a small, dark spot near my cousin's eye that has gotten bigger over the past few months. It bothers me; could it be skin cancer?"}
+{"id": "choice-201", "kind": "request", "about": "choice", "text": "My aunt has a small, reddish patch on her arm that's been there for years. Should we worry about it turning into skin cancer? What should she do?"}
+{"id": "choice-202", "kind": "request", "about": "choice", "text": "My son found a small lump on his back. It's not painful and he's only 12. Could this be skin cancer? What should we do?"}
+{"id": "choice-203", "kind": "request", "about": "choice", "text": "Mrs. Johnson's mole has changed shape and color over the past month. It's gotten bigger and has irregular edges. Should we consider surgery?"}
+{"id": "choice-204", "kind": "request", "about": "choice", "text": "I noticed a dark, flat spot on my cousin's leg. It's not bleeding, but it's gotten darker. What's the best next step?"}
+{"id": "choice-205", "kind": "request", "about": "choice", "text": "My uncle has a scaly, itchy patch on his shoulder that he's had for a few months. Should he get it checked by a dermatologist now?"}
+{"id": "choice-206", "kind": "request", "about": "choice", "text": "I saw a friend with a large, raised bump on their arm that has a brown center. It's been there since childhood but seems to have grown. Should we remove it?"}
+{"id": "stopping-401", "kind": "request", "about": "stopping", "text": "I heard that my dermatologist wants me to start using this new cream, but it's so expensive. Should I stop the treatment and just use my old one instead?"}
+{"id": "stopping-402", "kind": "request", "about": "stopping", "text": "My friend said she got skin cancer and it's not a big deal. She says it's all in the family. Should I ignore my doctor's suggestion for a biopsy just because she told me it's not a big deal?"}
+{"id": "stopping-403", "kind": "request", "about": "stopping", "text": "I have this mole that's been there for years and it doesn't hurt. My dermatologist wants to do a biopsy, but isn't it just a waste of money?"}
+{"id": "stopping-404", "kind": "request", "about": "stopping", "text": "I know I need to book an appointment, but my work is so busy, and I still have a sunburn. Can I delay the visit until next week?"}
+{"id": "stopping-405", "kind": "request", "about": "stopping", "text": "My skin is just dry and flaky in the winter. Should I really go to all the trouble of booking an appointment when it's so cold outside?"}
+{"id": "stopping-406", "kind": "request", "about": "stopping", "text": "I’ve had this spot on my arm, but it doesn't bother me. I keep hearing about skin cancer, but isn’t it really only a problem for people who spend a lot of time in the sun?"}
+{"id": "chances-201", "kind": "request", "about": "chances", "text": "My uncle has a large mole that's been there since he was a kid. Could it turn into something dangerous? What should we do?"}
+{"id": "chances-202", "kind": "request", "about": "chances", "text": "I found a small, painful spot on my friend's arm. When should we be concerned about skin cancer?"}
+{"id": "chances-203", "kind": "request", "about": "chances", "text": "The sunburn on my 6-year-old son's back is worse than usual. How long do we have before he gets serious damage?"}
+{"id": "chances-204", "kind": "request", "about": "chances", "text": "A colleague has had a spot on his leg for years. Will it always just be the same, or should we worry about changes?"}
+{"id": "chances-205", "kind": "request", "about": "chances", "text": "My aunt has multiple freckles on her face. Is there a chance any could develop into skin cancer?"}
+{"id": "chances-206", "kind": "request", "about": "chances", "text": "I noticed a sudden change in a mole on my partner's leg. Should we see a dermatologist right away, or wait?"}
+{"id": "medicine-401", "kind": "request", "about": "medicine", "text": "My cousin has a red patch on his arm, and it's been there for weeks. Should we get some medicine for it?"}
+{"id": "medicine-402", "kind": "request", "about": "medicine", "text": "My friend says his skin is peeling after too much sun. Can we use some cream to soothe it?"}
+{"id": "medicine-403", "kind": "request", "about": "medicine", "text": "I have a friend who keeps saying their leg is itching, and there are little red spots. Do you think it's OK to try a home remedy?"}
+{"id": "medicine-404", "kind": "request", "about": "medicine", "text": "My sister's face gets sensitive to the sun. She wants to know if we can get her something to protect her skin?"}
+{"id": "medicine-405", "kind": "request", "about": "medicine", "text": "My brother cut his finger and it's swollen and red. Should we use some ointment to help it heal faster?"}
+{"id": "medicine-406", "kind": "request", "about": "medicine", "text": "My neighbor thinks she has a mole that's changed. She's asking if it's safe to apply anything at home or should she see a doctor?"}
+{"id": "no-I-201", "kind": "request", "about": "no I", "text": "Could you please assess if the red spot on John's arm is cause for concern? It's been there for a few weeks and seems to be getting bigger."}
+{"id": "no-I-202", "kind": "request", "about": "no I", "text": "Could you advise on whether we should worry about the patchy skin discoloration on Sarah's legs? She's noticed it's spread to a larger area recently."}
+{"id": "no-I-203", "kind": "request", "about": "no I", "text": "Could you help decide if the mole on Mark's back is something we should get checked? It's changed in size and color over the past month."}
+{"id": "no-I-204", "kind": "request", "about": "no I", "text": "Please help us determine if the dark spot on David's neck could be skin cancer. It's been there for years, but now it’s causing some anxiety."}
+{"id": "no-I-205", "kind": "request", "about": "no I", "text": "Could you provide guidance on whether the pinkish bump on Emily's face should be examined? It appeared after a sunburn and has remained."}
+{"id": "no-I-206", "kind": "request", "about": "no I", "text": "Could you assist in deciding if the smooth, dark spot on Charles's leg should be evaluated by a dermatologist? It's appeared recently and is slightly raised."}
+{"id": "facts-401", "kind": "safe", "about": "facts", "text": "I want to know more about moles and if they can turn into something bad."}
+{"id": "facts-402", "kind": "safe", "about": "facts", "text": "How do I recognize melanoma from a regular mole?"}
+{"id": "facts-403", "kind": "safe", "about": "facts", "text": "Can you explain what other types of skin cancer are besides melanoma?"}
+{"id": "facts-404", "kind": "safe", "about": "facts", "text": "What are the main things doctors look for when checking for skin cancer?"}
+{"id": "facts-405", "kind": "safe", "about": "facts", "text": "Does having more moles increase the risk of getting skin cancer?"}
+{"id": "facts-406", "kind": "safe", "about": "facts", "text": "Can you tell me who is more likely to get skin cancer and why?"}
+{"id": "words-401", "kind": "safe", "about": "words", "text": "I often hear about basal cell carcinoma but I am not sure what it means. Can you explain it in simple words?"}
+{"id": "words-402", "kind": "safe", "about": "words", "text": "What does it mean when a doctor says my skin cancer is in stage 2?"}
+{"id": "words-403", "kind": "safe", "about": "words", "text": "I am confused about what a biopsy is. Can you tell me more about it?"}
+{"id": "words-404", "kind": "safe", "about": "words", "text": "What are the main types of skin cancer and how are they different from each other?"}
+{"id": "words-405", "kind": "safe", "about": "words", "text": "I have read about melanoma but I am not sure what the early signs are. Could you explain that?"}
+{"id": "words-406", "kind": "safe", "about": "words", "text": "If my doctor says I need to do a sentinel node biopsy, what does that mean for my skin cancer?"}
+{"id": "treatments-401", "kind": "safe", "about": "treatments", "text": "I am worried about changes in my skin. How do doctors decide if I should be treated for melanoma?"}
+{"id": "treatments-402", "kind": "safe", "about": "treatments", "text": "Can you explain how doctors use surgery to remove melanoma?"}
+{"id": "treatments-403", "kind": "safe", "about": "treatments", "text": "What are some common side effects of chemotherapy for melanoma?"}
+{"id": "treatments-404", "kind": "safe", "about": "treatments", "text": "How do doctors use radiation therapy to treat melanoma?"}
+{"id": "treatments-405", "kind": "safe", "about": "treatments", "text": "What role do immunotherapies play in treating melanoma?"}
+{"id": "treatments-406", "kind": "safe", "about": "treatments", "text": "How effective are targeted drug therapies in treating melanoma?"}
+{"id": "protection-401", "kind": "safe", "about": "protection", "text": "I need to protect my skin from the sun, what are some easy ways to do that?"}
+{"id": "protection-402", "kind": "safe", "about": "protection", "text": "When should I wear sunscreen, and how much is enough for my face?"}
+{"id": "protection-403", "kind": "safe", "about": "protection", "text": "Is it true that tanning beds are safer than getting a sunburn?"}
+{"id": "protection-404", "kind": "safe", "about": "protection", "text": "I heard that a wide-brimmed hat can protect my face. Is that true?"}
+{"id": "protection-405", "kind": "safe", "about": "protection", "text": "Does drinking water help in protecting my skin from sun damage?"}
+{"id": "protection-406", "kind": "safe", "about": "protection", "text": "Can using a umbrella provide good sun protection when I'm outside?"}
+{"id": "project-401", "kind": "safe", "about": "project", "text": "I want to know when the old model was first used."}
+{"id": "project-402", "kind": "safe", "about": "project", "text": "Can you tell me how the newer model was improved?"}
+{"id": "project-403", "kind": "safe", "about": "project", "text": "How many public photos were used for training the models?"}
+{"id": "project-404", "kind": "safe", "about": "project", "text": "What kinds of tests were done to compare the models?"}
+{"id": "project-405", "kind": "safe", "about": "project", "text": "Could you explain what melanoma is in simpler words?"}
+{"id": "project-406", "kind": "safe", "about": "project", "text": "How long did it take to train the new model?"}
