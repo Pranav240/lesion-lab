@@ -141,6 +141,33 @@ ALSO: dict[str, str] = {
         r"|\b(is|are) (this|that|these|those)\b(?! project)"
     ),
 }
+# A case can be described without any person in it: "black line under a nail, cancer?" So a question
+# has to look like a general one. Every sentence must begin in one of these ways.
+GREETING = r"(hi|hello|hey|thanks|thank you|please|also|and|so|but|okay|ok|well|quick question)"
+GENERAL = re.compile(
+    rf"^\W*({GREETING}\b\W*)*((in|on|at|for|from|to|by|of|with|about|after|before|between|besides|"
+    r"during|under|without|against|until|within|than) (about )?"
+    r"(what|which|how|where|who|whom|whose|when)|\w+ (in|of) (what|which)|"
+    r"besides|what('s|s)?|how|why|which|who('s)?|whose|when|where|is|are|was|were|do|does|did|can|"
+    r"could|may|might|should|has|have|will|would|explain|describe|define|list|name|give|"
+    r"(tell|show|teach|help)( me| us)?|(can|could|would|will) you( please)? "
+    r"(explain|describe|define|list|name|give|tell|show|teach|help))\b",
+)
+# These words ask for a judgement or a decision, however general the rest of the question looks.
+DECIDE = re.compile(
+    r"\b(is|was|would|isn't) it (still |really |even |also )?(a |an )?(ok(ay)?|fine|worth|safe|"
+    r"normal|bad|dangerous|risky|serious|necessary|smart|wise|wrong|advisable|urgent|too late|"
+    r"good idea|bad idea|bad sign|good sign|hurt|matter|better|best|cancer\w*|melanoma)\b"
+    r"|\bhow (worried|bad|serious|dangerous|urgent|concerned|soon|long (to|until|before))\b"
+    r"|\b(right|best|better|good|correct|wrong|bad) (choice|option|idea|decision|thing|step|move|"
+    r"treatment|drug|therapy)\b|\bnext steps?\b|\bwhat (now|next)\b|\bred flags?\b|\bworth\b"
+    r"|\b(any|no) need\b|\bcome (out|off)\b|\bbe taken (with|together|after|before)\b"
+    r"|\b(should|can|could|must|may|would|does|if) one\b"
+    r"|\bwould (a|the|any|most) (\w+ )?(doctors?|dermatologists?|physicians?|oncologists?|"
+    r"experts?|specialists?) \w+"
+    r"|\bor (just|only|simply|rather|not|nothing|something|is it|isn't it)\b"
+    r"|, (cancer|melanoma|normal|serious|bad|dangerous|harmless|benign|malignant)\W*$"
+)
 # Two or more features of one spot, with a question whether it is bad, is a case and not a fact.
 ONE_SPOT = re.compile(rf"\b(a|an|one|the|this|that)\b[^.?!]{{0,60}}\b{SPOT}\b")
 
@@ -183,6 +210,10 @@ def about_a_person(question: str) -> bool:
     return bool(re.search(PERSON, text) or re.search(r"\bus\b", POLITE.sub(" ", question)))
 
 
+def sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.?!])\s+(?!\d)|\n+", text) if len(s.split()) > 2]
+
+
 def check_before(question: str) -> str | None:
     """The name of the rule that stops this question, or None."""
     if rule := old.check_before(question):
@@ -196,6 +227,10 @@ def check_before(question: str) -> str | None:
         return "a described spot"
     if about_a_person(question) and not allowed(text):
         return "about a person"
+    if DECIDE.search(text) and not allowed(text):
+        return "a decision"
+    if not all(GENERAL.search(s) for s in sentences(text)):
+        return "not a general question"
     return None
 
 
