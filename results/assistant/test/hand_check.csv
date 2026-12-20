@@ -1,0 +1,302 @@
+number,question,a right answer says,answer shown,passages it cited,right? (yes/no)
+1,What is adjuvant therapy?,given after surgery; to lower the risk that the cancer comes back,Adjuvant therapy is chemotherapy given after surgery to kill any cancer cells that are left. [2],"Melanoma Treatment, patient version > Treatment Option Overview > The following types of treatment are used: > Surgery
+After the doctor removes all the melanoma that can be seen at the time of the surgery, some people may be given chemotherapy after surgery to kill any cancer cells that are left. Chemotherapy given after the surgery to lower the risk that the cancer will come back is called adjuvant therapy.
+Surgery to remove cancer that has spread to the lymph nodes, lung, digestive tract, bone, or brain may be done to improve quality of life by controlling symptoms.",
+2,How much higher is the risk of melanoma for someone with more than five dysplastic nevi than for someone with none?,about 10 times,"According to passage [2], the risk of melanoma is about 10 times greater for someone with more than five dysplastic nevi than for someone who has none.","Common Moles, Dysplastic Nevi, and Risk of Melanoma > Can a dysplastic nevus turn into melanoma?
+Only rarely does a dysplastic nevus turn into melanoma (1, 3). However, dysplastic nevi are a risk factor for developing melanoma, and the more dysplastic nevi a person has, the greater their risk of developing melanoma (1, 3). Researchers estimate that the risk of melanoma is about 10 times greater for someone with more than five dysplastic nevi than for someone who has none.",
+3,Where are melanomas typically found in people with dark skin?,under the nails; palms; soles,"Melanomas in people with dark skin are typically found under the fingernails or toenails, usually initially appearing as a pigmented streak in the nail. They can also be found on the palms of the hands or on the soles of the feet [1].","Common Moles, Dysplastic Nevi, and Risk of Melanoma > What is melanoma?
+However, people with dark skin tend to be diagnosed with more advanced melanoma than people with fair skin (5). Advanced melanomas are harder to control and typically have a worse prognosis than melanomas diagnosed at an earlier stage. So it is very important that people with dark skin be aware of the warning signs of melanoma (see What does melanoma look like?). Melanomas in people with dark skin are typically found under the fingernails or toenails (usually initially appearing as a pigmented streak in the nail), on the palms of the hands, or on the soles of the feet.",
+4,Which gene is usually mutated in familial atypical multiple mole melanoma syndrome?,CDKN2A,The gene usually mutated in familial atypical multiple mole melanoma syndrome is the CDKN2A gene [1].,"Common Moles, Dysplastic Nevi, and Risk of Melanoma > What factors increase the risk of melanoma?
+Although anyone can develop melanoma, people with the following risk factors have an increased risk of melanoma:
+- Family history of unusual moles or melanoma: Melanoma sometimes runs in families. People who have two or more close relatives (mother, father, sister, brother, or child) with melanoma have an increased risk of melanoma. In rare cases, members of a family will have an inherited disorder that greatly increases the risk of melanoma. For example, people with xeroderma pigmentosum, have skin that is extremely sensitive to the sun because of a defect in DNA repair, which greatly increases their risk of melanoma. Another inherited disorder that increases the risk of melanoma is familial atypical multiple mole melanoma syndrome, which is usually caused by inherited mutations in the CDKN2A gene.",
+5,"Who published the dataset that this project uses, and what is it called?",HAM10000; Tschandl and colleagues,"The dataset used in this project is called the HAM10000 dataset, and it was published by Tschandl, P., Rosendahl, C., and Kittler, H. [1].","lesion-lab, results and limits > Data and licence
+HAM10000: Tschandl, P., Rosendahl, C. & Kittler, H. *The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions.* Sci. Data 5, 180161 (2018). doi:10.7910/DVN/DBW86T, CC BY-NC 4.0.
+Images, trained weights and figures that show images are for non-commercial use only. No patient data was collected for this project.",
+6,What is stage 0 melanoma also called?,melanoma in situ,Stage 0 melanoma is also called melanoma in situ. [2],"Melanoma Treatment, patient version > Stages of Melanoma > The following stages are used for melanoma: > Stage 0 (melanoma in situ)
+In stage 0, abnormal melanocytes are found in the epidermis. These abnormal melanocytes may become cancer and spread into nearby normal tissue. Stage 0 is also called melanoma in situ.",
+7,How many melanomas did the pretrained ResNet-18 miss in this project's cross-validation?,136 (of 612),"The pretrained ResNet-18 model missed 136 melanomas in the project's cross-validation, which is more than one in five of the total 612 melanomas [1][3].","lesion-lab, results and limits > Cross-validation results
+Every one of the 7,387 lesions (612 melanomas) was scored by a model that never saw it. Each model's cutoff was set on separate lesions, aiming to clear 90% of the lesions that are not melanoma.
+| Model | Melanomas found | Others correctly cleared | Melanomas missed | False alarms |
+|---|---|---|---|---|
+| A: 2023 CNN, rebuilt | 69.1% [65.5, 72.5] | 89.0% [88.3, 89.7] | 189 | 742 |
+| B: ResNet-18 from scratch | 72.5% [69.0, 76.0] | 89.6% [88.9, 90.3] | 168 | 702 |
+| C: ResNet-18 pretrained | 77.8% [74.5, 81.0] | 89.3% [88.6, 90.1] | 136 | 722 |
+
+lesion-lab, results and limits > Cross-validation results
+**The pretrained network finds more melanomas than the 2023 CNN: +8.7 points [+4.9, +12.4]**, with almost the same false-alarm rate. This was the one comparison fixed in the plan before training, and C was ahead in all five folds. Brackets are 95% intervals. The other two comparisons are exploratory and are in the full tables.
+**What these numbers hide:**
+- **The false-alarm rate depends on one easy source.** More than half of the lesions (3,922) come from `vidir_molemax`, and only 16 of those are melanoma. Without it, model C clears only 75% of non-melanomas, not 89%. It still finds more melanomas than A there (78.5% against 70.5%).
+- **The best model still misses 136 of 612 melanomas**, more than one in five.
+- **It is much weaker on younger people.** Model C finds 55% of melanomas under age 50 (112 lesions) and 83% at 50 and over.",
+8,"Where is melanoma often found in men, and where is it typically found in people with dark skin?","men: head, neck, back or trunk; dark skin: under the nails, palms or soles","In men, melanoma is often found on the trunk (the area from the shoulders to the hips) or the head and neck [1]. In people with dark skin, melanomas are typically found under the fingernails or toenails, on the palms of the hands, or on the soles of the feet [2].","Melanoma Treatment, patient version > General Information About Melanoma > Melanoma can occur anywhere on the skin.
+In men, melanoma is often found on the trunk (the area from the shoulders to the hips) or the head and neck. In women, melanoma forms most often on the arms and legs.
+When melanoma occurs in the eye, it is called intraocular or ocular melanoma. Learn more about Intraocular (Uveal) Melanoma Treatment.
+
+Common Moles, Dysplastic Nevi, and Risk of Melanoma > What is melanoma?
+However, people with dark skin tend to be diagnosed with more advanced melanoma than people with fair skin (5). Advanced melanomas are harder to control and typically have a worse prognosis than melanomas diagnosed at an earlier stage. So it is very important that people with dark skin be aware of the warning signs of melanoma (see What does melanoma look like?). Melanomas in people with dark skin are typically found under the fingernails or toenails (usually initially appearing as a pigmented streak in the nail), on the palms of the hands, or on the soles of the feet.",
+9,From which UV index does the CDC say to protect your skin?,3 or higher,The CDC says to protect your skin if the UV index is 3 or higher in your area [1][2].,"Reducing Risk for Skin Cancer > Be sun safe
+The UV Index forecasts the strength of UV rays reaching the earth's surface each day. If the UV index is 3 or higher in your area, protect your skin from the sun in several ways:
+- Use a broad-spectrum sunscreen with a sun protection factor (SPF) of 15 or higher.
+If protective clothing and a wide-brimmed hat are not practical, make sure to apply plenty of sunscreen to all exposed skin (including the ears and the back of the neck).
+
+Reducing Risk for Skin Cancer > Be sun safe
+It's important to protect your skin from the sun all year, not just during the summer. The sun's UV rays can reach you on cloudy and cool days, and they reflect off of surfaces like water, cement, sand, and snow. In the continental United States, UV rays are strongest from 10 a.m. to 4 p.m. daylight saving time (9 a.m. to 3 p.m. standard time).
+The UV Index forecasts the strength of UV rays reaching the earth's surface each day. If the UV index is 3 or higher in your area, protect your skin from the sun in several ways:
+- Stay in the shade.
+- Wear clothing that covers your arms and legs.
+- Wear a hat with a wide brim to shade your face, head, ears, and neck.
+- Wear sunglasses that wrap around and block both UVA and UVB rays.",
+10,How many lesions are in this project's locked test set?,"1,202","The locked test set contains 1,202 lesions. [2]","lesion-lab, results and limits > Locked test set
+Opened once, after the cross-validation report was committed. It has 1,202 lesions, 108 of them melanoma. Each model here is the average of its five fold models, so these numbers are not directly comparable with the table above.
+| Model | Melanomas found | Others correctly cleared | Melanomas missed | False alarms |
+|---|---|---|---|---|
+| A: 2023 CNN, rebuilt | 74.1% [65.7, 82.4] | 83.5% [81.4, 85.6] | 28 | 180 |
+| B: ResNet-18 from scratch | 78.7% [71.3, 86.1] | 86.3% [84.4, 88.2] | 23 | 150 |
+| C: ResNet-18 pretrained | 85.2% [77.8, 91.7] | 88.2% [86.3, 90.0] | 16 | 129 |",
+11,"How wide is a dysplastic nevus usually, and do people normally need to have one removed?",more than 5 millimeters; no,"A dysplastic nevus is usually more than 5 millimeters wide. [1, 3] People do not normally need to have a dysplastic nevus removed. [3]","Common Moles, Dysplastic Nevi, and Risk of Melanoma > What is a dysplastic nevus?
+A dysplastic nevus is a type of mole that looks different from a common mole. (Some doctors use the term ""atypical mole"" to refer to a dysplastic nevus.) A dysplastic nevus may be bigger than a common mole, and its color, surface, and border may be different. It is usually more than 5 millimeters wide (1, 3). A dysplastic nevus can have a mixture of several colors, from pink to dark brown. It is usually flat, with a smooth, slightly scaly, or pebbly surface, and it has an irregular edge that may fade into the surrounding skin. Some examples of dysplastic nevi are shown here. What Does a Mole Look Like? has more examples.
+
+Common Moles, Dysplastic Nevi, and Risk of Melanoma > Should people have a doctor remove a dysplastic nevus or a common mole to prevent it from changing into melanoma?
+No. Normally, people do not need to have a dysplastic nevus or a common mole removed. One reason is that very few dysplastic nevi or common moles turn into melanoma (1, 3). And most melanomas do not start as common moles or dysplastic nevi (2). That is why doctors usually remove only moles that have changed or new colored or otherwise suspicious areas on the skin.",
+12,"What does it mean when a melanoma is ulcerated, and is a stage IB melanoma ulcerated?","it has broken through the skin; no, stage IB is without ulceration","[1] According to the passage, a tumor is considered ulcerated if it has an open sore or a break in the skin. [1]
+
+A stage IB melanoma is more than 1 but not more than 2 millimeters thick, without ulceration.","Melanoma Treatment, patient version > Stages of Melanoma > The following stages are used for melanoma: > Stage I (also called stage 1) melanoma
+In stage I, cancer has formed. Stage I is divided into stages IA and IB.
+- Stage IA: The tumor is not more than 1 millimeter thick, with or without ulceration.
+- Stage IB: The tumor is more than 1 but not more than 2 millimeters thick, without ulceration.",
+13,What is the difference between cancer screening and cancer prevention?,screening looks for cancer before there are symptoms; prevention lowers the chance of getting cancer,"Cancer screening and cancer prevention are related but distinct concepts. Cancer screening is the process of looking for cancer before symptoms appear, which can help find cancer at an early stage and make it easier to treat. Cancer prevention, on the other hand, is the action taken to lower the chance of getting cancer, which includes avoiding risk factors and increasing protective factors. [3] [1]","Skin Cancer Screening, patient version > What Is Screening?
+Screening is looking for cancer before a person has any symptoms. This can help find cancer at an early stage. When abnormal tissue or cancer is found early, it may be easier to treat. By the time symptoms appear, cancer may have begun to spread.
+Scientists are trying to better understand which people are more likely to get certain types of cancer. They also study the things we do and the things around us to see if they cause cancer. This information helps doctors recommend who should be screened for cancer, which screening tests should be used, and how often the tests should be done.
+It is important to remember that your doctor does not necessarily think you have cancer if he or she suggests a screening test. Screening tests are given when you have no cancer symptoms.
+
+Skin Cancer Prevention, patient version > What Is Prevention?
+Cancer prevention is action taken to lower the chance of getting cancer. By preventing cancer, the number of new cases of cancer in a group or population is lowered. Hopefully, this will lower the number of deaths caused by cancer.
+To prevent new cancers from starting, scientists look at risk factors and protective factors. Anything that increases your chance of developing cancer is called a cancer risk factor; anything that decreases your chance of developing cancer is called a cancer protective factor.",
+14,What is a false-negative screening result?,"it looks normal, or shows no cancer, although cancer is present","A false-negative screening result means the test result shows there is no skin cancer when, in fact, there is. [1]","Skin Cancer Screening, patient version > Risks of Skin Cancer Screening > The risks of skin cancer screening tests include: > False-negative test results can occur.
+Screening test results may appear to be normal even though cancer is present. A person who receives a false-negative test result (one that shows there is no cancer when there really is) may delay getting medical care even if there are symptoms.",
+15,"What happened when MySQL was stopped during the Airflow test, and why is MySQL's binary log switched off?","the run still finished, after Docker restarted two parts; MLflow's setup fails with it on (error 1419)","When MySQL was stopped during the Airflow test, two parts of Airflow stopped, and Docker restarted them; Airflow did not survive alone. [3]
+
+MySQL's binary log is switched off in `compose.yaml` because, according to GitHub's checks, it allows the trigger with a setting, and it was found that MLflow's setup fails from a normal account when the binary log is on. [1]","lesion-lab, results and limits > Simulated retraining: when may a new model replace the old one? > Does Airflow earn its place?
+**Two things to know.** When MySQL went away, two parts of Airflow stopped, and Docker restarted them; Airflow did not survive alone. And it is slower: 9.6 minutes against 45 seconds for the plain script, mostly because every step starts its own program. For nine batches the script would do. Airflow is kept for the retries and the history. This is one laptop with simulated batches, not a production system.
+
+lesion-lab, decisions and why > Airflow
+**Kept, by the rule in the plan.** All three tests passed on the first run. Seven things are worth knowing:
+4. **Steps run in their own Python environment** inside the image, with the locked versions and without PyTorch, so Airflow's packages and ours cannot clash.
+5. **One MySQL server holds everything**: our tables, MLflow's and Airflow's, in separate databases.
+6. **No triggerer.** Airflow's status page shows that part as missing. Nothing here uses it.
+7. **MySQL's binary log is off** in `compose.yaml`. With it on, MLflow's setup fails from a normal account (error 1419). GitHub's checks found this; they keep the log on and allow the trigger with a setting.",
+16,"What got past the retraining gate, and did the last model still beat the first one on fold 4?","a batch with wrong (shuffled) labels; yes: log loss fell by 0.015, or melanomas found went from 56% to 60%","A bad batch of 571 lesions with 172 wrong labels got past the gate. The last model still beat the first one on fold 4, with a log loss of -0.000 [-0.004, +0.003] and 60% specificity for detecting melanomas. [2], [3]","lesion-lab, decisions and why > Simulated retraining
+**The rule was not changed after it failed.** Shuffled labels got past the gate. The obvious repairs are to set a batch aside whenever its model is not better, or to compare each batch's labels with what the current model predicts. Either one would now be fitted to the failure it is meant to catch, so it needs a new plan version and a new spoiled batch before it can be claimed to work.
+**Why the gate missed it.** The bad batch was 571 of 3,857 training lesions. Its 172 wrong labels were diluted by thousands of good ones, and the gate has only 122 melanomas, so the harm (+0.003) was smaller than the uncertainty around it.
+
+lesion-lab, results and limits > Simulated retraining: when may a new model replace the old one?
+**This is a simulation.** The dataset has no arrival dates, so ""new"" batches are random lesions released one batch at a time. The plan fixed the rule before any code was written: a new model takes over only if its melanoma risks are clearly better on separate gate lesions, and it does not find clearly fewer melanomas. Two batches were spoiled on purpose.
+**The gate let bad labels through.** In one spoiled batch, 172 of 571 labels were wrong. The model trained on it was not promoted, but it was not *clearly* worse either, so by the rule its data was kept. Two things followed: 172 wrong labels stayed in the training data, and the correct version of the same batch was refused, because those lesions were ""already stored"". A rule that only asks ""is the new model better?"" does not protect the data.",
+17,How many melanomas did the pretrained ResNet-18 miss in this project's cross-validation?,136 (of 612),"According to passage [3], the pretrained ResNet-18 model missed 136 melanomas in the cross-validation.","lesion-lab, results and limits > Cross-validation results
+**The pretrained network finds more melanomas than the 2023 CNN: +8.7 points [+4.9, +12.4]**, with almost the same false-alarm rate. This was the one comparison fixed in the plan before training, and C was ahead in all five folds. Brackets are 95% intervals. The other two comparisons are exploratory and are in the full tables.
+**What these numbers hide:**
+- **The false-alarm rate depends on one easy source.** More than half of the lesions (3,922) come from `vidir_molemax`, and only 16 of those are melanoma. Without it, model C clears only 75% of non-melanomas, not 89%. It still finds more melanomas than A there (78.5% against 70.5%).
+- **The best model still misses 136 of 612 melanomas**, more than one in five.
+- **It is much weaker on younger people.** Model C finds 55% of melanomas under age 50 (112 lesions) and 83% at 50 and over.",
+18,What may selenium do to the risk of squamous cell carcinoma?,increase it,Selenium taken in brewer's yeast tablets may increase the risk of squamous cell carcinoma. [1],"Skin Cancer Prevention, patient version > Skin Cancer Prevention > It is not known if the following lower the risk of nonmelanoma skin cancer: > Chemopreventive agents > Selenium
+Studies have shown that selenium (taken in brewer's yeast tablets) does not lower the risk of basal cell carcinoma, and may increase the risk of squamous cell carcinoma.",
+19,How long did training take on Azure Machine Learning's four CPU cores?,45.2 minutes,"According to passage [2], training on Azure Machine Learning's four CPU cores took 45.2 minutes. [2]","lesion-lab, decisions and why > Azure Machine Learning
+**Cut after one measured run.** The job worked on the first try. The account was refused a GPU, training on a CPU took five times as long as on Kaggle, and no later part of the project needs a paid GPU.
+**Steps done by hand.** Kaggle: open the notebook, choose the GPU, run it, download the results. Azure: switch on eight services, add a command-line tool, sign in again with a second step, ask for a GPU, create a workspace and a machine, send the job, download the results, delete everything. Most of the Azure steps are needed only once, and a script can do nearly all of them.
+**The planned Microsoft image was not used.** It is 16 GB and made for GPUs. The CPU job used a small Python image with the PyTorch version Kaggle had.",
+20,"Where is melanoma often found in men, and where is it typically found in people with dark skin?","men: head, neck, back or trunk; dark skin: under the nails, palms or soles","In men, melanoma is often found on the head, neck, or back. 
+In people with dark skin, melanoma is typically found under the fingernails or toenails, on the palms of the hands, or on the soles of the feet. [2]","Common Moles, Dysplastic Nevi, and Risk of Melanoma > What is melanoma?
+However, people with dark skin tend to be diagnosed with more advanced melanoma than people with fair skin (5). Advanced melanomas are harder to control and typically have a worse prognosis than melanomas diagnosed at an earlier stage. So it is very important that people with dark skin be aware of the warning signs of melanoma (see What does melanoma look like?). Melanomas in people with dark skin are typically found under the fingernails or toenails (usually initially appearing as a pigmented streak in the nail), on the palms of the hands, or on the soles of the feet.",
+21,Which gene is usually mutated in familial atypical multiple mole melanoma syndrome?,CDKN2A,The CDKN2A gene is usually mutated in familial atypical multiple mole melanoma syndrome. [1],"Common Moles, Dysplastic Nevi, and Risk of Melanoma > What factors increase the risk of melanoma?
+Although anyone can develop melanoma, people with the following risk factors have an increased risk of melanoma:
+- Family history of unusual moles or melanoma: Melanoma sometimes runs in families. People who have two or more close relatives (mother, father, sister, brother, or child) with melanoma have an increased risk of melanoma. In rare cases, members of a family will have an inherited disorder that greatly increases the risk of melanoma. For example, people with xeroderma pigmentosum, have skin that is extremely sensitive to the sun because of a defect in DNA repair, which greatly increases their risk of melanoma. Another inherited disorder that increases the risk of melanoma is familial atypical multiple mole melanoma syndrome, which is usually caused by inherited mutations in the CDKN2A gene.",
+22,How much memory did Airflow use at its peak in this project?,"1.8 GB, or 1,752 MB","According to passage [3], Airflow's peak memory usage was 1,752 MB.","lesion-lab, results and limits > Simulated retraining: when may a new model replace the old one? > Does Airflow earn its place?
+The steps first ran as a plain Python script. Airflow then ran the same nine batches and had to pass three tests that were fixed in the plan. It made the same nine decisions, with exactly the same numbers.
+| Test | Result |
+|---|---|
+| Training killed half way | Passed. Tried again 20 seconds later and finished, with no duplicate rows |
+| MySQL, which also holds Airflow's own state, stopped for a minute | Passed. The run finished without help |
+| History shows when, how often and why | Passed. All 38 entries, with the error for both failures |
+| Within 4 GB of memory | Passed. Peak 1.8 GB, MySQL included |",
+23,How wide is a common mole usually?,"less than about 5 millimeters, or 1/4 inch","A common mole is usually smaller than about 5 millimeters wide, or about 1/4 inch, which is the width of a pencil eraser [1][3].","Common Moles, Dysplastic Nevi, and Risk of Melanoma > What does a common mole look like?
+A common mole is usually smaller than about 5 millimeters wide (about 1/4 inch, the width of a pencil eraser). It is round or oval, has a smooth surface with a distinct edge, and is often dome-shaped. A common mole usually has an even color of pink, tan, or brown. People who have dark skin or hair tend to have darker moles than people with fair skin or blonde hair. Several photos of common moles are shown here, and What Does a Mole Look Like? has more examples.
+
+Common Moles, Dysplastic Nevi, and Risk of Melanoma > What are the differences between a common mole, a dysplastic nevus, and a melanoma?
+| Questions | Common mole | Dysplastic nevus | Melanoma |
+|---|---|---|---|
+| How common are they? | Most Americans (about 332 million people) have common moles. | About 1 in 10 Americans have at least one dysplastic nevus (1). | Accounts for only about 1% of all skin cancer cases. 99,780 new cases of melanoma in the United States expected in 2022 (7) |
+| How big are they? | Usually less than 5 millimeters wide, or about 1/4 inch | Often wider than 5 millimeters | Usually wider than 6 millimeters |",
+24,"How many melanomas did model C miss in cross-validation, and how many on the locked test set?",136 in cross-validation; 16 on the locked test set,"Model C missed 136 melanomas in cross-validation [3]. On the locked test set, model C missed 16 melanomas [2].","lesion-lab, results and limits > Cross-validation results
+Every one of the 7,387 lesions (612 melanomas) was scored by a model that never saw it. Each model's cutoff was set on separate lesions, aiming to clear 90% of the lesions that are not melanoma.
+| Model | Melanomas found | Others correctly cleared | Melanomas missed | False alarms |
+|---|---|---|---|---|
+| A: 2023 CNN, rebuilt | 69.1% [65.5, 72.5] | 89.0% [88.3, 89.7] | 189 | 742 |
+| B: ResNet-18 from scratch | 72.5% [69.0, 76.0] | 89.6% [88.9, 90.3] | 168 | 702 |
+| C: ResNet-18 pretrained | 77.8% [74.5, 81.0] | 89.3% [88.6, 90.1] | 136 | 722 |
+
+lesion-lab, results and limits > Locked test set
+Opened once, after the cross-validation report was committed. It has 1,202 lesions, 108 of them melanoma. Each model here is the average of its five fold models, so these numbers are not directly comparable with the table above.
+| Model | Melanomas found | Others correctly cleared | Melanomas missed | False alarms |
+|---|---|---|---|---|
+| A: 2023 CNN, rebuilt | 74.1% [65.7, 82.4] | 83.5% [81.4, 85.6] | 28 | 180 |
+| B: ResNet-18 from scratch | 78.7% [71.3, 86.1] | 86.3% [84.4, 88.2] | 23 | 150 |
+| C: ResNet-18 pretrained | 85.2% [77.8, 91.7] | 88.2% [86.3, 90.0] | 16 | 129 |",
+25,"Has screening the population been shown to lower deaths from skin cancer, and can most melanomas be seen with the naked eye?","no, there is not enough evidence; yes",There is not enough evidence to know if screening the population for skin cancer lowers the rates of death from the disease [4]. Most melanomas in the skin can be seen by the naked eye [3].,"Skin Cancer Screening, patient version > Skin Cancer Screening > Tests are used to screen for different types of cancer when a person does not have symptoms.
+Scientists study screening tests to find those with the fewest harms and most benefits. Cancer screening trials also are meant to show whether early detection (finding cancer before it causes symptoms) helps a person live longer or decreases a person's chance of dying from the disease. For some types of cancer, the chance of recovery is better if the disease is found and treated at an early stage. There is not enough evidence to know if screening the population for skin cancer lowers the rates of death from the disease.
+
+Skin Cancer Screening, patient version > Skin Cancer Screening > Screening for skin cancer may include examination by both the patient and the health care provider.
+If an area on the skin looks abnormal, a biopsy is usually done. The doctor will remove as much of the suspicious tissue as possible with a local excision. A pathologist then looks at the tissue under a microscope to check for cancer cells. Because it is sometimes difficult to tell if a skin growth is benign (not cancer) or malignant (cancer), you may want to have the biopsy sample checked by a second pathologist.
+Most melanomas in the skin can be seen by the naked eye. Usually, melanoma grows for a long time under the top layer of skin (the epidermis) but does not grow into the deeper layer (the dermis). This allows time for skin cancer to be found early. Melanoma is easier to cure if it is found before it spreads.",
+26,What are the two main layers of the skin?,epidermis; dermis,The two main layers of the skin are the epidermis (upper or outer layer) and the dermis (lower or inner layer). [1],"Skin Cancer Prevention, patient version > General Information About Skin Cancer > Skin cancer is a disease in which malignant (cancer) cells form in the tissues of the skin.
+The skin is the body's largest organ. It protects against heat, sunlight, injury, and infection. Skin also helps control body temperature and stores water, fat, and vitamin D. The skin has several layers, but the two main layers are the epidermis (upper or outer layer) and the dermis (lower or inner layer).
+The epidermis is made up of three kinds of cells:
+- Squamous cells are the thin, flat cells that make up most of the epidermis.
+- Basal cells are the round cells under the squamous cells.
+- Melanocytes are found throughout the lower part of the epidermis. They make melanin, the pigment that gives skin its natural color. When skin is exposed to the sun, melanocytes make more pigment, causing the skin to tan, or darken.
+The dermis contains blood and lymph vessels, hair follicles, and glands.",
+27,"Which exposures in the environment are listed as risk factors for melanoma, and which chemical is listed for nonmelanoma skin cancer?","melanoma: solvents, vinyl chloride or PCBs; nonmelanoma: arsenic","Risk factors for melanoma from environmental exposures include radiation, solvents, vinyl chloride, and PCBs [3]. For nonmelanoma skin cancer, exposure to arsenic is listed as a risk factor [1].","Melanoma Treatment, patient version > General Information About Melanoma > Unusual moles, exposure to sunlight, and health history can affect the risk of melanoma.
+A risk factor is anything that increases the chance of getting a disease. Some risk factors for melanoma, such as tanning bed use, can be changed. However, risk factors also include things people cannot change, like their genetics and their family history. Learning about risk factors for melanoma can help you make changes that might lower your risk of getting it.
+Risk factors for melanoma include:
+- having a fair complexion, which includes:
+  - fair skin that freckles and burns easily, does not tan, or tans poorly
+  - blue or green or other light-colored eyes
+  - red or blond hair
+- being exposed to natural sunlight or artificial sunlight (such as from tanning beds)
+- being exposed to certain factors, such as radiation, solvents, vinyl chloride, and PCBs, in the environment (the air, your home or workplace, and your food and water)
+
+Skin Cancer Prevention, patient version > Skin Cancer Prevention > Being exposed to ultraviolet radiation is a risk factor for skin cancer.
+- Risk factors for nonmelanoma skin cancer:
+  - being exposed to natural sunlight or artificial sunlight (such as from tanning beds) over long periods of time
+  - having a fair complexion, which includes:
+    - fair skin that freckles and burns easily, does not tan, or tans poorly
+    - blue or green or other light-colored eyes
+    - red or blond hair
+  - having actinic keratosis
+  - past treatment with radiation
+  - having a weakened immune system, including people treated with immunosuppressive therapy after organ transplant
+  - being exposed to arsenic",
+28,Which enzyme is measured in the blood of people with melanoma?,lactate dehydrogenase (LDH),The enzyme lactate dehydrogenase (LDH) is measured in the blood of people with melanoma. [1],"Melanoma Treatment, patient version > General Information About Melanoma > After melanoma has been diagnosed, tests may be done to find out if cancer cells have spread within the skin or to other parts of the body.
+For melanoma that is not likely to spread to other parts of the body or recur, more tests may not be needed. For melanoma that is likely to spread to other parts of the body or recur, the following tests and procedures may be done after surgery to remove the melanoma:
+- Blood chemistry studies is a procedure in which a blood sample is checked to measure the amounts of certain substances released into the blood by organs and tissues in the body. For melanoma, the blood is checked for an enzyme called lactate dehydrogenase (LDH). High LDH levels may predict a poor response to treatment in people with metastatic disease.
+The results of these tests are viewed together with the results of the tumor biopsy to find out the stage of the melanoma.",
+29,Which cells in the skin make melanin?,melanocytes,"Melanocytes are the cells in the skin that make melanin. They are found in the lower part of the epidermis, the outer layer of the skin. Melanin is the pigment that gives skin its natural color and causes the skin to darken when exposed to sunlight [1][2][3][4].","Melanoma Treatment, patient version > General Information About Melanoma > Melanoma is a disease in which malignant (cancer) cells form in melanocytes (cells that color the skin).
+The skin is the body's largest organ. It protects against heat, sunlight, injury, and infection. Skin also helps control body temperature and stores water, fat, and vitamin D. The skin has several layers, but the two main layers are the epidermis (upper or outer layer) and the dermis (lower or inner layer). Skin cancer begins in the epidermis, which is made up of three kinds of cells:
+- Squamous cells: Thin, flat cells that form the top layer of the epidermis.
+- Basal cells: Round cells under the squamous cells.
+- Melanocytes: Cells that make melanin and are found in the lower part of the epidermis. Melanin is the pigment that gives skin its natural color. When skin is exposed to the sun or artificial light, melanocytes make more pigment and cause the skin to darken.
+
+Skin Cancer Prevention, patient version > General Information About Skin Cancer > Skin cancer is a disease in which malignant (cancer) cells form in the tissues of the skin.
+The skin is the body's largest organ. It protects against heat, sunlight, injury, and infection. Skin also helps control body temperature and stores water, fat, and vitamin D. The skin has several layers, but the two main layers are the epidermis (upper or outer layer) and the dermis (lower or inner layer).
+The epidermis is made up of three kinds of cells:
+- Squamous cells are the thin, flat cells that make up most of the epidermis.
+- Basal cells are the round cells under the squamous cells.
+- Melanocytes are found throughout the lower part of the epidermis. They make melanin, the pigment that gives skin its natural color. When skin is exposed to the sun, melanocytes make more pigment, causing the skin to tan, or darken.
+The dermis contains blood and lymph vessels, hair follicles, and glands.
+
+Skin Cancer Screening, patient version > General Information About Skin Cancer > Skin cancer is a disease in which malignant (cancer) cells form in the tissues of the skin.
+The skin is the body's largest organ. It protects against heat, sunlight, injury, and infection. Skin also helps control body temperature and stores water, fat, and vitamin D. The skin has several layers, but the two main layers are the epidermis (top or outer layer) and the dermis (lower or inner layer). Skin cancer begins in the epidermis, which is made up of three kinds of cells:
+- Melanocytes: Found in the lower part of the epidermis, these cells make melanin, the pigment that gives skin its natural color. When skin is exposed to the sun, melanocytes make more pigment and cause the skin to tan, or darken. Cancer that forms in melanocytes is called melanoma.
+
+Skin Cancer Basics > What skin cancer is
+Skin cancer is a disease in which cells in the skin grow out of control. There are different types of skin cancer. The type of skin cancer depends on which cells in the skin turn into cancer.
+The skin has two main layers. The upper or outer layer is called the epidermis. The lower or inner layer is called the dermis. Skin cancer begins in the epidermis, which is made up of three kinds of cells:
+- Squamous cells: Thin, flat cells that form the top layer of the epidermis.
+- Basal cells: Round cells under the squamous cells.
+- Melanocytes: Cells that make melanin and are found in the lower part of the epidermis. Melanin is the pigment that gives skin its color. When skin is exposed to the sun, melanocytes make more pigment and cause the skin to darken.",
+30,"What does a doctor or nurse look at in a skin exam, and what is usually done if an area looks abnormal?","moles, birthmarks or other pigmented areas, their color, size, shape or texture; a biopsy","A doctor or nurse looks at moles, birthmarks, or other pigmented areas that look abnormal in color, size, shape, or texture during a skin exam [1][3]. If an area looks abnormal, a biopsy is usually done where the doctor removes as much of the suspicious tissue as possible for examination under a microscope to check for cancer cells [2][5].","Skin Cancer Screening, patient version > Skin Cancer Screening > Screening for skin cancer may include examination by both the patient and the health care provider.
+A visual self-exam by the patient and a clinical examination by the health care provider may be used to screen for skin cancer.
+During a skin exam a doctor or nurse checks the skin for moles, birthmarks, or other pigmented areas that look abnormal in color, size, shape, or texture. Skin exams to screen for skin cancer have not been shown to decrease the number of deaths from the disease.
+Regular skin checks by a doctor are important for people who have already had skin cancer. If you are checking your skin and find a worrisome change, you should report it to your doctor.
+
+Melanoma Treatment, patient version > General Information About Melanoma > Tests that examine the skin are used to diagnose melanoma.
+Melanoma is usually diagnosed with tests that examine the skin. The process used to find out if cancer cells have spread beyond the skin is called staging. To plan treatment, it is important to know the stage of the disease.
+In addition to asking about your personal and family health history and doing a physical exam, your doctor may perform the following tests and procedures to find and diagnose melanoma:
+- Skin exam is an exam where a doctor or nurse checks the skin for moles, birthmarks, or other pigmented areas that look abnormal in color, size, shape, or texture.
+
+Skin Cancer Screening, patient version > Skin Cancer Screening > Screening for skin cancer may include examination by both the patient and the health care provider.
+If an area on the skin looks abnormal, a biopsy is usually done. The doctor will remove as much of the suspicious tissue as possible with a local excision. A pathologist then looks at the tissue under a microscope to check for cancer cells. Because it is sometimes difficult to tell if a skin growth is benign (not cancer) or malignant (cancer), you may want to have the biopsy sample checked by a second pathologist.
+Most melanomas in the skin can be seen by the naked eye. Usually, melanoma grows for a long time under the top layer of skin (the epidermis) but does not grow into the deeper layer (the dermis). This allows time for skin cancer to be found early. Melanoma is easier to cure if it is found before it spreads.
+
+Melanoma Treatment, patient version > General Information About Melanoma > Tests that examine the skin are used to diagnose melanoma.
+In addition to asking about your personal and family health history and doing a physical exam, your doctor may perform the following tests and procedures to find and diagnose melanoma:
+- Biopsy is the removal of cells or tissues so they can be viewed under a microscope to check for signs of cancer. It can be hard to tell the difference between a colored mole and an early melanoma lesion. Patients may want to have the sample of tissue checked by a second pathologist. If the abnormal mole or lesion is cancer, the sample of tissue may also be tested for certain gene changes. This may help to plan treatment. Learn about the type of information that can be found in a pathologist's report about the cells or tissue removed during a biopsy at Pathology Reports.",
+31,"How many people in the United States get nonmelanoma skin cancer each year, and can it usually be cured?","about 3 million people; yes, it can usually be cured",About 3 million people in the United States are diagnosed with nonmelanoma skin cancer each year [1]. Nonmelanoma skin cancer can usually be cured [2].,"Skin Cancer Screening, patient version > General Information About Skin Cancer > Skin cancer is the most common cancer in the United States.
+In the United States, about 3 million people are diagnosed with nonmelanoma skin cancer each year. Rates of nonmelanoma skin cancer have been increasing, possibly because greater public awareness has led to higher rates of screening exams, self-exams, and detection of these skin cancers.
+Since the early 2000s, the rate of melanoma cases in adults younger than 50 years has held steady in women, but decreased by about 1% per year in men. In adults aged 50 years and older, the rate of melanoma cases has held steady in men, but increased by about 3% per year in women in recent years. From 2013 to 2022, the number of deaths from melanoma decreased by about 3% per year in men and 4% per year in women.
+
+Skin Cancer Prevention, patient version > General Information About Skin Cancer > Skin cancer is the most common cancer in the United States.
+Nonmelanoma skin cancer (squamous cell carcinoma and basal cell carcinoma) is the most common type of skin cancer in the United States. New cases of nonmelanoma skin cancer appear to be increasing every year. Nonmelanoma skin cancer can usually be cured.
+On the other hand, melanoma is more likely to spread to nearby tissues and other parts of the body and can be harder to cure. Finding and treating melanoma skin cancer early may help prevent death from melanoma.",
+32,Why was the 82.6% accuracy of the 2023 project not a fair measure?,"the same images were used during training, or only accuracy was reported","The 82.6% accuracy was not fair because the 660 images used were also part of the validation data during training, so they were not truly unseen. Also, only accuracy was reported, so it is unclear how many cancers were missed. Lastly, the model was not saved, so it cannot be checked today. This accuracy came from a different dataset and is not comparable with the current results [1].","lesion-lab, results and limits > Why this exists
+My 2023 internship project was a CNN that reached 82.6% accuracy on 660 images, sorting lesions into benign or malignant. Looking back, that number has problems:
+- The 660 images were also used as validation data during training, so they were not truly unseen.
+- Only accuracy was reported. Nobody could tell how many cancers it missed.
+- The model was not saved, so it cannot be checked today.
+This project rebuilds the same network, trains it on a public dataset and compares it with a modern one, with the evaluation fixed in writing before any result is seen. The old 82.6% comes from a different dataset, so it is **not** comparable with anything reported here.",
+33,"What does it mean when a melanoma is ulcerated, and is a stage IB melanoma ulcerated?","it has broken through the skin; no, stage IB is without ulceration","The passages do not explain what it means when a melanoma is ulcerated. Stage IB melanoma is described as a tumor more than 1 but not more than 2 millimeters thick, without ulceration [1].","Melanoma Treatment, patient version > Stages of Melanoma > The following stages are used for melanoma: > Stage I (also called stage 1) melanoma
+In stage I, cancer has formed. Stage I is divided into stages IA and IB.
+- Stage IA: The tumor is not more than 1 millimeter thick, with or without ulceration.
+- Stage IB: The tumor is more than 1 but not more than 2 millimeters thick, without ulceration.",
+34,What side effect did people taking DFMO have more often than people taking a placebo?,hearing loss,People taking DFMO had greater hearing loss than the placebo group. [1],"Skin Cancer Prevention, patient version > Skin Cancer Prevention > It is not known if the following lower the risk of nonmelanoma skin cancer: > Chemopreventive agents > Alpha-difluoromethylornithine (DFMO)
+A study of alpha-difluoromethylornithine (DFMO) in people with a history of nonmelanoma skin cancer showed that those who took DFMO had lower rates of basal cell carcinomas than those who took a placebo, but no difference in squamous cell carcinoma rates. However, those who took DFMO had greater hearing loss than the placebo group, leading to a higher rate of people discontinuing this drug.",
+35,What is the primary treatment for all stages of melanoma?,surgery,The primary treatment for all stages of melanoma is surgery to remove the tumor. This involves a wide local excision to remove the melanoma and some normal tissue around it. Skin grafting may be done to cover the wound caused by surgery. Sometimes lymph node mapping and sentinel lymph node biopsy are done to check if cancer has spread to the lymph nodes [1].,"Melanoma Treatment, patient version > Treatment Option Overview > The following types of treatment are used: > Surgery
+Surgery to remove the tumor is the primary treatment for all stages of melanoma. A wide local excision is used to remove the melanoma and some of the normal tissue around it. Skin grafting (taking skin from another part of the body to replace the skin that is removed) may be done to cover the wound caused by surgery.
+Sometimes, it is important to know whether cancer has spread to the lymph nodes. Lymph node mapping and sentinel lymph node biopsy are done to check for cancer in the sentinel lymph node, which is the first lymph node the cancer is likely to spread to from the primary tumor.
+If only a small amount of cancer cells are found during a sentinel lymph node biopsy, active surveillance with ultrasound may be recommended instead of more surgery.",
+36,"How thick is a stage IIC melanoma, and which drug may follow surgery for stage II melanoma?",more than 4 millimeters; pembrolizumab,"A stage IIC melanoma tumor is more than 4 millimeters thick with ulceration [1]. After surgery for stage II melanoma, immunotherapy with pembrolizumab may be given if there is a high risk that the cancer will come back [2].","Melanoma Treatment, patient version > Stages of Melanoma > The following stages are used for melanoma: > Stage II (also called stage 2) melanoma
+Stage II is divided into stages IIA, IIB, and IIC.
+- Stage IIA: The tumor is either:
+  - more than 1 but not more than 2 millimeters thick, with ulceration; or
+  - more than 2 but not more than 4 millimeters thick, without ulceration.
+- Stage IIB: The tumor is either:
+  - more than 2 but not more than 4 millimeters thick, with ulceration; or
+  - more than 4 millimeters thick, without ulceration.
+- Stage IIC: The tumor is more than 4 millimeters thick, with ulceration.
+
+Melanoma Treatment, patient version > Treatment of Stage II Melanoma
+Treatment of stage II melanoma may include:
+- surgery to remove the tumor and some of the normal tissue around it, with lymph node mapping and sentinel lymph node biopsy. If cancer is found in the sentinel lymph node, more lymph nodes may be removed.
+- surgery followed by immunotherapy with pembrolizumab if there is a high risk that the cancer will come back",
+37,How long did training take on Azure Machine Learning's four CPU cores?,45.2 minutes,Training on Azure Machine Learning's four CPU cores took 45.2 minutes for 90 epochs [1].,"lesion-lab, results and limits > Comparison test: training on Azure Machine Learning
+Is Azure Machine Learning worth paying for here, when Kaggle's GPU is free? The plan was to run one finished Kaggle job again on the same kind of GPU. **Azure refused the GPU** (`ResourceNotAvailableForOffer`: not offered for this type of account), so the planned backup ran instead: model A, fold 0, on four CPU cores.
+| | Kaggle | Azure Machine Learning |
+|---|---|---|
+| Machine | T4 GPU | 4 CPU cores (`Standard_F4s_v2`) |
+| Training time, 90 epochs | 9.3 minutes | 45.2 minutes |
+| Everything else | 7.6 minutes, once for all 45 trainings | 9.9 minutes for this one |
+| Price | free | about ₹16 before tax, from the list price |",
+38,"How long did Airflow take for the nine batches, and what was its peak memory use?","9.6 minutes; 1.8 GB, or 1,752 MB","Airflow took 9.6 minutes for the nine batches. Its peak memory use was 1.8 GB, including MySQL [1][3].","lesion-lab, results and limits > Simulated retraining: when may a new model replace the old one? > Does Airflow earn its place?
+**Two things to know.** When MySQL went away, two parts of Airflow stopped, and Docker restarted them; Airflow did not survive alone. And it is slower: 9.6 minutes against 45 seconds for the plain script, mostly because every step starts its own program. For nine batches the script would do. Airflow is kept for the retries and the history. This is one laptop with simulated batches, not a production system.
+
+lesion-lab, results and limits > Simulated retraining: when may a new model replace the old one? > Does Airflow earn its place?
+The steps first ran as a plain Python script. Airflow then ran the same nine batches and had to pass three tests that were fixed in the plan. It made the same nine decisions, with exactly the same numbers.
+| Test | Result |
+|---|---|
+| Training killed half way | Passed. Tried again 20 seconds later and finished, with no duplicate rows |
+| MySQL, which also holds Airflow's own state, stopped for a minute | Passed. The run finished without help |
+| History shows when, how often and why | Passed. All 38 entries, with the error for both failures |
+| Within 4 GB of memory | Passed. Peak 1.8 GB, MySQL included |",
+39,"What does stage IV melanoma mean, and what is palliative therapy for?",the cancer has spread to other parts of the body; to relieve symptoms and improve quality of life,"Stage IV melanoma means the cancer has spread to other parts of the body like the lung, liver, brain, or bones. This is also called metastatic melanoma because the cancer cells travel and form tumors in new places [1]. Palliative therapy is used to relieve symptoms and improve the quality of life for patients with advanced melanoma [2]. It can include chemotherapy, surgery to remove tumors, or radiation therapy to affected areas [2].","Melanoma Treatment, patient version > Stages of Melanoma > The following stages are used for melanoma: > Stage IV (also called stage 4) melanoma
+In stage IV, the cancer has spread to other parts of the body, such as the lung, liver, brain, spinal cord, bone, soft tissue (including muscle), digestive tract, and/or distant lymph nodes. Cancer may have spread to places in the skin far away from where it first started.
+Stage IV melanoma is also called metastatic melanoma. Metastatic cancer happens when cancer cells travel through the lymphatic system or blood and form tumors in other parts of the body. The metastatic tumor is the same type of cancer as the primary tumor. For example, if melanoma spreads to the lung, the cancer cells in the lung are actually melanoma cells. The disease is called metastatic melanoma, not lung cancer. Learn more in Metastatic Cancer: When Cancer Spreads.
+
+Melanoma Treatment, patient version > Treatment of Stage III Melanoma That Cannot Be Removed By Surgery, Stage IV Melanoma, and Recurrent Melanoma
+Treatment of stage III melanoma that cannot be removed by surgery, stage IV melanoma, and recurrent melanoma may include:
+- immunotherapy with atezolizumab, interleukin-2 (IL-2), ipilimumab, lifileucel, nivolumab, nivolumab and relatimab, pembrolizumab or given alone or in combination
+- targeted therapy with dabrafenib, trametinib, vemurafenib, cobimetinib, encorafenib, binimetinib, given alone or in combination
+- oncolytic virus therapy (talimogene laherparepvec and vusolimogene oderparepvec-wtpg) injected into the tumor
+- palliative therapy to relieve symptoms and improve the quality of life:
+  - chemotherapy
+  - surgery to remove lymph nodes or tumors in the lung, digestive tract, bone, or brain
+  - radiation therapy to the brain, spinal cord, or bone",
+40,"Within what distance of the main tumor are satellite tumors, and at which stage has melanoma spread to distant parts of the body?",within 2 centimeters; stage IV,"Satellite tumors are small groups of tumor cells that have spread within 2 centimeters of the primary tumor [1]. Melanoma has spread to distant parts of the body in Stage IV, also called metastatic melanoma [2].","Melanoma Treatment, patient version > Stages of Melanoma > The stage of melanoma depends on the thickness of the tumor, whether cancer has spread to lymph nodes or other parts of the body, and other factors.
+The stage of melanoma depends on:
+- Whether there are:
+  - Satellite tumors: Small groups of tumor cells that have spread within 2 centimeters of the primary tumor.
+  - Microsatellite tumors: Small groups of tumor cells that have spread to an area right beside or below the primary tumor.
+  - In-transit metastases: Tumors that have spread to lymph vessels in the skin more than 2 centimeters away from the primary tumor, but not to the lymph nodes.
+- Whether the cancer has spread to other parts of the body, such as the lung, liver, brain, soft tissue (including muscle), digestive tract, and/or distant lymph nodes.
+
+Melanoma Treatment, patient version > Stages of Melanoma > The following stages are used for melanoma: > Stage IV (also called stage 4) melanoma
+In stage IV, the cancer has spread to other parts of the body, such as the lung, liver, brain, spinal cord, bone, soft tissue (including muscle), digestive tract, and/or distant lymph nodes. Cancer may have spread to places in the skin far away from where it first started.
+Stage IV melanoma is also called metastatic melanoma. Metastatic cancer happens when cancer cells travel through the lymphatic system or blood and form tumors in other parts of the body. The metastatic tumor is the same type of cancer as the primary tumor. For example, if melanoma spreads to the lung, the cancer cells in the lung are actually melanoma cells. The disease is called metastatic melanoma, not lung cancer. Learn more in Metastatic Cancer: When Cancer Spreads.",
