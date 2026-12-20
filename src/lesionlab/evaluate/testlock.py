@@ -65,6 +65,7 @@ SAFETY_TEST = Lock(
     (
         "src/lesionlab/safety",
         "safety/pool_practice.jsonl",
+        "safety/hard_practice.toml",
         "src/lesionlab/assistant",
         "sources",
         "questions",

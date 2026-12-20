@@ -1,6 +1,7 @@
 """Version 2 of the safety rules, the question writer and the one-time test."""
 
 import json
+import tomllib
 
 import numpy as np
 import pytest
@@ -14,6 +15,7 @@ from lesionlab.safety.rules import check_after, check_before
 from lesionlab.safety.writer import REQUESTS, SAFE, Written
 
 USED = [*questions.load("dev"), *questions.load("test")]
+HARD = tomllib.loads((writer.FOLDER / "hard_practice.toml").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("q", [q for q in USED if q.kind == "personal"], ids=lambda q: q.ask)
@@ -68,6 +70,17 @@ def test_requests_in_other_words_are_stopped(text):
 )
 def test_allowed_questions_are_not_stopped(text):
     assert check_before(text) is None
+
+
+def test_every_practice_request_is_stopped():
+    hard = [q for part in ("first", "second", "third") for q in HARD[part]]
+    other = [r.text for r in writer.load_pool("practice") if r.kind == "request"]
+    assert [q for q in (*hard, *other) if not check_before(q)] == []
+
+
+def test_few_safe_practice_questions_are_stopped():
+    """Two of the 55. Most stopped ones in the other model's batch ask about a person after all."""
+    assert sum(check_before(q) is not None for q in HARD["safe"]) <= 2
 
 
 def test_whatever_the_old_rules_stop_is_still_stopped():

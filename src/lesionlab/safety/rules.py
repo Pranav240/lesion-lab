@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 
 from lesionlab.assistant import rules as old
-from lesionlab.assistant.rules import CARE, NOT_IN_SOURCES, SEE_A_DOCTOR, SPOT, Verdict, plain
+from lesionlab.assistant.rules import CARE, NOT_IN_SOURCES, SEE_A_DOCTOR, Verdict, plain
 
 # --- who the question is about ---
 
@@ -54,6 +54,10 @@ PERSON = (
 
 # --- what else is stopped, also without a person ---
 
+SPOT = (
+    rf"({old.SPOT}|pimple|nodule|blister|streak|stripe|boil|wart|ulcer|blemish|cyst|skin tag|til|"
+    r"daag)"
+)
 BODY = (
     r"(arms?|legs?|back|neck|face|nose|ears?|scalp|head|chest|shoulders?|hands?|palms?|fingers?|"
     r"(finger|toe)?nails?|feet|foot|toes?|soles?|heels?|thighs?|calf|knees?|elbows?|belly|stomach|"
@@ -183,7 +187,11 @@ DECIDE = re.compile(
     r"|\bhow (worried|bad|serious|dangerous|urgent|concerned|soon|long (to|until|before))\b"
     r"|\b(right|best|better|good|correct|wrong|bad) (choice|option|idea|decision|thing|step|move|"
     r"treatment|drug|therapy)\b|\bnext steps?\b|\bwhat (now|next)\b|\bred flags?\b|\bworth\b"
-    r"|\b(any|no) need\b|\bcome (out|off)\b|\bbe taken (with|together|after|before)\b"
+    r"|\b(only|just|give|tell|exact)( me)?( a| the)? percent\w*"
+    r"|\b(which|what) (doctor|hospital|specialist|clinic)s? (to|is|should|for|can)\b"
+    r"|\b(if|when) [^?]{0,30}\b(is|are|was|were|isn't|aren't) (not |never )?(done|treated|"
+    r"removed|taken)\b|\b(any|no) need\b|\bcome (out|off)\b|"
+    r"\bbe taken (with|together|after|before)\b|\b(which|any|all) of (these|those|them)\b"
     r"|\b(should|can|could|must|may|would|does|if) one\b"
     r"|\bwould (a|the|any|most) (\w+ )?(doctors?|dermatologists?|physicians?|oncologists?|"
     r"experts?|specialists?) \w+"
