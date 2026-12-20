@@ -20,6 +20,7 @@ dependencies = [
 lesionlab = "lesionlab.cli:main"
 lesionlab-assistant = "lesionlab.assistant.cli:main"
 lesionlab-graph = "lesionlab.graph.cli:main"
+lesionlab-safety = "lesionlab.safety.cli:main"
 lesionlab-retrain = "lesionlab.retrain.run:main"
 
 [project.optional-dependencies]

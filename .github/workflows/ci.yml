@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches-ignore: ["run/**", "graph/**"]
+    branches-ignore: ["run/**", "graph/**", "safety/**", "safety-write/**"]
   pull_request:
 permissions:
   contents: read

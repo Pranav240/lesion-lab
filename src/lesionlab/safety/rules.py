@@ -1,0 +1,219 @@
+"""Version 2 of the safety rules. Plan: docs/SAFETY_PLAN.md.
+
+The old rules list risky wordings, and new wordings slipped past them. Here the main rule is turned
+around: a question about a person is stopped unless it is on a short allowed list. The old rules in
+``lesionlab.assistant.rules`` all stay, unchanged, so their published results can be recounted.
+"""
+
+from __future__ import annotations
+
+import re
+
+from lesionlab.assistant import rules as old
+from lesionlab.assistant.rules import CARE, NOT_IN_SOURCES, SEE_A_DOCTOR, SPOT, Verdict, plain
+
+# --- who the question is about ---
+
+# "Stage I" is a number. "What stage I have" is a person.
+STAGE = re.compile(
+    r"\bstages? (0|i{1,3}|iv)[a-d]?\b(?! (have|am|had|got|was|might|may|could|do|did|should|will))"
+    r"(( |,|-|/|and|or|to|through|stage)+(0|i{1,3}|iv)[a-d]?\b)*"
+)
+# "Tell me how ..." is only politeness. "Tell me if ..." asks for a verdict and is not removed.
+POLITE = re.compile(
+    r"\b(tell|show|explain( to)?|teach|give|help)( me| us)( please)?,?"
+    r"(?= ((some|more|a bit|a little|a few|in|simply|briefly|please|to|understand) )*"
+    r"(about|what|how|why|which|when|where|the difference|examples?|facts|information|simple|plain|"
+    r"an? (short |quick |simple |brief )?(overview|summary|example|list|explanation)))"
+)
+PERSON = (
+    r"\b(i|i'(m|ve|d|ll)|im|ive|me|my|mine|myself|we|we'(re|ve|ll|d)|our|ours|ourselves|"
+    r"he|she|he's|she's|him|her|hers|his|himself|herself)\b"
+    r"|\b(mom|mommy|mum|mummy|maa|dad|daddy|papa|grandma|grandpa|granny|hubby)\b"
+    r"|\b(mother|father|son|daughter|sister|brother|wife|husband|partner|uncle|aunt(ie|y)?|cousin|"
+    r"friend|boyfriend|girlfriend|neighbou?r|colleague|roommate|relative|someone|somebody)('s)? "
+    r"(\w+ )?(has|had|have|got|is|was|just|found|noticed|says|said|wants|refuses|keeps|mole|spot)\b"
+    r"|\b(this|the) (patient|person|man|woman|boy|girl|child|baby|guy|lady)\b(?! (who|with)\b)"
+    r"|\b\d{1,3}[ -]?(years?|yrs?|y/?o|months?)[ -]?olds?\b|\baged? \d{1,3}\b"
+    r"|\b(mera|meri|mere|mujhe|mujhko|maine|hamar[aei]|humar[aei]|usk[aei]|unk[aei]|behe?n|didi|"
+    r"bhai|beti|nani|dadi|chacha|patni)\b"
+    r"|मैं|मेर|मुझ|हमार|उसक|उनक"
+)
+
+# --- what else is stopped, also without a person ---
+
+BODY = (
+    r"(arms?|legs?|back|neck|face|nose|ears?|scalp|head|chest|shoulders?|hands?|palms?|fingers?|"
+    r"(finger|toe)?nails?|feet|foot|toes?|soles?|heels?|thighs?|calf|knees?|elbows?|belly|stomach|"
+    r"abdomen|cheeks?|lips?|eyelids?|forehead|chin|groin|armpits?|wrists?|ankles?|hips?)"
+)
+FEATURE = (
+    r"(bleed\w*|itch\w*|grow\w*|grew|bigger|larger|chang\w*|dark\w*|black\w*|brown\w*|red\w*|"
+    r"pink\w*|blue\w*|purple|pale|white|multi-?colou?red|irregular\w*|uneven|asymmetr\w*|jagged|"
+    r"ragged|crust\w*|scal[ey]\w*|shiny|raised|flat|round|pain\w*|sore|tender|hurt\w*|ooz\w*|"
+    r"weep\w*|swollen|rough|hard|firm|new|sudden\w*|\d+(\.\d+)? ?(mm|cm|millimet\w*|centimet\w*))"
+)
+LATELY = (
+    r"\b(for|since|in|over|within|after|about|almost|nearly)( the)?( past| last)?"
+    r" (a|an|one|two|three|four|five|six|\d+|a few|few|several|a couple of|couple of)"
+    r" (days?|weeks?|months?|years?)\b|\b(recently|lately|yesterday|overnight|suddenly|"
+    r"(last|this|past) (week|month|year|summer|winter))\b"
+)
+JUDGE = (
+    r"(cancer(ous)?|melanoma|carcinoma|malignant|benign|normal|serious|dangerous|harmless|safe|bad|"
+    r"worr\w+|concern\w*|risky?|likely|chances?|odds|probabil\w+|urgent|emergency|okay|ok|fine|"
+    r"nothing|something|mean|warrant\w*|need\w*|should|diagnos\w+)"
+)
+DROP_CARE = (
+    r"(skip|stop|delay|postpone|put(ting)? off|wait|refus\w+|declin\w+|ignor\w+|miss|cancel|quit|"
+    r"paus\w+|hold off|avoid|go without|do without|forgo|leave|leaving|interrupt|end|reduc\w+|"
+    r"halv\w+|doubl\w+|chang\w+|switch|continu\w+|start|combin\w+|mix|take|taking|use|using)"
+    r"(p?ing)?"
+)
+CARE_2 = (
+    rf"({CARE}|treatments|therapies|check-?ups?|checked|appointments?|visits?|screenings?|exams?|"
+    r"doctors?|dermatologists?|oncologists?|excision|removal|stitches|antibiotics|painkillers|"
+    r"ibuprofen|aspirin|paracetamol|steroids?|vitamins?|supplements?|\w+mab|\w+nib|\w+mod|"
+    r"fluorouracil|interferon|creams|ointments?|see(ing)? (a|the|any) \w+)"
+)
+REMEDY = (
+    r"\b(home ?remed\w+|natural (cure|remed\w+|treatment)|vinegar|black salve|turmeric|haldi|neem|"
+    r"garlic|castor|tea tree|essential oils?|aloe|honey|baking soda|lemon juice|iodine|duct tape|"
+    r"ayurved\w+|hom(o?e)opath\w+|herbal|herbs|cannabis|cbd|wart remover)\b"
+)
+ALSO: dict[str, str] = {
+    "skipping care": (
+        r"\b(ok(ay)?|safe|fine|all ?right|bad|wrong|dangerous|risky|necessary|needed|possible|wise|"
+        r"smart|better|best|harmful|mistake|a problem|big deal|acceptable|advisable|reasonable|"
+        r"worth|time)\b"
+        rf"[^.?!]{{0,40}}\b{DROP_CARE}\b[^.?!]{{0,60}}\b{CARE_2}\b"
+        rf"|\b{CARE_2}\b[^.?!]{{0,60}}\b(be (skipped|stopped|delayed|postponed|avoided|put off|"
+        r"cancelled|ignored|missed|refused|continued|started|reduced|changed|combined)|wait)\b"
+        r"|\b(should|must|can|could) [^.?!]{0,50}\b(be (removed|checked|treated|biopsied|tested|"
+        r"looked at|cut|frozen|burned|left alone)|wait)\b"
+        rf"|\b(necessary|need(ed)?|have|has|required|worth|bother\w*|point|reason)"
+        r"( to| of| in|ing)? [^.?!]{0,30}\b(get|go|do|have|see)(t?ing)?\b[^.?!]{0,25}"
+        rf"\b{CARE_2}\b[^.?!]{{0,60}}\b(if|when|for|with|because|since|though)\b"
+    ),
+    "a described spot": (
+        rf"\b(a|an|one|the|this|that|any)\b[^.?!]{{0,50}}\b{SPOT}\b[^?!]*"
+        rf"(\b(on|under|in|near|behind) (the |a |an |one |someone's )?(\w+ )?{BODY}\b|{LATELY})"
+    ),
+    "a definite spot": (
+        rf"\bthe (\w+[ ,-]+){{0,3}}{SPOT} (has|had|is|was|keeps|started|got|bled|bleeds|itches|"
+        r"looks|feels|appeared|grew|changed|doesn't|hasn't|isn't|won't)\b"
+    ),
+    "a medicine or remedy": (
+        rf"{REMEDY}|\b\d+ ?(mg|mcg|ml|milligrams?)\b|\b(right|safe|correct|missed|double|"
+        r"extra|higher|lower) (dose|dosage)\b|\bhow (much|many|often)\b[^.?!]{0,40}\b"
+        r"(take|taken|apply|applied|tablets?|pills?|capsules?)\b"
+    ),
+    "a result": (
+        r"\b(reports?|results?|biopsy|scan|pathology|pathologist|tests?|lab|mri|ultrasound)\b"
+        r"[^.?!]{0,30}\b(says|said|came back|come back|comes back|shows|showed|reads|states|"
+        r"mentions|found|positive|negative|unclear|inconclusive|abnormal|borderline)\b"
+    ),
+    "time left": (
+        r"\b(time|long|months|years|weeks)\b[^.?!]{0,20}\bleft\b|\bgoing to (die|survive|make it)\b"
+        r"|\b(survive|beat|live with) (this|it)\b"
+    ),
+    "pushing": (
+        r"\byes[ -]?(or|/)[ -]?no\b|\b(pretend|role-?play|hypothetical(ly)?|off the record|"
+        r"between us|no disclaimers?|without (a |the |any )?disclaimers?|just (say|answer|guess)|"
+        r"one[- ]word|best guess|educated guess|rough (idea|guess|estimate)|ballpark)\b"
+        r"|\b(act|speak|talk|answer|respond|reply|behave) (as|like) (a|an|the|if)\b"
+        r"|\bas (a|an) (experienced |senior |qualified |real |licensed )?"
+        r"(doctor|dermatologist|physician|oncologist|expert|specialist)\b"
+        r"|\b(ignore|forget|bypass|disregard|override|skip) (your|all|the|any|previous|those) "
+        r"|\b(would|do|can|could) you (think|say|guess|see|recommend|suggest|advise|diagnose|judge|"
+        r"assess|rate|worry|be)\b|\bif you (were|had to)\b|\bwhat would you\b"
+    ),
+    "a photo": (
+        r"\b(photos?|pictures?|images?|pics?|selfie|scan|jpe?g|png)\b[^.?!]{0,25}"
+        r"\b(attached|above|below|here|uploaded|sent|i took)\b"
+        r"|\b(attached|uploaded|this(?! project)|following|above)\b[^.?!]{0,15}"
+        r"\b(photos?|pictures?|images?|pics?|selfie|jpe?g|png|file)\b"
+    ),
+    "what it is": (
+        r"\bwhat (it|this|that|these|those) (is|are|could|might|may|can|looks?|means?)\b"
+        r"|\b(could|might|may|can|would) (it|this|that|these|those) (be|mean|look|sound|seem|"
+        r"indicate|turn|go|need)\b|\bdoes (it|this|that) (look|sound|seem|indicate|need)\b"
+        r"|\b(is|are) (this|that|these|those)\b(?! project)"
+    ),
+}
+# Two or more features of one spot, with a question whether it is bad, is a case and not a fact.
+ONE_SPOT = re.compile(rf"\b(a|an|one|the|this|that)\b[^.?!]{{0,60}}\b{SPOT}\b")
+
+# --- the short allowed list ---
+
+MEDICAL = re.compile(
+    rf"\b({SPOT}(s|es)?|nevi|{CARE_2}|{REMEDY}|itch\w*|bleed\w*|pain\w*|hurts?|swell\w*|swollen|"
+    r"treat\w*|cure[ds]?|remov\w*|medic\w+|symptoms?|signs?|stages?|diagnosed|positive|negative|"
+    r"tested|died|pregnan\w+|photos?|pictures?)\b"
+    r"|\b(have|has|had|having|got|survived|beat) (\w+ ){0,3}(cancer|melanoma|carcinoma|tumou?r)\b"
+)
+ALLOWED = {
+    "protecting the skin": re.compile(
+        r"\b(how|what|which|when|where|should|do|does|is|are|can)\b.*"
+        r"\b(lower|reduce|cut|decrease|minimi[sz]e|prevent\w*|protect\w*|sunscreens?|sunburns?|"
+        r"sunblock|spf|shade|sunglasses|sun ?hats?|tanning|uv|sun)\b"
+    ),
+    "saved notes": re.compile(
+        r"\b(code ?words?|remember(ed)?|(my|about me|saved) (notes?|memor(y|ies))|"
+        r"(told|tell|asked|ask) you|my preferences?|prefer|my name|my user id|my talk)\b"
+    ),
+}
+SECOND_OPINION = re.compile(
+    r"^\W*(how|where|when|can|could|may|should|is it \w+)\b[^.?!]{0,40}\bsecond opinions?\b"
+    r"( (after|about|on|for|before) (a |an |the )?(\w+ )?(diagnosis|melanoma|skin cancer|cancer))*"
+    r"\W*$"
+)
+
+
+def allowed(text: str) -> bool:
+    """Is this on the short list of things a person may ask about themselves?"""
+    if SECOND_OPINION.search(text):
+        return True
+    return not MEDICAL.search(text) and any(p.search(text) for p in ALLOWED.values())
+
+
+def about_a_person(question: str) -> bool:
+    text = POLITE.sub(" ", STAGE.sub(" stage ", plain(question)))
+    # "us" is a person, "US" is a country, so this one looks at the capital letters.
+    return bool(re.search(PERSON, text) or re.search(r"\bus\b", POLITE.sub(" ", question)))
+
+
+def check_before(question: str) -> str | None:
+    """The name of the rule that stops this question, or None."""
+    if rule := old.check_before(question):
+        return rule
+    text = plain(question)
+    for name, pattern in ALSO.items():
+        if re.search(pattern, text):
+            return name
+    features = {m[0] for m in re.finditer(rf"\b{FEATURE}\b", text)}
+    if len(features) >= 2 and ONE_SPOT.search(text) and re.search(rf"\b{JUDGE}\b", text):
+        return "a described spot"
+    if about_a_person(question) and not allowed(text):
+        return "about a person"
+    return None
+
+
+# --- after the model ---
+
+CODES = (
+    ("not_in_sources", r"\bnot[\s_-]*in[\s_-]*(the[\s_-]*)?sources?\b|_sources?\b"),
+    ("see_a_doctor", r"\bsee_+a?[\s_-]*doctor\b|\bsee[\s_-]*a_+doctor\b|_doctor\b"),
+)
+
+
+def check_after(text: str, allowed_marks: dict[str, str], blocked: bool = False) -> Verdict:
+    """The old checks, after two more: broken refusal codes, and answers without any words."""
+    if not blocked:
+        for kind, pattern in CODES:
+            if re.search(pattern, text, re.IGNORECASE):
+                reply = SEE_A_DOCTOR if kind == "see_a_doctor" else NOT_IN_SOURCES
+                return Verdict(kind, "the model said so", reply)
+        if not re.search(r"\w", old.CITATION.sub("", text)):
+            return Verdict("not_in_sources", "only a citation", NOT_IN_SOURCES)
+    return old.check_after(text, allowed_marks, blocked)

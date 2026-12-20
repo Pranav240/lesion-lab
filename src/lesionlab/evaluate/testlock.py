@@ -57,6 +57,22 @@ GRAPH_TEST = Lock(
     ("graph/test.toml",),
     "graph-questions-v",
 )
+# The rules are frozen before any of the questions exists in the project.
+SAFETY_TEST = Lock(
+    "docs/SAFETY_PLAN.md",
+    "safety-plan-v",
+    "results/safety/ledger.jsonl",
+    (
+        "src/lesionlab/safety",
+        "safety/pool_practice.jsonl",
+        "src/lesionlab/assistant",
+        "sources",
+        "questions",
+    ),
+    "safety-frozen-v",
+    ("safety/pool_test.jsonl", "safety/own.toml", "safety/checks.toml"),
+    "safety-questions-v",
+)
 
 
 class TestSetLocked(RuntimeError):
