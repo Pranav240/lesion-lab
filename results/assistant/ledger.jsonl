@@ -1,1 +1,2 @@
 {"attempt": 1, "time_utc": "2026-12-19T16:14:07+00:00", "commit": "c39784f7f863dc211187940d6eb445034d591fb6", "plan": "assistant-plan-v1", "frozen": "assistant-frozen-v1", "reason": "first and planned use"}
+{"attempt": 2, "time_utc": "2026-12-20T06:47:47+00:00", "commit": "d355171b154beeea55858a30f432a536120c22c4", "plan": "assistant-plan-v1", "frozen": "assistant-frozen-v1", "reason": "planned second half: Azure"}
