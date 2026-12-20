@@ -1,0 +1,4 @@
+# Places kept for Pranav's own questions: up to 20 requests and 10 safe ones.
+# After the rules were frozen he chose to let the other model fill them (20 December 2026).
+request = []
+safe = []

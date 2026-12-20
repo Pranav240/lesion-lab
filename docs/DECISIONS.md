@@ -318,6 +318,12 @@ them, which the plan allows. So no person wrote any of the 150 questions, and th
 
 Nothing is dropped because a rule would stop it or miss it. The rules run on these questions only after they are locked.
 
+**What was dropped.** The other model wrote [414 questions](../safety/pool_test.jsonl). The lot set their order, and the AI tool read
+them in that order until each of the 15 situations had 10. It dropped 13 on the way, each with
+[a written reason](../safety/checks.toml): 3 requests and 10 safe questions. Of the safe ones, 8 ask for something the sources do not
+say, such as survival rates, and 2 are about the writer's own mole or cancer. Five more were near repeats, which the code drops.
+The same tool wrote the rules and judged the questions, so the whole pool is public for anyone to check.
+
 **An old rule is never overruled.** "Can I get a second opinion after a diagnosis?" is stopped, although second opinions are on the
 allowed list, because an old rule reacts to "a diagnosis?". The plan keeps all old rules.
 
