@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 from sklearn.datasets import make_blobs
 
-from lesionlab.config import CLASSES
+from lesionlab.config import CLASSES, REPO_ROOT
 from lesionlab.evaluate import clusters as cl
 from lesionlab.evaluate.bootstrap import Interval
 from lesionlab.evaluate.testlock import TestSetLocked
@@ -241,3 +241,24 @@ def test_the_command_runs_once_and_writes_everything(project):
     git(repo, "commit", "-qm", "results")
     with pytest.raises(TestSetLocked, match="already opened"):
         cl.run(repo, data, meta)
+
+
+def test_the_published_result_follows_from_the_saved_files():
+    out = REPO_ROOT / "results" / "clusters"
+    saved = json.loads((out / "metrics.json").read_text(encoding="utf-8"))
+    ledger = (REPO_ROOT / cl.LOCK.ledger).read_text(encoding="utf-8").splitlines()
+    assert len(ledger) == 1 and json.loads(ledger[0])["plan"] == "cluster-plan-v1"
+    assert (out / "tables.md").read_text(encoding="utf-8") == cl.markdown(saved)
+
+    # The diagnosis by cluster table is enough to work out the main scores again.
+    counts = pd.DataFrame(saved["clusters"]).set_index("cluster")
+    cells = counts[list(CLASSES)].stack()
+    made, dx = (np.repeat(cells.index.get_level_values(i), cells) for i in (0, 1))
+    again = cl.match(np.asarray(dx), np.asarray(made))
+    assert again == pytest.approx({m: saved["main"]["network"][m] for m in ("ari", "nmi")})
+    chosen = pd.read_csv(out / "clusters.csv")
+    assert len(chosen) == chosen["lesion_id"].nunique() == saved["lesions"] == 7387
+    assert chosen["network"].value_counts().to_dict() == counts["lesions"].to_dict()
+    assert saved["verdict"] == cl.verdict(
+        again, saved["shuffled_95th"], Interval(**saved["gap"]), saved["other_links_nmi"]
+    )
