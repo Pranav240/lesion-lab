@@ -98,3 +98,61 @@ Kaggle's scikit-learn was older than 1.8. Its version was not recorded, but rebu
 1.6 and 1.7 gives the same photos in all five folds, and 1.8 and 1.10 give different ones. A fixed seed is
 not enough when a library can change what the seed means. `splits/inner_validation.csv` was made from the
 photos the published runs saved. Rebuilding the cross-validation report afterwards gave identical files.
+
+## MySQL store
+
+**What it is for.** One place for lesions, images, predictions, cutoffs and a log of every change, so
+later parts (retraining, the assistant) read the same facts. Files would do for a single report. They
+would not stop two programs from writing at once or a bad row from getting in.
+
+**The rules live in the database.** A photo must belong to a known lesion, a lesion to one fold, and a
+risk must lie between 0 and 1. A load either finishes completely or leaves nothing behind.
+
+**Two accounts.** The owner creates tables. The app account can only read and add rows.
+
+**The audit log cannot be edited.** Changing or deleting an entry is refused, even for the owner. The
+owner could still drop the whole table, so this protects against mistakes and not against an attacker
+who has the owner's password.
+
+**Cutoffs are stored, not decisions.** Found and missed are worked out in SQL from each risk and its
+fold's cutoff, so the count is a real second check of the Python report.
+
+**Limits.** This is one small server on a laptop with about 7,400 lesions. It shows sound design, not
+experience with large databases.
+
+## Simulated retraining
+
+**The rule was not changed after it failed.** Shuffled labels got past the gate. The obvious repairs are to
+set a batch aside whenever its model is not better, or to compare each batch's labels with what the current
+model predicts. Either one would now be fitted to the failure it is meant to catch, so it needs a new plan
+version and a new spoiled batch before it can be claimed to work.
+
+**Why the gate missed it.** The bad batch was 571 of 3,857 training lesions. Its 172 wrong labels were
+diluted by thousands of good ones, and the gate has only 122 melanomas, so the harm (+0.003) was smaller
+than the uncertainty around it.
+
+**Retries are safe by design.** Every step first looks up whether its work is already done. The database
+allows one decision per batch and each lesion once, and it refuses any gate or final-check lesion in the
+training data, whatever the code does.
+
+**A person can overrule the rule** with `lesionlab-retrain champion`. That is logged, and a retry does not
+undo it.
+
+## Airflow
+
+**Kept, by the rule in the plan.** All three tests passed on the first run. Seven things are worth knowing:
+
+1. **Safe retries come from the steps, not from Airflow.** Airflow only runs a step again. That this does no
+   harm is the work of the steps and the database rules.
+2. **The outage was not survived by Airflow alone.** The scheduler and the DAG processor stopped when MySQL
+   went away. Docker's restart setting brought each of them back once.
+3. **The memory counter broke during the outage**, because Docker reports a stopped container as `0B`. It had
+   recorded a peak of 1,752 MB by then. A second measurement of the rest of the run
+   (`results/airflow/memory_after_outage.csv`) peaked at 1,284 MB. The counter is fixed now; the recorded
+   result is from the run as it was.
+4. **Steps run in their own Python environment** inside the image, with the locked versions and without
+   PyTorch, so Airflow's packages and ours cannot clash.
+5. **One MySQL server holds everything**: our tables, MLflow's and Airflow's, in separate databases.
+6. **No triggerer.** Airflow's status page shows that part as missing. Nothing here uses it.
+7. **MySQL's binary log is off** in `compose.yaml`. With it on, MLflow's setup fails from a normal account
+   (error 1419). GitHub's checks found this; they keep the log on and allow the trigger with a setting.

@@ -1,0 +1,83 @@
+# Local services. Passwords come from .env, which `uv run lesionlab db-env` writes and git ignores.
+name: lesionlab
+
+# Airflow is optional: `docker compose --profile airflow up -d`. Together with MySQL it is held to 4 GB.
+x-airflow: &airflow
+  image: lesionlab-airflow
+  build: {context: ., dockerfile: airflow/Dockerfile}
+  profiles: [airflow]
+  restart: on-failure # MySQL may go away for a while; a part that stops because of it comes back
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__PARALLELISM: 2
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-api:8080/execution/
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: mysql+mysqldb://lesionlab_app:${LESIONLAB_DB_APP_PASSWORD:-}@mysql/airflow
+    AIRFLOW__API__SECRET_KEY: ${LESIONLAB_AIRFLOW_SECRET:-}
+    AIRFLOW__API__WORKERS: 1
+    AIRFLOW__API_AUTH__JWT_SECRET: ${LESIONLAB_AIRFLOW_SECRET:-}
+    LESIONLAB_DATA: /data
+    LESIONLAB_DB_HOST: mysql
+    LESIONLAB_DB_PORT: 3306
+    LESIONLAB_DB_NAME: lesionlab_airflow # its own tables, so the plain-Python run stays untouched
+    LESIONLAB_DB_APP_PASSWORD: ${LESIONLAB_DB_APP_PASSWORD:-}
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags:ro
+    - ../data/cache:/data/cache:ro
+    - ../data/mlflow:/data/mlflow
+    - airflow-logs:/opt/airflow/logs
+  depends_on:
+    airflow-init: {condition: service_completed_successfully}
+
+services:
+  mysql:
+    image: mysql:8.4
+    command:
+      - --innodb-buffer-pool-size=128M
+      - --performance-schema=OFF
+      - --skip-log-bin # with it on, MLflow may not create its trigger from a normal account
+      - --mysqlx=OFF
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LESIONLAB_DB_ROOT_PASSWORD:?run "uv run lesionlab db-env" first}
+      MYSQL_DATABASE: lesionlab
+    ports:
+      - "127.0.0.1:3307:3306" # this laptop only; 3306 is left free for other MySQL servers
+    volumes:
+      - mysql:/var/lib/mysql
+    mem_limit: 700m
+    healthcheck:
+      # Over the network, because the server answers on its socket before it is fully set up.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  airflow-init:
+    <<: *airflow
+    command: db migrate
+    restart: "no"
+    mem_limit: 900m
+    depends_on:
+      mysql: {condition: service_healthy}
+
+  airflow-api:
+    <<: *airflow
+    command: api-server
+    ports:
+      - "127.0.0.1:8085:8080"
+    mem_limit: 1000m
+
+  airflow-scheduler:
+    <<: *airflow
+    command: scheduler
+    mem_limit: 1700m # the training step runs in here
+
+  airflow-dag-processor:
+    <<: *airflow
+    command: dag-processor
+    mem_limit: 600m
+
+volumes:
+  mysql:
+  airflow-logs:

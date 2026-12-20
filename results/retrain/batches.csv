@@ -1,0 +1,10 @@
+batch,lesions,melanomas,decision,reason,new_version,champion_after,old_log_loss,new_log_loss,difference,low,high,old_recall,new_recall
+start,1000,76,first,there was no model before,1,1,,,,,,,
+batch-1,572,51,promoted,clearly better on the gate,2,2,0.218296,0.208097,-0.010198,-0.017200,-0.003413,0.516393,0.557377
+batch-2,572,40,kept,no clear difference on the gate,3,2,0.208097,0.203876,-0.004221,-0.009044,0.000481,0.557377,0.614754
+spoiled-repeats,571,40,refused,50 lesions are already stored,,,,,,,,,
+batch-3,571,38,promoted,clearly better on the gate,4,4,0.208097,0.198911,-0.009186,-0.015244,-0.003197,0.557377,0.647541
+batch-4,571,52,kept,no clear difference on the gate,5,4,0.198911,0.198655,-0.000255,-0.003666,0.002931,0.647541,0.631148
+spoiled-labels,571,51,kept,no clear difference on the gate,6,4,0.198911,0.201575,0.002664,-0.001963,0.007148,0.647541,0.622951
+batch-5,571,51,refused,571 lesions are already stored,,,,,,,,,
+batch-6,571,59,kept,no clear difference on the gate,7,4,0.198911,0.199341,0.000431,-0.004782,0.005546,0.647541,0.614754

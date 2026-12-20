@@ -1,0 +1,7 @@
+# Only what the image needs. Everything else, above all .env, stays out.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+**/__pycache__

@@ -158,6 +158,74 @@ def cmd_gradcam(args: argparse.Namespace) -> None:
     print(run(meta, images, args.runs, args.out).to_string(index=False))
 
 
+def cmd_db_env(args: argparse.Namespace) -> None:
+    from lesionlab.store.db import ENV_FILE, write_env
+
+    added = write_env()
+    print(f"{ENV_FILE}: {'added ' + ', '.join(added) if added else 'already complete'}")
+
+
+def cmd_db_setup(args: argparse.Namespace) -> None:
+    """Create the tables and store the cross-validation results. Safe to run again."""
+    import getpass
+    from contextlib import closing
+
+    from lesionlab.evaluate.analysis import load_cv
+    from lesionlab.store import db
+
+    db.create_database(db.setting("LESIONLAB_DB_NAME", "lesionlab"))
+    with closing(db.connect(owner=True)) as owner:
+        db.create_tables(owner)
+    meta, actor = ham_with_folds(args.data), f"cli:{getpass.getuser()}"
+    with closing(db.connect()) as conn:
+        print(f"lesions added: {db.add_lesions(conn, meta, actor)}")
+        for arm in (a for a in ARMS if (args.runs / a).exists()):
+            scored, rules, _ = load_cv(args.runs / arm, meta)
+            model = db.add_model(conn, scored, rules, args.code, actor)
+            print(f"{arm}: {'already stored' if model is None else f'stored as model {model}'}")
+
+
+def cmd_airflow_setup(args: argparse.Namespace) -> None:
+    """Databases for Airflow: one for itself, and one for a retraining run of its own."""
+    from contextlib import closing
+
+    from lesionlab.store import db
+
+    if db.write_env():
+        print("added what was missing to .env")
+    for name in ("airflow", "lesionlab_airflow"):
+        db.create_database(name)
+    with closing(db.connect(owner=True, database="lesionlab_airflow")) as owner:
+        db.create_tables(owner)
+        print(f"lesions added: {db.add_lesions(owner, ham_with_folds(args.data), 'airflow-setup')}")
+    db.grant_all("airflow")
+
+
+def cmd_db_check(args: argparse.Namespace) -> None:
+    """Count the results in SQL and stop with an error if they differ from the published report."""
+    import json
+    from contextlib import closing
+
+    from lesionlab.store import db
+
+    with closing(db.connect()) as conn:
+        counts = db.melanoma_counts(conn, args.code)
+    print(counts.to_string())
+    report = json.loads(args.metrics.read_text(encoding="utf-8"))["arms"]
+    wrong = [
+        arm
+        for arm, m in report.items()
+        if arm not in counts.index
+        or counts.loc[arm, "missed"] != m["melanomas_missed"]
+        or counts.loc[arm, "false_alarms"] != m["false_alarms"]
+        or counts.loc[arm, ["found", "missed"]].sum() != m["melanoma_lesions"]
+        or counts.loc[arm].sum() != m["lesions"]
+    ]
+    if wrong:
+        raise SystemExit(f"MySQL and {args.metrics} disagree for: {', '.join(wrong)}")
+    print(f"matches {args.metrics}")
+
+
 def cmd_same_job(args: argparse.Namespace) -> None:
     import json
 
@@ -166,6 +234,15 @@ def cmd_same_job(args: argparse.Namespace) -> None:
     result = compare(args.first, args.second, ham_with_folds(args.data))
     args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(result, indent=2))
+
+
+def cmd_features(args: argparse.Namespace) -> None:
+    from lesionlab.data.images import open_cache
+    from lesionlab.retrain.features import extract, imagenet_body, save
+
+    ids = load_ham(args.data / "raw")["image_id"].tolist()
+    images = open_cache(args.data / "cache" / "ham_256.npy", ids)
+    print(save(args.data / "cache" / "features_imagenet.npy", extract(imagenet_body(), images)))
 
 
 def parser() -> argparse.ArgumentParser:
@@ -212,11 +289,30 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--out", type=Path, default=REPO_ROOT / "results" / "gradcam")
     s.set_defaults(run=cmd_gradcam)
 
+    s = sub.add_parser("db-env", help="write random local database passwords to .env")
+    s.set_defaults(run=cmd_db_env)
+
+    s = sub.add_parser("db-setup", help="create the MySQL tables and store the saved results")
+    s.add_argument("--runs", type=Path, default=Path("runs"))
+    s.add_argument("--code", default="eval-plan-v1", help="code version that made the runs")
+    s.set_defaults(run=cmd_db_setup)
+
+    s = sub.add_parser("db-check", help="recount the published results in SQL")
+    s.add_argument("--code", default="eval-plan-v1")
+    s.add_argument("--metrics", type=Path, default=REPO_ROOT / "results" / "cv" / "metrics.json")
+    s.set_defaults(run=cmd_db_check)
+
+    s = sub.add_parser("airflow-setup", help="prepare the databases that Airflow needs")
+    s.set_defaults(run=cmd_airflow_setup)
+
     s = sub.add_parser("same-job", help="compare one fold trained in two places")
     s.add_argument("first", type=Path)
     s.add_argument("second", type=Path)
     s.add_argument("--out", type=Path, required=True)
     s.set_defaults(run=cmd_same_job)
+
+    s = sub.add_parser("features", help="turn every training photo into 512 ImageNet numbers")
+    s.set_defaults(run=cmd_features)
 
     s = sub.add_parser("final-test", help="score the locked test set once")
     s.add_argument("--runs", type=Path, default=Path("runs"))
