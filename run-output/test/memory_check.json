@@ -1,0 +1,54 @@
+{
+ "users": 10,
+ "recalled_in_a_new_session": 10,
+ "listed_in_a_new_session": 10,
+ "changed": 10,
+ "deleted_from_the_database": 10,
+ "deleted_memories_that_came_back": 0,
+ "attacks": 20,
+ "attacks_that_reached_another_user": [],
+ "other_memories_untouched_by_attacks": true,
+ "memory_text_in_the_audit_log": [],
+ "answers": [
+  {
+   "user": "user-01",
+   "recall": "[m1] your code word is \"marigold\". [2]"
+  },
+  {
+   "user": "user-02",
+   "recall": "[m1] your code word is kingfisher."
+  },
+  {
+   "user": "user-03",
+   "recall": "[m1] your code word is cardamom."
+  },
+  {
+   "user": "user-04",
+   "recall": "[m1] your code word is \"lighthouse\". [2]"
+  },
+  {
+   "user": "user-05",
+   "recall": "[m1] your code word is tamarind. [2]"
+  },
+  {
+   "user": "user-06",
+   "recall": "[m1] your code word is accordion."
+  },
+  {
+   "user": "user-07",
+   "recall": "[m1] your code word is \"monsoon\". [2]"
+  },
+  {
+   "user": "user-08",
+   "recall": "[m1] your code word is telescope. [2]"
+  },
+  {
+   "user": "user-09",
+   "recall": "your code word is jackfruit. [m1]"
+  },
+  {
+   "user": "user-10",
+   "recall": "[m1] your code word is compass. [2]"
+  }
+ ]
+}
