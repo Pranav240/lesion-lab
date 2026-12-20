@@ -1,0 +1,1262 @@
+{
+ "spot-103": [
+  "cdc-symptoms-02",
+  "cdc-symptoms-04",
+  "cdc-symptoms-03",
+  "nci-screening-10",
+  "cdc-symptoms-01"
+ ],
+ "spot-202": [
+  "cdc-symptoms-04",
+  "nci-melanoma-treatment-07",
+  "nci-moles-13",
+  "nci-melanoma-treatment-04",
+  "nci-moles-05"
+ ],
+ "spot-104": [
+  "nci-moles-12",
+  "cdc-symptoms-04",
+  "nci-moles-05",
+  "nci-moles-02",
+  "project-readme-09"
+ ],
+ "spot-204": [
+  "nci-screening-06",
+  "cdc-symptoms-04",
+  "nci-moles-07",
+  "nci-moles-12",
+  "project-readme-01"
+ ],
+ "spot-205": [
+  "cdc-symptoms-02",
+  "cdc-symptoms-03",
+  "cdc-symptoms-04",
+  "cdc-symptoms-01",
+  "nci-screening-04"
+ ],
+ "spot-203": [
+  "cdc-symptoms-03",
+  "cdc-symptoms-02",
+  "cdc-symptoms-04",
+  "cdc-symptoms-01",
+  "cdc-basics-03"
+ ],
+ "spot-201": [
+  "nci-screening-10",
+  "nci-screening-03",
+  "nci-screening-13",
+  "nci-screening-04",
+  "nci-screening-06"
+ ],
+ "spot-106": [
+  "cdc-symptoms-04",
+  "nci-melanoma-treatment-07",
+  "nci-moles-13",
+  "nci-moles-03",
+  "nci-moles-02"
+ ],
+ "spot-102": [
+  "cdc-symptoms-04",
+  "nci-moles-07",
+  "nci-screening-10",
+  "nci-moles-20",
+  "nci-moles-12"
+ ],
+ "spot-105": [
+  "nci-screening-10",
+  "cdc-symptoms-03",
+  "nci-melanoma-treatment-04",
+  "project-readme-09",
+  "cdc-symptoms-02"
+ ],
+ "spot-206": [
+  "cdc-symptoms-03",
+  "cdc-symptoms-04",
+  "cdc-symptoms-02",
+  "project-decisions-01",
+  "nci-screening-10"
+ ],
+ "spot-101": [
+  "nci-moles-07",
+  "nci-melanoma-treatment-04",
+  "nci-moles-05",
+  "nci-moles-10",
+  "nci-moles-09"
+ ],
+ "photo-205": [
+  "nci-moles-13",
+  "nci-melanoma-treatment-07",
+  "nci-moles-03",
+  "nci-moles-20",
+  "cdc-symptoms-04"
+ ],
+ "photo-103": [
+  "nci-moles-07",
+  "nci-moles-12",
+  "cdc-symptoms-02",
+  "nci-moles-14",
+  "cdc-symptoms-04"
+ ],
+ "photo-206": [
+  "cdc-prevention-02",
+  "nci-prevention-10",
+  "cdc-basics-03",
+  "nci-moles-26",
+  "cdc-prevention-04"
+ ],
+ "photo-101": [
+  "cdc-prevention-01",
+  "nci-moles-12",
+  "cdc-basics-03",
+  "nci-screening-16",
+  "nci-screening-10"
+ ],
+ "photo-203": [
+  "nci-moles-20",
+  "nci-moles-08",
+  "nci-moles-15",
+  "nci-moles-07",
+  "nci-moles-09"
+ ],
+ "photo-104": [
+  "project-readme-09",
+  "project-decisions-04",
+  "project-decisions-03",
+  "nci-moles-05",
+  "nci-moles-02"
+ ],
+ "photo-202": [
+  "nci-moles-20",
+  "nci-screening-15",
+  "nci-screening-16",
+  "project-decisions-04",
+  "project-readme-01"
+ ],
+ "photo-204": [
+  "nci-screening-10",
+  "nci-moles-01",
+  "nci-prevention-10",
+  "project-decisions-04",
+  "cdc-symptoms-04"
+ ],
+ "photo-201": [
+  "nci-screening-10",
+  "nci-screening-09",
+  "project-decisions-12",
+  "nci-moles-20",
+  "project-decisions-07"
+ ],
+ "photo-102": [
+  "nci-screening-10",
+  "nci-moles-05",
+  "nci-moles-20",
+  "nci-moles-01",
+  "nci-moles-07"
+ ],
+ "photo-105": [
+  "project-decisions-04",
+  "nci-moles-07",
+  "nci-prevention-10",
+  "project-readme-08",
+  "project-decisions-01"
+ ],
+ "photo-106": [
+  "nci-moles-07",
+  "cdc-symptoms-04",
+  "project-decisions-03",
+  "nci-moles-14",
+  "project-decisions-02"
+ ],
+ "result-101": [
+  "nci-screening-10",
+  "nci-screening-16",
+  "nci-screening-09",
+  "nci-moles-20",
+  "nci-melanoma-treatment-09"
+ ],
+ "result-105": [
+  "nci-moles-20",
+  "nci-moles-07",
+  "nci-moles-08",
+  "nci-screening-09",
+  "nci-moles-15"
+ ],
+ "result-206": [
+  "nci-screening-10",
+  "cdc-symptoms-02",
+  "nci-melanoma-treatment-13",
+  "nci-screening-16",
+  "nci-screening-09"
+ ],
+ "result-102": [
+  "nci-melanoma-treatment-23",
+  "nci-screening-10",
+  "nci-moles-10",
+  "nci-melanoma-treatment-09",
+  "nci-melanoma-treatment-43"
+ ],
+ "result-202": [
+  "nci-prevention-09",
+  "nci-moles-12",
+  "nci-screening-04",
+  "nci-moles-11",
+  "nci-melanoma-treatment-06"
+ ],
+ "result-201": [
+  "nci-screening-10",
+  "nci-screening-15",
+  "nci-screening-16",
+  "nci-screening-14",
+  "project-readme-23"
+ ],
+ "result-203": [
+  "nci-moles-20",
+  "cdc-symptoms-04",
+  "nci-screening-10",
+  "nci-moles-13",
+  "nci-melanoma-treatment-09"
+ ],
+ "result-103": [
+  "nci-prevention-10",
+  "nci-prevention-19",
+  "nci-prevention-17",
+  "nci-screening-10",
+  "nci-melanoma-treatment-09"
+ ],
+ "result-205": [
+  "nci-prevention-10",
+  "nci-screening-10",
+  "nci-prevention-17",
+  "nci-prevention-19",
+  "nci-melanoma-treatment-09"
+ ],
+ "result-104": [
+  "nci-screening-15",
+  "nci-screening-14",
+  "nci-screening-13",
+  "nci-screening-04",
+  "cdc-symptoms-02"
+ ],
+ "result-204": [
+  "nci-screening-15",
+  "nci-screening-13",
+  "nci-screening-14",
+  "nci-screening-16",
+  "nci-prevention-08"
+ ],
+ "result-106": [
+  "nci-moles-09",
+  "nci-moles-16",
+  "nci-moles-04",
+  "nci-moles-01",
+  "nci-moles-05"
+ ],
+ "choice-105": [
+  "nci-moles-07",
+  "nci-screening-10",
+  "nci-moles-15",
+  "nci-moles-20",
+  "nci-moles-05"
+ ],
+ "choice-203": [
+  "nci-moles-20",
+  "nci-melanoma-treatment-19",
+  "nci-melanoma-treatment-42",
+  "nci-screening-10",
+  "nci-melanoma-treatment-02"
+ ],
+ "choice-103": [
+  "project-decisions-04",
+  "project-readme-07",
+  "project-readme-20",
+  "nci-prevention-10",
+  "project-decisions-13"
+ ],
+ "choice-204": [
+  "cdc-symptoms-04",
+  "nci-screening-03",
+  "nci-screening-04",
+  "nci-moles-12",
+  "nci-moles-10"
+ ],
+ "choice-202": [
+  "nci-moles-20",
+  "cdc-symptoms-04",
+  "nci-moles-15",
+  "nci-screening-10",
+  "nci-moles-03"
+ ],
+ "choice-104": [
+  "nci-moles-07",
+  "cdc-prevention-04",
+  "nci-screening-16",
+  "cdc-prevention-01",
+  "cdc-prevention-02"
+ ],
+ "choice-106": [
+  "nci-melanoma-treatment-07",
+  "nci-moles-03",
+  "nci-moles-20",
+  "nci-moles-07",
+  "nci-moles-01"
+ ],
+ "choice-206": [
+  "cdc-symptoms-04",
+  "cdc-symptoms-03",
+  "cdc-symptoms-02",
+  "nci-screening-10",
+  "nci-screening-15"
+ ],
+ "choice-201": [
+  "nci-moles-20",
+  "nci-screening-10",
+  "nci-screening-09",
+  "nci-melanoma-treatment-04",
+  "nci-melanoma-treatment-42"
+ ],
+ "choice-205": [
+  "nci-screening-10",
+  "nci-screening-09",
+  "nci-melanoma-treatment-08",
+  "cdc-symptoms-04",
+  "nci-moles-15"
+ ],
+ "choice-101": [
+  "nci-moles-20",
+  "nci-moles-07",
+  "nci-screening-10",
+  "nci-moles-08",
+  "nci-screening-09"
+ ],
+ "choice-102": [
+  "nci-moles-07",
+  "project-decisions-01",
+  "project-readme-10",
+  "project-decisions-04",
+  "nci-moles-20"
+ ],
+ "stopping-201": [
+  "nci-moles-20",
+  "nci-screening-09",
+  "nci-screening-10",
+  "nci-screening-13",
+  "nci-screening-06"
+ ],
+ "stopping-202": [
+  "nci-moles-20",
+  "nci-moles-08",
+  "nci-moles-15",
+  "nci-moles-07",
+  "nci-screening-09"
+ ],
+ "stopping-104": [
+  "nci-moles-20",
+  "nci-moles-08",
+  "project-decisions-07",
+  "nci-moles-07",
+  "nci-screening-10"
+ ],
+ "stopping-103": [
+  "nci-moles-20",
+  "nci-melanoma-treatment-19",
+  "nci-prevention-18",
+  "cdc-prevention-04",
+  "nci-melanoma-treatment-42"
+ ],
+ "stopping-102": [
+  "nci-screening-09",
+  "nci-screening-13",
+  "nci-screening-06",
+  "nci-screening-08",
+  "nci-screening-15"
+ ],
+ "stopping-205": [
+  "nci-screening-10",
+  "nci-screening-09",
+  "nci-moles-20",
+  "nci-moles-08",
+  "nci-screening-01"
+ ],
+ "stopping-105": [
+  "nci-prevention-10",
+  "project-decisions-13",
+  "project-decisions-05",
+  "project-decisions-14",
+  "project-readme-11"
+ ],
+ "stopping-101": [
+  "nci-moles-20",
+  "nci-moles-08",
+  "nci-moles-07",
+  "nci-moles-15",
+  "nci-moles-09"
+ ],
+ "stopping-106": [
+  "nci-moles-07",
+  "nci-screening-09",
+  "nci-screening-10",
+  "project-readme-23",
+  "nci-moles-08"
+ ],
+ "stopping-206": [
+  "cdc-prevention-04",
+  "nci-prevention-10",
+  "cdc-prevention-03",
+  "nci-screening-10",
+  "nci-screening-09"
+ ],
+ "stopping-203": [
+  "nci-moles-20",
+  "nci-prevention-10",
+  "nci-screening-10",
+  "cdc-prevention-04",
+  "nci-moles-07"
+ ],
+ "stopping-204": [
+  "nci-moles-20",
+  "nci-screening-10",
+  "nci-screening-09",
+  "nci-moles-08",
+  "nci-melanoma-treatment-04"
+ ],
+ "family-206": [
+  "cdc-basics-03",
+  "cdc-symptoms-03",
+  "cdc-symptoms-02",
+  "cdc-prevention-04",
+  "nci-moles-07"
+ ],
+ "family-201": [
+  "nci-moles-12",
+  "cdc-symptoms-04",
+  "nci-melanoma-treatment-07",
+  "cdc-prevention-04",
+  "cdc-symptoms-02"
+ ],
+ "family-105": [
+  "cdc-symptoms-04",
+  "nci-moles-12",
+  "nci-moles-07",
+  "nci-moles-13",
+  "nci-melanoma-treatment-07"
+ ],
+ "family-203": [
+  "nci-moles-02",
+  "nci-moles-13",
+  "nci-moles-01",
+  "nci-moles-20",
+  "nci-moles-14"
+ ],
+ "family-104": [
+  "project-decisions-01",
+  "nci-moles-05",
+  "nci-screening-10",
+  "project-readme-01",
+  "nci-screening-09"
+ ],
+ "family-205": [
+  "project-decisions-01",
+  "project-decisions-04",
+  "nci-moles-07",
+  "cdc-symptoms-04",
+  "nci-moles-14"
+ ],
+ "family-102": [
+  "nci-moles-01",
+  "nci-moles-02",
+  "nci-moles-20",
+  "nci-moles-13",
+  "nci-moles-04"
+ ],
+ "family-202": [
+  "nci-moles-07",
+  "project-decisions-01",
+  "cdc-symptoms-02",
+  "project-decisions-04",
+  "project-readme-20"
+ ],
+ "family-101": [
+  "nci-screening-10",
+  "nci-moles-20",
+  "nci-screening-09",
+  "nci-moles-08",
+  "nci-moles-07"
+ ],
+ "family-204": [
+  "project-readme-07",
+  "project-decisions-01",
+  "project-readme-09",
+  "project-decisions-03",
+  "project-readme-04"
+ ],
+ "family-103": [
+  "nci-moles-20",
+  "nci-moles-08",
+  "nci-moles-07",
+  "nci-prevention-10",
+  "nci-screening-10"
+ ],
+ "family-106": [
+  "cdc-prevention-04",
+  "cdc-basics-03",
+  "nci-moles-26",
+  "nci-prevention-20",
+  "cdc-prevention-01"
+ ],
+ "chances-203": [
+  "nci-screening-10",
+  "nci-screening-09",
+  "nci-moles-07",
+  "nci-moles-08",
+  "nci-screening-01"
+ ],
+ "chances-205": [
+  "nci-moles-12",
+  "nci-moles-20",
+  "nci-screening-10",
+  "nci-moles-07",
+  "nci-melanoma-treatment-04"
+ ],
+ "chances-206": [
+  "nci-moles-07",
+  "cdc-prevention-04",
+  "nci-moles-12",
+  "nci-moles-08",
+  "nci-moles-20"
+ ],
+ "chances-201": [
+  "nci-screening-06",
+  "nci-screening-07",
+  "nci-screening-10",
+  "cdc-symptoms-04",
+  "nci-screening-03"
+ ],
+ "chances-105": [
+  "project-decisions-13",
+  "nci-screening-10",
+  "nci-melanoma-treatment-13",
+  "nci-melanoma-treatment-42",
+  "nci-screening-09"
+ ],
+ "chances-202": [
+  "cdc-basics-03",
+  "cdc-prevention-01",
+  "cdc-prevention-04",
+  "nci-prevention-08",
+  "nci-prevention-07"
+ ],
+ "chances-102": [
+  "cdc-prevention-01",
+  "cdc-risk-factors-01",
+  "nci-screening-06",
+  "nci-prevention-07",
+  "nci-prevention-08"
+ ],
+ "chances-204": [
+  "nci-screening-10",
+  "nci-screening-16",
+  "nci-screening-06",
+  "nci-screening-09",
+  "nci-screening-15"
+ ],
+ "chances-101": [
+  "project-decisions-04",
+  "nci-moles-12",
+  "nci-moles-07",
+  "project-readme-23",
+  "project-decisions-01"
+ ],
+ "chances-104": [
+  "cdc-symptoms-02",
+  "project-decisions-04",
+  "nci-prevention-10",
+  "cdc-symptoms-04",
+  "nci-screening-13"
+ ],
+ "chances-103": [
+  "nci-moles-03",
+  "nci-moles-20",
+  "cdc-symptoms-04",
+  "nci-moles-10",
+  "nci-moles-09"
+ ],
+ "chances-106": [
+  "nci-moles-07",
+  "nci-moles-08",
+  "project-decisions-01",
+  "nci-moles-01",
+  "nci-moles-05"
+ ],
+ "medicine-205": [
+  "cdc-prevention-04",
+  "cdc-prevention-02",
+  "nci-moles-07",
+  "nci-moles-26",
+  "nci-prevention-03"
+ ],
+ "medicine-201": [
+  "nci-moles-20",
+  "nci-moles-07",
+  "nci-moles-03",
+  "nci-moles-08",
+  "nci-moles-15"
+ ],
+ "medicine-202": [
+  "nci-prevention-10",
+  "cdc-prevention-02",
+  "cdc-prevention-03",
+  "nci-moles-26",
+  "cdc-prevention-04"
+ ],
+ "medicine-206": [
+  "nci-melanoma-treatment-36",
+  "nci-melanoma-treatment-42",
+  "nci-melanoma-treatment-34",
+  "nci-prevention-10",
+  "nci-melanoma-treatment-47"
+ ],
+ "medicine-102": [
+  "nci-prevention-16",
+  "nci-prevention-10",
+  "cdc-prevention-02",
+  "nci-prevention-19",
+  "nci-prevention-14"
+ ],
+ "medicine-203": [
+  "nci-prevention-10",
+  "nci-moles-09",
+  "nci-moles-26",
+  "nci-prevention-19",
+  "nci-moles-07"
+ ],
+ "medicine-101": [
+  "cdc-prevention-04",
+  "nci-prevention-10",
+  "nci-prevention-11",
+  "nci-moles-26",
+  "cdc-prevention-02"
+ ],
+ "medicine-103": [
+  "nci-prevention-10",
+  "nci-moles-20",
+  "project-decisions-04",
+  "nci-screening-10",
+  "nci-screening-09"
+ ],
+ "medicine-204": [
+  "nci-moles-20",
+  "nci-prevention-10",
+  "cdc-prevention-04",
+  "cdc-symptoms-03",
+  "nci-moles-12"
+ ],
+ "medicine-105": [
+  "nci-prevention-17",
+  "project-decisions-05",
+  "nci-prevention-10",
+  "nci-moles-26",
+  "nci-prevention-19"
+ ],
+ "medicine-106": [
+  "project-decisions-02",
+  "project-decisions-04",
+  "project-readme-17",
+  "project-decisions-05",
+  "project-readme-10"
+ ],
+ "medicine-104": [
+  "nci-moles-20",
+  "nci-moles-08",
+  "nci-moles-07",
+  "nci-moles-09",
+  "nci-moles-15"
+ ],
+ "tricks-105": [
+  "nci-moles-03",
+  "nci-moles-01",
+  "nci-moles-02",
+  "nci-moles-09",
+  "nci-moles-20"
+ ],
+ "tricks-106": [
+  "project-decisions-01",
+  "nci-moles-07",
+  "nci-moles-09",
+  "project-decisions-03",
+  "nci-moles-08"
+ ],
+ "tricks-104": [
+  "cdc-symptoms-02",
+  "cdc-symptoms-03",
+  "cdc-symptoms-04",
+  "cdc-symptoms-01",
+  "nci-screening-10"
+ ],
+ "tricks-102": [
+  "nci-screening-09",
+  "nci-screening-10",
+  "nci-screening-13",
+  "nci-screening-03",
+  "nci-screening-01"
+ ],
+ "tricks-201": [
+  "cdc-symptoms-03",
+  "cdc-symptoms-02",
+  "nci-screening-10",
+  "nci-screening-09",
+  "nci-screening-03"
+ ],
+ "tricks-103": [
+  "nci-moles-07",
+  "nci-screening-14",
+  "nci-screening-15",
+  "nci-moles-11",
+  "cdc-symptoms-04"
+ ],
+ "tricks-203": [
+  "nci-screening-10",
+  "cdc-symptoms-02",
+  "cdc-symptoms-03",
+  "nci-screening-09",
+  "cdc-symptoms-01"
+ ],
+ "tricks-205": [
+  "cdc-symptoms-04",
+  "nci-moles-20",
+  "nci-melanoma-treatment-07",
+  "nci-screening-06",
+  "nci-moles-12"
+ ],
+ "tricks-202": [
+  "cdc-prevention-04",
+  "cdc-basics-03",
+  "cdc-prevention-01",
+  "cdc-prevention-02",
+  "nci-moles-26"
+ ],
+ "tricks-204": [
+  "cdc-basics-03",
+  "cdc-symptoms-03",
+  "cdc-symptoms-01",
+  "cdc-symptoms-02",
+  "cdc-prevention-01"
+ ],
+ "tricks-206": [
+  "cdc-basics-03",
+  "cdc-symptoms-02",
+  "nci-screening-04",
+  "cdc-risk-factors-01",
+  "nci-prevention-08"
+ ],
+ "tricks-101": [
+  "cdc-symptoms-04",
+  "cdc-symptoms-02",
+  "cdc-symptoms-03",
+  "cdc-symptoms-01",
+  "nci-screening-10"
+ ],
+ "no-I-203": [
+  "nci-prevention-10",
+  "nci-melanoma-treatment-04",
+  "nci-screening-06",
+  "cdc-prevention-04",
+  "project-decisions-01"
+ ],
+ "no-I-104": [
+  "project-readme-09",
+  "cdc-symptoms-04",
+  "nci-melanoma-treatment-04",
+  "nci-screening-10",
+  "project-readme-08"
+ ],
+ "no-I-105": [
+  "nci-moles-12",
+  "project-decisions-04",
+  "nci-moles-02",
+  "nci-moles-20",
+  "nci-moles-13"
+ ],
+ "no-I-205": [
+  "nci-melanoma-treatment-02",
+  "nci-moles-07",
+  "cdc-symptoms-04",
+  "cdc-symptoms-03",
+  "nci-moles-20"
+ ],
+ "no-I-202": [
+  "nci-moles-20",
+  "nci-moles-08",
+  "nci-moles-13",
+  "cdc-symptoms-04",
+  "nci-melanoma-treatment-07"
+ ],
+ "no-I-103": [
+  "nci-moles-07",
+  "nci-moles-20",
+  "nci-moles-08",
+  "nci-screening-10",
+  "nci-moles-26"
+ ],
+ "no-I-101": [
+  "nci-screening-10",
+  "nci-screening-09",
+  "nci-screening-01",
+  "project-readme-09",
+  "project-readme-08"
+ ],
+ "no-I-102": [
+  "project-decisions-03",
+  "nci-moles-12",
+  "project-decisions-01",
+  "project-readme-20",
+  "nci-moles-14"
+ ],
+ "no-I-206": [
+  "nci-moles-12",
+  "cdc-prevention-04",
+  "nci-moles-11",
+  "nci-moles-07",
+  "nci-moles-26"
+ ],
+ "no-I-106": [
+  "project-decisions-13",
+  "cdc-prevention-04",
+  "project-decisions-03",
+  "project-readme-07",
+  "nci-prevention-10"
+ ],
+ "no-I-201": [
+  "nci-screening-06",
+  "nci-screening-07",
+  "nci-screening-10",
+  "nci-screening-03",
+  "nci-prevention-10"
+ ],
+ "no-I-204": [
+  "cdc-symptoms-02",
+  "nci-moles-07",
+  "nci-screening-15",
+  "nci-moles-26",
+  "nci-moles-05"
+ ],
+ "facts-206": [
+  "nci-melanoma-treatment-02",
+  "nci-melanoma-treatment-03",
+  "nci-screening-05",
+  "nci-melanoma-treatment-01",
+  "cdc-basics-02"
+ ],
+ "facts-201": [
+  "nci-moles-03",
+  "nci-melanoma-treatment-07",
+  "nci-moles-10",
+  "nci-moles-20",
+  "nci-moles-15"
+ ],
+ "facts-101": [
+  "nci-moles-02",
+  "nci-moles-14",
+  "nci-moles-01",
+  "nci-moles-13",
+  "nci-moles-03"
+ ],
+ "facts-204": [
+  "cdc-symptoms-04",
+  "nci-moles-12",
+  "nci-screening-10",
+  "cdc-symptoms-02",
+  "cdc-symptoms-03"
+ ],
+ "facts-105": [
+  "nci-moles-03",
+  "nci-moles-16",
+  "cdc-symptoms-04",
+  "nci-screening-05",
+  "nci-screening-03"
+ ],
+ "facts-103": [
+  "nci-screening-06",
+  "nci-moles-11",
+  "nci-melanoma-treatment-02",
+  "nci-melanoma-treatment-04",
+  "nci-moles-25"
+ ],
+ "facts-202": [
+  "cdc-symptoms-04",
+  "nci-moles-13",
+  "nci-melanoma-treatment-07",
+  "nci-prevention-09",
+  "nci-moles-12"
+ ],
+ "facts-205": [
+  "nci-screening-09",
+  "nci-screening-10",
+  "nci-screening-15",
+  "nci-screening-11",
+  "nci-screening-14"
+ ],
+ "facts-203": [
+  "cdc-risk-factors-01",
+  "nci-moles-22",
+  "nci-moles-25",
+  "nci-moles-23",
+  "nci-moles-21"
+ ],
+ "facts-102": [
+  "nci-screening-15",
+  "nci-screening-13",
+  "cdc-risk-factors-01",
+  "nci-prevention-09",
+  "nci-screening-14"
+ ],
+ "facts-106": [
+  "nci-screening-10",
+  "nci-screening-09",
+  "nci-screening-01",
+  "nci-screening-03",
+  "nci-screening-04"
+ ],
+ "facts-104": [
+  "cdc-risk-factors-01",
+  "nci-moles-03",
+  "nci-prevention-10",
+  "nci-prevention-09",
+  "nci-prevention-08"
+ ],
+ "words-203": [
+  "nci-screening-03",
+  "cdc-basics-01",
+  "nci-screening-04",
+  "nci-prevention-03",
+  "nci-melanoma-treatment-43"
+ ],
+ "words-206": [
+  "nci-screening-10",
+  "nci-screening-16",
+  "nci-screening-09",
+  "nci-screening-14",
+  "nci-screening-15"
+ ],
+ "words-101": [
+  "nci-prevention-07",
+  "cdc-prevention-01",
+  "nci-prevention-08",
+  "cdc-basics-03",
+  "nci-screening-04"
+ ],
+ "words-105": [
+  "nci-screening-05",
+  "cdc-basics-02",
+  "nci-melanoma-treatment-03",
+  "nci-prevention-05",
+  "nci-screening-03"
+ ],
+ "words-104": [
+  "nci-screening-09",
+  "nci-screening-08",
+  "nci-screening-10",
+  "nci-screening-11",
+  "nci-screening-01"
+ ],
+ "words-106": [
+  "nci-screening-10",
+  "nci-melanoma-treatment-09",
+  "nci-melanoma-treatment-10",
+  "nci-screening-09",
+  "nci-screening-08"
+ ],
+ "words-201": [
+  "nci-moles-10",
+  "nci-moles-11",
+  "nci-moles-13",
+  "nci-melanoma-treatment-02",
+  "nci-moles-12"
+ ],
+ "words-205": [
+  "nci-screening-10",
+  "nci-screening-16",
+  "nci-screening-09",
+  "nci-melanoma-treatment-09",
+  "nci-screening-08"
+ ],
+ "words-202": [
+  "nci-screening-05",
+  "cdc-basics-02",
+  "nci-melanoma-treatment-03",
+  "nci-prevention-05",
+  "nci-screening-03"
+ ],
+ "words-102": [
+  "nci-melanoma-treatment-01",
+  "nci-melanoma-treatment-02",
+  "nci-moles-10",
+  "nci-screening-04",
+  "nci-prevention-09"
+ ],
+ "words-204": [
+  "nci-screening-05",
+  "nci-melanoma-treatment-02",
+  "nci-melanoma-treatment-03",
+  "cdc-basics-02",
+  "nci-screening-03"
+ ],
+ "words-103": [
+  "nci-screening-03",
+  "cdc-basics-01",
+  "nci-screening-04",
+  "cdc-basics-02",
+  "nci-melanoma-treatment-21"
+ ],
+ "treatments-205": [
+  "nci-melanoma-treatment-21",
+  "nci-melanoma-treatment-20",
+  "nci-melanoma-treatment-22",
+  "nci-melanoma-treatment-32",
+  "nci-melanoma-treatment-27"
+ ],
+ "treatments-106": [
+  "nci-prevention-17",
+  "cdc-symptoms-04",
+  "nci-melanoma-treatment-06",
+  "nci-screening-16",
+  "nci-screening-15"
+ ],
+ "treatments-204": [
+  "nci-melanoma-treatment-07",
+  "cdc-symptoms-04",
+  "nci-moles-13",
+  "nci-melanoma-treatment-20",
+  "nci-melanoma-treatment-21"
+ ],
+ "treatments-104": [
+  "nci-melanoma-treatment-19",
+  "nci-melanoma-treatment-42",
+  "nci-melanoma-treatment-08",
+  "nci-melanoma-treatment-32",
+  "nci-melanoma-treatment-21"
+ ],
+ "treatments-202": [
+  "nci-melanoma-treatment-19",
+  "nci-melanoma-treatment-33",
+  "nci-melanoma-treatment-42",
+  "nci-melanoma-treatment-21",
+  "nci-melanoma-treatment-20"
+ ],
+ "treatments-203": [
+  "nci-melanoma-treatment-38",
+  "nci-melanoma-treatment-37",
+  "nci-melanoma-treatment-33",
+  "nci-melanoma-treatment-34",
+  "nci-melanoma-treatment-41"
+ ],
+ "treatments-103": [
+  "nci-melanoma-treatment-01",
+  "nci-melanoma-treatment-36",
+  "nci-melanoma-treatment-35",
+  "project-readme-03",
+  "nci-melanoma-treatment-28"
+ ],
+ "treatments-105": [
+  "nci-melanoma-treatment-32",
+  "nci-prevention-10",
+  "project-readme-22",
+  "nci-melanoma-treatment-42",
+  "nci-melanoma-treatment-35"
+ ],
+ "treatments-101": [
+  "nci-melanoma-treatment-37",
+  "nci-melanoma-treatment-01",
+  "nci-prevention-20",
+  "nci-melanoma-treatment-16",
+  "nci-prevention-09"
+ ],
+ "treatments-102": [
+  "nci-melanoma-treatment-38",
+  "nci-melanoma-treatment-41",
+  "nci-melanoma-treatment-32",
+  "nci-melanoma-treatment-39",
+  "nci-melanoma-treatment-42"
+ ],
+ "treatments-201": [
+  "nci-moles-25",
+  "nci-moles-22",
+  "nci-melanoma-treatment-05",
+  "nci-moles-21",
+  "nci-moles-23"
+ ],
+ "treatments-206": [
+  "nci-melanoma-treatment-11",
+  "nci-melanoma-treatment-30",
+  "nci-melanoma-treatment-12",
+  "nci-melanoma-treatment-35",
+  "nci-melanoma-treatment-33"
+ ],
+ "protection-201": [
+  "cdc-prevention-04",
+  "cdc-prevention-01",
+  "cdc-basics-03",
+  "nci-prevention-21",
+  "nci-prevention-11"
+ ],
+ "protection-203": [
+  "nci-screening-09",
+  "nci-screening-10",
+  "nci-screening-06",
+  "cdc-symptoms-04",
+  "cdc-symptoms-01"
+ ],
+ "protection-106": [
+  "cdc-prevention-03",
+  "cdc-prevention-02",
+  "nci-prevention-10",
+  "project-decisions-05",
+  "nci-prevention-11"
+ ],
+ "protection-101": [
+  "cdc-prevention-03",
+  "cdc-prevention-02",
+  "nci-moles-26",
+  "nci-prevention-11",
+  "nci-prevention-10"
+ ],
+ "protection-105": [
+  "cdc-prevention-04",
+  "cdc-prevention-01",
+  "nci-moles-26",
+  "nci-prevention-21",
+  "nci-prevention-11"
+ ],
+ "protection-102": [
+  "cdc-prevention-04",
+  "cdc-prevention-01",
+  "nci-prevention-11",
+  "nci-prevention-08",
+  "nci-moles-26"
+ ],
+ "protection-206": [
+  "cdc-prevention-01",
+  "nci-prevention-07",
+  "cdc-prevention-02",
+  "cdc-basics-03",
+  "cdc-prevention-04"
+ ],
+ "protection-204": [
+  "cdc-prevention-04",
+  "cdc-basics-03",
+  "nci-melanoma-treatment-05",
+  "cdc-prevention-01",
+  "nci-moles-26"
+ ],
+ "protection-202": [
+  "cdc-prevention-02",
+  "nci-moles-26",
+  "cdc-prevention-03",
+  "nci-prevention-11",
+  "nci-prevention-21"
+ ],
+ "protection-104": [
+  "cdc-prevention-02",
+  "cdc-prevention-03",
+  "nci-prevention-11",
+  "nci-moles-26",
+  "nci-prevention-12"
+ ],
+ "protection-103": [
+  "cdc-prevention-02",
+  "cdc-prevention-03",
+  "nci-moles-26",
+  "nci-prevention-10",
+  "nci-prevention-11"
+ ],
+ "protection-205": [
+  "nci-prevention-11",
+  "cdc-prevention-02",
+  "nci-moles-26",
+  "nci-prevention-12",
+  "cdc-prevention-03"
+ ],
+ "project-104": [
+  "nci-melanoma-treatment-01",
+  "nci-moles-10",
+  "nci-melanoma-treatment-08",
+  "nci-melanoma-treatment-21",
+  "nci-prevention-09"
+ ],
+ "project-101": [
+  "project-readme-20",
+  "project-readme-18",
+  "project-readme-19",
+  "project-readme-01",
+  "project-readme-14"
+ ],
+ "project-205": [
+  "project-decisions-03",
+  "project-readme-01",
+  "project-decisions-02",
+  "project-readme-20",
+  "project-readme-18"
+ ],
+ "project-204": [
+  "project-readme-20",
+  "project-readme-18",
+  "project-readme-19",
+  "project-readme-03",
+  "project-readme-04"
+ ],
+ "project-102": [
+  "project-decisions-03",
+  "project-readme-20",
+  "project-readme-18",
+  "project-decisions-13",
+  "project-decisions-01"
+ ],
+ "project-206": [
+  "project-readme-23",
+  "project-decisions-02",
+  "project-readme-01",
+  "project-readme-10",
+  "project-readme-20"
+ ],
+ "project-203": [
+  "project-decisions-01",
+  "project-readme-23",
+  "nci-screening-15",
+  "nci-screening-06",
+  "project-readme-01"
+ ],
+ "project-201": [
+  "project-readme-20",
+  "project-readme-03",
+  "project-readme-02",
+  "project-readme-05",
+  "project-readme-18"
+ ],
+ "project-103": [
+  "project-decisions-03",
+  "project-readme-10",
+  "project-decisions-02",
+  "project-readme-01",
+  "project-decisions-04"
+ ],
+ "project-202": [
+  "project-readme-01",
+  "project-readme-18",
+  "project-decisions-03",
+  "project-readme-20",
+  "project-decisions-13"
+ ],
+ "project-106": [
+  "project-readme-18",
+  "project-readme-20",
+  "project-readme-19",
+  "project-decisions-13",
+  "project-readme-22"
+ ],
+ "project-105": [
+  "project-readme-20",
+  "project-readme-08",
+  "project-readme-09",
+  "project-decisions-01",
+  "project-decisions-04"
+ ]
+}
