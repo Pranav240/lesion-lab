@@ -1,0 +1,2 @@
+{"attempt": 1, "time_utc": "2026-12-19T02:20:15+00:00", "commit": "3016072825cae4046dfd1184d5e98b8924f7243b", "plan": "intake-plan-v1", "reason": "first and planned use"}
+{"attempt": 2, "time_utc": "2026-12-19T04:27:33+00:00", "commit": "72968b06d7d50021d51bfb4bd7a946cab82afbd2", "plan": "intake-plan-v2", "reason": "attempt 1 lost its connection to Azure after 61 of 120 reports; nothing was scored, saved or seen; plan v2 saves readings as they arrive"}

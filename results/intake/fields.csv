@@ -1,0 +1,1681 @@
+reader,report,layout,quality,field,truth,got,right
+local,000,form,digital,report_id,DP-2026-273042,DP-2026-273042,True
+local,000,form,digital,patient_code,SYN-92029,SYN-92029,True
+local,000,form,digital,specimen_date,2026-03-01,2026-03-01,True
+local,000,form,digital,body_site,foot,foot,True
+local,000,form,digital,diagnosis,vasc,vasc,True
+local,000,form,digital,breslow_mm,,,True
+local,000,form,digital,margins,clear,clear,True
+local,001,form,digital,report_id,DP-2026-368179,DP-2026-368179,True
+local,001,form,digital,patient_code,SYN-46476,SYN-46476,True
+local,001,form,digital,specimen_date,2026-04-28,2026-04-28,True
+local,001,form,digital,body_site,foot,foot,True
+local,001,form,digital,diagnosis,mel,mel,True
+local,001,form,digital,breslow_mm,1.0,1.0,True
+local,001,form,digital,margins,clear,clear,True
+local,002,form,digital,report_id,DP-2026-340540,DP-2026-340540,True
+local,002,form,digital,patient_code,SYN-10491,SYN-10491,True
+local,002,form,digital,specimen_date,2026-02-09,2026-02-09,True
+local,002,form,digital,body_site,back,back,True
+local,002,form,digital,diagnosis,vasc,vasc,True
+local,002,form,digital,breslow_mm,,,True
+local,002,form,digital,margins,clear,clear,True
+local,003,form,digital,report_id,DP-2024-718223,DP-2024-718223,True
+local,003,form,digital,patient_code,SYN-14508,SYN-14508,True
+local,003,form,digital,specimen_date,2024-11-29,2024-11-29,True
+local,003,form,digital,body_site,upper extremity,upper extremity,True
+local,003,form,digital,diagnosis,bcc,bcc,True
+local,003,form,digital,breslow_mm,,,True
+local,003,form,digital,margins,clear,clear,True
+local,004,form,digital,report_id,DP-2024-322623,DP-2024-322623,True
+local,004,form,digital,patient_code,SYN-35928,SYN-35928,True
+local,004,form,digital,specimen_date,2024-02-06,2024-02-06,True
+local,004,form,digital,body_site,genital,genital,True
+local,004,form,digital,diagnosis,mel,mel,True
+local,004,form,digital,breslow_mm,2.4,2.4,True
+local,004,form,digital,margins,clear,clear,True
+local,005,form,digital,report_id,DP-2024-887604,DP-2024-887604,True
+local,005,form,digital,patient_code,SYN-91844,SYN-91844,True
+local,005,form,digital,specimen_date,2024-01-26,2024-01-26,True
+local,005,form,digital,body_site,lower extremity,lower extremity,True
+local,005,form,digital,diagnosis,akiec,akiec,True
+local,005,form,digital,breslow_mm,,,True
+local,005,form,digital,margins,clear,clear,True
+local,006,form,digital,report_id,DP-2024-632571,DP-2024-632571,True
+local,006,form,digital,patient_code,SYN-35291,SYN-35291,True
+local,006,form,digital,specimen_date,2024-06-29,2024-06-29,True
+local,006,form,digital,body_site,neck,neck,True
+local,006,form,digital,diagnosis,df,df,True
+local,006,form,digital,breslow_mm,,,True
+local,006,form,digital,margins,clear,clear,True
+local,007,form,digital,report_id,DP-2026-158624,DP-2026-158624,True
+local,007,form,digital,patient_code,SYN-78611,SYN-78611,True
+local,007,form,digital,specimen_date,2026-02-27,2026-02-27,True
+local,007,form,digital,body_site,trunk,trunk,True
+local,007,form,digital,diagnosis,mel,mel,True
+local,007,form,digital,breslow_mm,0.2,0.2,True
+local,007,form,digital,margins,involved,involved,True
+local,008,form,digital,report_id,DP-2024-731816,DP-2024-731816,True
+local,008,form,digital,patient_code,SYN-12310,SYN-12310,True
+local,008,form,digital,specimen_date,2024-12-11,2024-12-11,True
+local,008,form,digital,body_site,hand,hand,True
+local,008,form,digital,diagnosis,nv,nv,True
+local,008,form,digital,breslow_mm,,,True
+local,008,form,digital,margins,clear,clear,True
+local,009,form,digital,report_id,DP-2026-226245,DP-2026-226245,True
+local,009,form,digital,patient_code,SYN-50747,SYN-50747,True
+local,009,form,digital,specimen_date,2026-02-12,2026-02-12,True
+local,009,form,digital,body_site,trunk,trunk,True
+local,009,form,digital,diagnosis,mel,mel,True
+local,009,form,digital,breslow_mm,1.8,1.8,True
+local,009,form,digital,margins,clear,clear,True
+local,010,form,scanned,report_id,DP-2026-454790,DP-2026-454790,True
+local,010,form,scanned,patient_code,SYN-40259,SYN-40259,True
+local,010,form,scanned,specimen_date,2026-09-13,2026-09-13,True
+local,010,form,scanned,body_site,back,back,True
+local,010,form,scanned,diagnosis,df,df,True
+local,010,form,scanned,breslow_mm,,,True
+local,010,form,scanned,margins,clear,clear,True
+local,011,form,scanned,report_id,DP-2025-384907,DP-2025-384907,True
+local,011,form,scanned,patient_code,SYN-46276,SYN-46276,True
+local,011,form,scanned,specimen_date,2025-05-08,2025-05-08,True
+local,011,form,scanned,body_site,trunk,trunk,True
+local,011,form,scanned,diagnosis,mel,mel,True
+local,011,form,scanned,breslow_mm,0.8,0.8,True
+local,011,form,scanned,margins,clear,clear,True
+local,012,form,scanned,report_id,DP-2025-640342,DP-2025-640342,True
+local,012,form,scanned,patient_code,SYN-25393,SYN-25393,True
+local,012,form,scanned,specimen_date,2025-09-05,2025-09-05,True
+local,012,form,scanned,body_site,foot,foot,True
+local,012,form,scanned,diagnosis,bcc,bcc,True
+local,012,form,scanned,breslow_mm,,,True
+local,012,form,scanned,margins,clear,clear,True
+local,013,form,scanned,report_id,DP-2026-382225,DP-2026-382225,True
+local,013,form,scanned,patient_code,SYN-78930,SYN-78930,True
+local,013,form,scanned,specimen_date,2026-04-16,2026-04-16,True
+local,013,form,scanned,body_site,upper extremity,upper extremity,True
+local,013,form,scanned,diagnosis,bkl,bkl,True
+local,013,form,scanned,breslow_mm,,,True
+local,013,form,scanned,margins,clear,clear,True
+local,014,form,scanned,report_id,DP-2025-281867,DP-2025-281867,True
+local,014,form,scanned,patient_code,SYN-77766,SYN-77766,True
+local,014,form,scanned,specimen_date,2025-04-07,2025-04-07,True
+local,014,form,scanned,body_site,genital,genital,True
+local,014,form,scanned,diagnosis,bcc,bcc,True
+local,014,form,scanned,breslow_mm,,,True
+local,014,form,scanned,margins,clear,clear,True
+local,015,form,scanned,report_id,DP-2025-729542,DP-2025-729542,True
+local,015,form,scanned,patient_code,SYN-88239,SYN-88239,True
+local,015,form,scanned,specimen_date,2025-01-12,2025-01-12,True
+local,015,form,scanned,body_site,upper extremity,upper extremity,True
+local,015,form,scanned,diagnosis,akiec,akiec,True
+local,015,form,scanned,breslow_mm,,,True
+local,015,form,scanned,margins,clear,clear,True
+local,016,form,scanned,report_id,DP-2026-697119,DP-2026-697119,True
+local,016,form,scanned,patient_code,SYN-27735,SYN-27735,True
+local,016,form,scanned,specimen_date,2026-06-05,2026-06-05,True
+local,016,form,scanned,body_site,hand,hand,True
+local,016,form,scanned,diagnosis,df,df,True
+local,016,form,scanned,breslow_mm,,,True
+local,016,form,scanned,margins,clear,clear,True
+local,017,form,scanned,report_id,DP-2025-342218,DP-2025-342218,True
+local,017,form,scanned,patient_code,SYN-52428,SYN-52428,True
+local,017,form,scanned,specimen_date,2025-11-11,2025-11-11,True
+local,017,form,scanned,body_site,chest,chest,True
+local,017,form,scanned,diagnosis,bcc,bcc,True
+local,017,form,scanned,breslow_mm,,,True
+local,017,form,scanned,margins,involved,involved,True
+local,018,form,scanned,report_id,DP-2025-927366,DP-2025-927366,True
+local,018,form,scanned,patient_code,SYN-48437,SYN-48437,True
+local,018,form,scanned,specimen_date,2025-02-19,2025-02-19,True
+local,018,form,scanned,body_site,abdomen,abdomen,True
+local,018,form,scanned,diagnosis,bcc,bcc,True
+local,018,form,scanned,breslow_mm,,,True
+local,018,form,scanned,margins,clear,clear,True
+local,019,form,scanned,report_id,DP-2026-411956,DP-2026-411956,True
+local,019,form,scanned,patient_code,SYN-40636,SYN-40636,True
+local,019,form,scanned,specimen_date,2026-04-18,2026-04-18,True
+local,019,form,scanned,body_site,genital,genital,True
+local,019,form,scanned,diagnosis,bkl,bkl,True
+local,019,form,scanned,breslow_mm,,,True
+local,019,form,scanned,margins,clear,clear,True
+local,020,form,poor scan,report_id,DP-2024-818822,DP-2024-818822,True
+local,020,form,poor scan,patient_code,SYN-17191,SYN-17191,True
+local,020,form,poor scan,specimen_date,2024-09-28,2024-09-28,True
+local,020,form,poor scan,body_site,trunk,trunk,True
+local,020,form,poor scan,diagnosis,akiec,akiec,True
+local,020,form,poor scan,breslow_mm,,,True
+local,020,form,poor scan,margins,clear,clear,True
+local,021,form,poor scan,report_id,DP-2025-475991,DP-2025-475991,True
+local,021,form,poor scan,patient_code,SYN-68404,SYN-68404,True
+local,021,form,poor scan,specimen_date,2025-09-01,,False
+local,021,form,poor scan,body_site,face,face,True
+local,021,form,poor scan,diagnosis,mel,,False
+local,021,form,poor scan,breslow_mm,3.9,3.9,True
+local,021,form,poor scan,margins,clear,clear,True
+local,022,form,poor scan,report_id,DP-2026-001492,DP-2026-001492,True
+local,022,form,poor scan,patient_code,SYN-13806,SYN-13806,True
+local,022,form,poor scan,specimen_date,2026-03-17,2026-03-17,True
+local,022,form,poor scan,body_site,ear,ear,True
+local,022,form,poor scan,diagnosis,akiec,akiec,True
+local,022,form,poor scan,breslow_mm,,,True
+local,022,form,poor scan,margins,clear,clear,True
+local,023,form,poor scan,report_id,DP-2025-470971,DP-2025-470971,True
+local,023,form,poor scan,patient_code,SYN-49837,SYN-49837,True
+local,023,form,poor scan,specimen_date,2025-06-20,2025-06-20,True
+local,023,form,poor scan,body_site,foot,foot,True
+local,023,form,poor scan,diagnosis,akiec,akiec,True
+local,023,form,poor scan,breslow_mm,,,True
+local,023,form,poor scan,margins,involved,involved,True
+local,024,form,poor scan,report_id,DP-2025-622471,DP-2025-622471,True
+local,024,form,poor scan,patient_code,SYN-63039,SYN-63039,True
+local,024,form,poor scan,specimen_date,2025-01-14,2025-01-14,True
+local,024,form,poor scan,body_site,trunk,trunk,True
+local,024,form,poor scan,diagnosis,akiec,akiec,True
+local,024,form,poor scan,breslow_mm,,,True
+local,024,form,poor scan,margins,clear,clear,True
+local,025,form,poor scan,report_id,DP-2025-575014,DP-2025-575014,True
+local,025,form,poor scan,patient_code,SYN-53110,SYN-53110,True
+local,025,form,poor scan,specimen_date,2025-08-17,,False
+local,025,form,poor scan,body_site,chest,chest,True
+local,025,form,poor scan,diagnosis,bkl,bkl,True
+local,025,form,poor scan,breslow_mm,,,True
+local,025,form,poor scan,margins,clear,clear,True
+local,026,form,poor scan,report_id,DP-2024-874108,DP-2024-874108,True
+local,026,form,poor scan,patient_code,SYN-64924,SYN-64924,True
+local,026,form,poor scan,specimen_date,2024-12-05,2024-12-05,True
+local,026,form,poor scan,body_site,lower extremity,lower extremity,True
+local,026,form,poor scan,diagnosis,bcc,bcc,True
+local,026,form,poor scan,breslow_mm,,,True
+local,026,form,poor scan,margins,clear,clear,True
+local,027,form,poor scan,report_id,DP-2024-056394,DP-2024-056394,True
+local,027,form,poor scan,patient_code,SYN-78348,SYN-78348,True
+local,027,form,poor scan,specimen_date,2024-07-10,2024-07-10,True
+local,027,form,poor scan,body_site,acral,acral,True
+local,027,form,poor scan,diagnosis,akiec,akiec,True
+local,027,form,poor scan,breslow_mm,,,True
+local,027,form,poor scan,margins,clear,clear,True
+local,028,form,poor scan,report_id,DP-2026-967482,DP-2026-967482,True
+local,028,form,poor scan,patient_code,SYN-85700,SYN-85700,True
+local,028,form,poor scan,specimen_date,2026-04-21,2026-04-21,True
+local,028,form,poor scan,body_site,hand,hand,True
+local,028,form,poor scan,diagnosis,nv,nv,True
+local,028,form,poor scan,breslow_mm,,,True
+local,028,form,poor scan,margins,clear,clear,True
+local,029,form,poor scan,report_id,DP-2026-870058,DP-2026-870058,True
+local,029,form,poor scan,patient_code,SYN-56086,SYN-56086,True
+local,029,form,poor scan,specimen_date,2026-07-15,2026-07-15,True
+local,029,form,poor scan,body_site,ear,ear,True
+local,029,form,poor scan,diagnosis,akiec,akiec,True
+local,029,form,poor scan,breslow_mm,,,True
+local,029,form,poor scan,margins,clear,clear,True
+local,030,form,photo,report_id,DP-2025-016632,DP-2025-016632,True
+local,030,form,photo,patient_code,SYN-92127,SYN-92127,True
+local,030,form,photo,specimen_date,2025-09-14,2025-09-14,True
+local,030,form,photo,body_site,upper extremity,upper extremity,True
+local,030,form,photo,diagnosis,bcc,bcc,True
+local,030,form,photo,breslow_mm,,,True
+local,030,form,photo,margins,clear,clear,True
+local,031,form,photo,report_id,DP-2024-703598,DP-2024-703598,True
+local,031,form,photo,patient_code,SYN-65683,SYN-65683,True
+local,031,form,photo,specimen_date,2024-09-03,2024-09-03,True
+local,031,form,photo,body_site,acral,acral,True
+local,031,form,photo,diagnosis,df,df,True
+local,031,form,photo,breslow_mm,,,True
+local,031,form,photo,margins,clear,clear,True
+local,032,form,photo,report_id,DP-2025-269459,DP-2025-269459,True
+local,032,form,photo,patient_code,SYN-85838,SYN-85838,True
+local,032,form,photo,specimen_date,2025-05-09,2025-05-09,True
+local,032,form,photo,body_site,back,back,True
+local,032,form,photo,diagnosis,akiec,akiec,True
+local,032,form,photo,breslow_mm,,,True
+local,032,form,photo,margins,clear,clear,True
+local,033,form,photo,report_id,DP-2024-701703,DP-2024-701703,True
+local,033,form,photo,patient_code,SYN-84171,SYN-84171,True
+local,033,form,photo,specimen_date,2024-09-05,2024-09-05,True
+local,033,form,photo,body_site,lower extremity,lower extremity,True
+local,033,form,photo,diagnosis,bkl,bkl,True
+local,033,form,photo,breslow_mm,,,True
+local,033,form,photo,margins,involved,involved,True
+local,034,form,photo,report_id,DP-2026-614716,DP-2026-614716,True
+local,034,form,photo,patient_code,SYN-20746,SYN-20746,True
+local,034,form,photo,specimen_date,2026-03-27,2026-03-27,True
+local,034,form,photo,body_site,upper extremity,upper extremity,True
+local,034,form,photo,diagnosis,bcc,bcc,True
+local,034,form,photo,breslow_mm,,,True
+local,034,form,photo,margins,clear,clear,True
+local,035,form,photo,report_id,DP-2026-666630,DP-2026-666630,True
+local,035,form,photo,patient_code,SYN-83271,SYN-83271,True
+local,035,form,photo,specimen_date,2026-06-14,2026-06-14,True
+local,035,form,photo,body_site,lower extremity,lower extremity,True
+local,035,form,photo,diagnosis,mel,mel,True
+local,035,form,photo,breslow_mm,2.1,2.1,True
+local,035,form,photo,margins,clear,clear,True
+local,036,form,photo,report_id,DP-2025-207394,DP-2025-207394,True
+local,036,form,photo,patient_code,SYN-52037,SYN-52037,True
+local,036,form,photo,specimen_date,2025-05-12,2025-05-12,True
+local,036,form,photo,body_site,back,back,True
+local,036,form,photo,diagnosis,akiec,akiec,True
+local,036,form,photo,breslow_mm,,,True
+local,036,form,photo,margins,clear,clear,True
+local,037,form,photo,report_id,DP-2026-288620,DP-2026-288620,True
+local,037,form,photo,patient_code,SYN-29382,SYN-29382,True
+local,037,form,photo,specimen_date,2026-01-05,2026-01-05,True
+local,037,form,photo,body_site,abdomen,abdomen,True
+local,037,form,photo,diagnosis,mel,mel,True
+local,037,form,photo,breslow_mm,2.3,2.3,True
+local,037,form,photo,margins,involved,involved,True
+local,038,form,photo,report_id,DP-2025-484198,DP-2025-484198,True
+local,038,form,photo,patient_code,SYN-12334,SYN-12334,True
+local,038,form,photo,specimen_date,2025-01-12,2025-01-12,True
+local,038,form,photo,body_site,scalp,scalp,True
+local,038,form,photo,diagnosis,mel,mel,True
+local,038,form,photo,breslow_mm,2.5,2.5,True
+local,038,form,photo,margins,clear,clear,True
+local,039,form,photo,report_id,DP-2025-559209,DP-2025-559209,True
+local,039,form,photo,patient_code,SYN-51059,SYN-51059,True
+local,039,form,photo,specimen_date,2025-04-09,2025-04-09,True
+local,039,form,photo,body_site,chest,chest,True
+local,039,form,photo,diagnosis,mel,mel,True
+local,039,form,photo,breslow_mm,2.3,2.3,True
+local,039,form,photo,margins,clear,clear,True
+local,040,table,digital,report_id,DP-2026-668759,DP-2026-668759,True
+local,040,table,digital,patient_code,SYN-14925,SYN-14925,True
+local,040,table,digital,specimen_date,2026-04-05,2026-04-05,True
+local,040,table,digital,body_site,lower extremity,lower extremity,True
+local,040,table,digital,diagnosis,akiec,akiec,True
+local,040,table,digital,breslow_mm,,,True
+local,040,table,digital,margins,clear,clear,True
+local,041,table,digital,report_id,DP-2025-577939,DP-2025-577939,True
+local,041,table,digital,patient_code,SYN-92030,SYN-92030,True
+local,041,table,digital,specimen_date,2025-03-12,2025-03-12,True
+local,041,table,digital,body_site,face,face,True
+local,041,table,digital,diagnosis,df,df,True
+local,041,table,digital,breslow_mm,,,True
+local,041,table,digital,margins,involved,involved,True
+local,042,table,digital,report_id,DP-2025-640717,DP-2025-640717,True
+local,042,table,digital,patient_code,SYN-80983,SYN-80983,True
+local,042,table,digital,specimen_date,2025-12-06,2025-12-06,True
+local,042,table,digital,body_site,acral,acral,True
+local,042,table,digital,diagnosis,bkl,bkl,True
+local,042,table,digital,breslow_mm,,,True
+local,042,table,digital,margins,clear,clear,True
+local,043,table,digital,report_id,DP-2025-738976,DP-2025-738976,True
+local,043,table,digital,patient_code,SYN-71573,SYN-71573,True
+local,043,table,digital,specimen_date,2025-10-22,2025-10-22,True
+local,043,table,digital,body_site,trunk,trunk,True
+local,043,table,digital,diagnosis,akiec,akiec,True
+local,043,table,digital,breslow_mm,,,True
+local,043,table,digital,margins,clear,clear,True
+local,044,table,digital,report_id,DP-2026-651896,DP-2026-651896,True
+local,044,table,digital,patient_code,SYN-26562,SYN-26562,True
+local,044,table,digital,specimen_date,2026-07-29,2026-07-29,True
+local,044,table,digital,body_site,trunk,trunk,True
+local,044,table,digital,diagnosis,akiec,akiec,True
+local,044,table,digital,breslow_mm,,,True
+local,044,table,digital,margins,clear,clear,True
+local,045,table,digital,report_id,DP-2025-108198,DP-2025-108198,True
+local,045,table,digital,patient_code,SYN-41841,SYN-41841,True
+local,045,table,digital,specimen_date,2025-08-12,2025-08-12,True
+local,045,table,digital,body_site,lower extremity,lower extremity,True
+local,045,table,digital,diagnosis,nv,nv,True
+local,045,table,digital,breslow_mm,,,True
+local,045,table,digital,margins,clear,clear,True
+local,046,table,digital,report_id,DP-2024-491499,DP-2024-491499,True
+local,046,table,digital,patient_code,SYN-42267,SYN-42267,True
+local,046,table,digital,specimen_date,2024-01-24,2024-01-24,True
+local,046,table,digital,body_site,face,face,True
+local,046,table,digital,diagnosis,bcc,bcc,True
+local,046,table,digital,breslow_mm,,,True
+local,046,table,digital,margins,clear,clear,True
+local,047,table,digital,report_id,DP-2026-610781,DP-2026-610781,True
+local,047,table,digital,patient_code,SYN-54006,SYN-54006,True
+local,047,table,digital,specimen_date,2026-08-22,2026-08-22,True
+local,047,table,digital,body_site,abdomen,abdomen,True
+local,047,table,digital,diagnosis,bkl,bkl,True
+local,047,table,digital,breslow_mm,,,True
+local,047,table,digital,margins,clear,clear,True
+local,048,table,digital,report_id,DP-2025-310303,DP-2025-310303,True
+local,048,table,digital,patient_code,SYN-69416,SYN-69416,True
+local,048,table,digital,specimen_date,2025-03-01,2025-03-01,True
+local,048,table,digital,body_site,foot,foot,True
+local,048,table,digital,diagnosis,bkl,bkl,True
+local,048,table,digital,breslow_mm,,,True
+local,048,table,digital,margins,clear,clear,True
+local,049,table,digital,report_id,DP-2026-678935,DP-2026-678935,True
+local,049,table,digital,patient_code,SYN-58638,SYN-58638,True
+local,049,table,digital,specimen_date,2026-01-25,2026-01-25,True
+local,049,table,digital,body_site,face,face,True
+local,049,table,digital,diagnosis,mel,mel,True
+local,049,table,digital,breslow_mm,2.3,2.3,True
+local,049,table,digital,margins,clear,clear,True
+local,050,table,scanned,report_id,DP-2026-848989,DP-2026-848989,True
+local,050,table,scanned,patient_code,SYN-75927,SYN-75927,True
+local,050,table,scanned,specimen_date,2026-07-16,2026-07-16,True
+local,050,table,scanned,body_site,hand,hand,True
+local,050,table,scanned,diagnosis,bkl,bkl,True
+local,050,table,scanned,breslow_mm,,,True
+local,050,table,scanned,margins,clear,clear,True
+local,051,table,scanned,report_id,DP-2025-265652,DP-2025-265652,True
+local,051,table,scanned,patient_code,SYN-80242,SYN-80242,True
+local,051,table,scanned,specimen_date,2025-09-23,2025-09-23,True
+local,051,table,scanned,body_site,hand,hand,True
+local,051,table,scanned,diagnosis,bkl,bkl,True
+local,051,table,scanned,breslow_mm,,,True
+local,051,table,scanned,margins,clear,clear,True
+local,052,table,scanned,report_id,DP-2025-821640,DP-2025-821640,True
+local,052,table,scanned,patient_code,SYN-89684,SYN-89684,True
+local,052,table,scanned,specimen_date,2025-03-20,2025-03-20,True
+local,052,table,scanned,body_site,abdomen,abdomen,True
+local,052,table,scanned,diagnosis,bcc,bcc,True
+local,052,table,scanned,breslow_mm,,,True
+local,052,table,scanned,margins,clear,clear,True
+local,053,table,scanned,report_id,DP-2026-949952,DP-2026-949952,True
+local,053,table,scanned,patient_code,SYN-37815,SYN-37815,True
+local,053,table,scanned,specimen_date,2026-04-25,2026-04-25,True
+local,053,table,scanned,body_site,neck,neck,True
+local,053,table,scanned,diagnosis,vasc,vasc,True
+local,053,table,scanned,breslow_mm,,,True
+local,053,table,scanned,margins,clear,clear,True
+local,054,table,scanned,report_id,DP-2024-507426,DP-2024-507426,True
+local,054,table,scanned,patient_code,SYN-61111,SYN-61111,True
+local,054,table,scanned,specimen_date,2024-03-09,2024-03-09,True
+local,054,table,scanned,body_site,hand,hand,True
+local,054,table,scanned,diagnosis,df,df,True
+local,054,table,scanned,breslow_mm,,,True
+local,054,table,scanned,margins,involved,involved,True
+local,055,table,scanned,report_id,DP-2024-593923,DP-2024-593923,True
+local,055,table,scanned,patient_code,SYN-31632,SYN-31632,True
+local,055,table,scanned,specimen_date,2024-03-21,2024-03-21,True
+local,055,table,scanned,body_site,abdomen,abdomen,True
+local,055,table,scanned,diagnosis,mel,mel,True
+local,055,table,scanned,breslow_mm,4.3,4.3,True
+local,055,table,scanned,margins,clear,clear,True
+local,056,table,scanned,report_id,DP-2026-611336,DP-2026-611336,True
+local,056,table,scanned,patient_code,SYN-91081,SYN-91081,True
+local,056,table,scanned,specimen_date,2026-03-25,2026-03-25,True
+local,056,table,scanned,body_site,acral,acral,True
+local,056,table,scanned,diagnosis,df,df,True
+local,056,table,scanned,breslow_mm,,,True
+local,056,table,scanned,margins,clear,clear,True
+local,057,table,scanned,report_id,DP-2024-645754,DP-2024-645754,True
+local,057,table,scanned,patient_code,SYN-89265,SYN-89265,True
+local,057,table,scanned,specimen_date,2024-08-16,2024-08-16,True
+local,057,table,scanned,body_site,genital,genital,True
+local,057,table,scanned,diagnosis,mel,mel,True
+local,057,table,scanned,breslow_mm,2.7,2.7,True
+local,057,table,scanned,margins,clear,clear,True
+local,058,table,scanned,report_id,DP-2025-809916,DP-2025-809916,True
+local,058,table,scanned,patient_code,SYN-17473,SYN-17473,True
+local,058,table,scanned,specimen_date,2025-08-24,2025-08-24,True
+local,058,table,scanned,body_site,foot,foot,True
+local,058,table,scanned,diagnosis,df,df,True
+local,058,table,scanned,breslow_mm,,,True
+local,058,table,scanned,margins,clear,clear,True
+local,059,table,scanned,report_id,DP-2026-872135,DP-2026-872135,True
+local,059,table,scanned,patient_code,SYN-79354,SYN-79354,True
+local,059,table,scanned,specimen_date,2026-01-01,2026-01-01,True
+local,059,table,scanned,body_site,hand,hand,True
+local,059,table,scanned,diagnosis,nv,nv,True
+local,059,table,scanned,breslow_mm,,,True
+local,059,table,scanned,margins,clear,clear,True
+local,060,table,poor scan,report_id,DP-2026-546989,DP-2026-546989,True
+local,060,table,poor scan,patient_code,SYN-15281,SYN-15281,True
+local,060,table,poor scan,specimen_date,2026-01-02,2026-01-02,True
+local,060,table,poor scan,body_site,acral,acral,True
+local,060,table,poor scan,diagnosis,akiec,akiec,True
+local,060,table,poor scan,breslow_mm,,,True
+local,060,table,poor scan,margins,clear,clear,True
+local,061,table,poor scan,report_id,DP-2025-900955,DP-2025-900955,True
+local,061,table,poor scan,patient_code,SYN-26884,SYN-26884,True
+local,061,table,poor scan,specimen_date,2025-03-16,2025-03-16,True
+local,061,table,poor scan,body_site,face,face,True
+local,061,table,poor scan,diagnosis,bkl,,False
+local,061,table,poor scan,breslow_mm,,,True
+local,061,table,poor scan,margins,involved,involved,True
+local,062,table,poor scan,report_id,DP-2026-159420,DP-2026-159420,True
+local,062,table,poor scan,patient_code,SYN-43112,SYN-43112,True
+local,062,table,poor scan,specimen_date,2026-06-27,2026-06-27,True
+local,062,table,poor scan,body_site,neck,neck,True
+local,062,table,poor scan,diagnosis,mel,mel,True
+local,062,table,poor scan,breslow_mm,0.2,0.2,True
+local,062,table,poor scan,margins,clear,clear,True
+local,063,table,poor scan,report_id,DP-2025-461929,DP-2025-461929,True
+local,063,table,poor scan,patient_code,SYN-37875,SYN-37875,True
+local,063,table,poor scan,specimen_date,2025-02-06,2025-02-06,True
+local,063,table,poor scan,body_site,ear,ear,True
+local,063,table,poor scan,diagnosis,vasc,vasc,True
+local,063,table,poor scan,breslow_mm,,,True
+local,063,table,poor scan,margins,clear,clear,True
+local,064,table,poor scan,report_id,DP-2024-585650,DP-2024-585650,True
+local,064,table,poor scan,patient_code,SYN-89751,SYN-89751,True
+local,064,table,poor scan,specimen_date,2024-05-03,2024-05-03,True
+local,064,table,poor scan,body_site,hand,hand,True
+local,064,table,poor scan,diagnosis,mel,mel,True
+local,064,table,poor scan,breslow_mm,3.8,3.8,True
+local,064,table,poor scan,margins,involved,involved,True
+local,065,table,poor scan,report_id,DP-2024-982168,DP-2024-982168,True
+local,065,table,poor scan,patient_code,SYN-93316,SYN-93316,True
+local,065,table,poor scan,specimen_date,2024-01-13,,False
+local,065,table,poor scan,body_site,face,face,True
+local,065,table,poor scan,diagnosis,vasc,vasc,True
+local,065,table,poor scan,breslow_mm,,,True
+local,065,table,poor scan,margins,clear,clear,True
+local,066,table,poor scan,report_id,DP-2026-745744,DP-2026-745744,True
+local,066,table,poor scan,patient_code,SYN-76170,SYN-76170,True
+local,066,table,poor scan,specimen_date,2026-10-02,2026-10-02,True
+local,066,table,poor scan,body_site,acral,acral,True
+local,066,table,poor scan,diagnosis,nv,nv,True
+local,066,table,poor scan,breslow_mm,,,True
+local,066,table,poor scan,margins,clear,clear,True
+local,067,table,poor scan,report_id,DP-2025-727579,DP-2025-727579,True
+local,067,table,poor scan,patient_code,SYN-54779,SYN-54779,True
+local,067,table,poor scan,specimen_date,2025-05-18,2025-05-18,True
+local,067,table,poor scan,body_site,foot,foot,True
+local,067,table,poor scan,diagnosis,bkl,bkl,True
+local,067,table,poor scan,breslow_mm,,,True
+local,067,table,poor scan,margins,clear,clear,True
+local,068,table,poor scan,report_id,DP-2024-148670,DP-2024-148670,True
+local,068,table,poor scan,patient_code,SYN-96179,SYN-96179,True
+local,068,table,poor scan,specimen_date,2024-11-08,2024-11-08,True
+local,068,table,poor scan,body_site,trunk,trunk,True
+local,068,table,poor scan,diagnosis,bkl,bkl,True
+local,068,table,poor scan,breslow_mm,,,True
+local,068,table,poor scan,margins,clear,clear,True
+local,069,table,poor scan,report_id,DP-2024-974578,DP-2024-974578,True
+local,069,table,poor scan,patient_code,SYN-81366,SYN-81366,True
+local,069,table,poor scan,specimen_date,2024-03-29,2024-03-29,True
+local,069,table,poor scan,body_site,hand,hand,True
+local,069,table,poor scan,diagnosis,vasc,vasc,True
+local,069,table,poor scan,breslow_mm,,,True
+local,069,table,poor scan,margins,clear,clear,True
+local,070,table,photo,report_id,DP-2024-110003,DP-2024-110003,True
+local,070,table,photo,patient_code,SYN-37227,SYN-37227,True
+local,070,table,photo,specimen_date,2024-08-29,2024-08-29,True
+local,070,table,photo,body_site,upper extremity,upper extremity,True
+local,070,table,photo,diagnosis,vasc,vasc,True
+local,070,table,photo,breslow_mm,,,True
+local,070,table,photo,margins,clear,clear,True
+local,071,table,photo,report_id,DP-2024-276129,DP-2024-276129,True
+local,071,table,photo,patient_code,SYN-65507,SYN-65507,True
+local,071,table,photo,specimen_date,2024-08-08,2024-08-08,True
+local,071,table,photo,body_site,back,back,True
+local,071,table,photo,diagnosis,bcc,bcc,True
+local,071,table,photo,breslow_mm,,,True
+local,071,table,photo,margins,clear,clear,True
+local,072,table,photo,report_id,DP-2026-351393,DP-2026-351393,True
+local,072,table,photo,patient_code,SYN-31919,SYN-31919,True
+local,072,table,photo,specimen_date,2026-05-15,2026-05-15,True
+local,072,table,photo,body_site,neck,neck,True
+local,072,table,photo,diagnosis,mel,mel,True
+local,072,table,photo,breslow_mm,2.6,2.6,True
+local,072,table,photo,margins,clear,clear,True
+local,073,table,photo,report_id,DP-2025-283770,DP-2025-283770,True
+local,073,table,photo,patient_code,SYN-78046,SYN-78046,True
+local,073,table,photo,specimen_date,2025-07-27,2025-07-27,True
+local,073,table,photo,body_site,abdomen,abdomen,True
+local,073,table,photo,diagnosis,nv,nv,True
+local,073,table,photo,breslow_mm,,,True
+local,073,table,photo,margins,clear,clear,True
+local,074,table,photo,report_id,DP-2025-930789,DP-2025-930789,True
+local,074,table,photo,patient_code,SYN-88051,SYN-88051,True
+local,074,table,photo,specimen_date,2025-03-17,2025-03-17,True
+local,074,table,photo,body_site,ear,ear,True
+local,074,table,photo,diagnosis,vasc,vasc,True
+local,074,table,photo,breslow_mm,,,True
+local,074,table,photo,margins,clear,clear,True
+local,075,table,photo,report_id,DP-2024-086546,DP-2024-086546,True
+local,075,table,photo,patient_code,SYN-41754,SYN-41754,True
+local,075,table,photo,specimen_date,2024-03-26,2024-03-26,True
+local,075,table,photo,body_site,trunk,trunk,True
+local,075,table,photo,diagnosis,vasc,vasc,True
+local,075,table,photo,breslow_mm,,,True
+local,075,table,photo,margins,clear,clear,True
+local,076,table,photo,report_id,DP-2025-579516,DP-2025-579516,True
+local,076,table,photo,patient_code,SYN-90734,SYN-90734,True
+local,076,table,photo,specimen_date,2025-04-10,2025-04-10,True
+local,076,table,photo,body_site,lower extremity,lower extremity,True
+local,076,table,photo,diagnosis,bkl,bkl,True
+local,076,table,photo,breslow_mm,,,True
+local,076,table,photo,margins,clear,clear,True
+local,077,table,photo,report_id,DP-2025-680327,DP-2025-680327,True
+local,077,table,photo,patient_code,SYN-94446,SYN-94446,True
+local,077,table,photo,specimen_date,2025-07-12,2025-07-12,True
+local,077,table,photo,body_site,scalp,scalp,True
+local,077,table,photo,diagnosis,bcc,bcc,True
+local,077,table,photo,breslow_mm,,,True
+local,077,table,photo,margins,clear,clear,True
+local,078,table,photo,report_id,DP-2024-707233,DP-2024-707233,True
+local,078,table,photo,patient_code,SYN-79709,SYN-79709,True
+local,078,table,photo,specimen_date,2024-09-19,2024-09-19,True
+local,078,table,photo,body_site,lower extremity,lower extremity,True
+local,078,table,photo,diagnosis,nv,nv,True
+local,078,table,photo,breslow_mm,,,True
+local,078,table,photo,margins,clear,clear,True
+local,079,table,photo,report_id,DP-2025-733951,DP-2025-733951,True
+local,079,table,photo,patient_code,SYN-59352,SYN-59352,True
+local,079,table,photo,specimen_date,2025-07-17,2025-07-17,True
+local,079,table,photo,body_site,scalp,scalp,True
+local,079,table,photo,diagnosis,akiec,akiec,True
+local,079,table,photo,breslow_mm,,,True
+local,079,table,photo,margins,clear,clear,True
+local,080,narrative,digital,report_id,DP-2025-116544,DP-2025-116544,True
+local,080,narrative,digital,patient_code,SYN-55587,SYN-55587,True
+local,080,narrative,digital,specimen_date,2025-07-18,2025-07-18,True
+local,080,narrative,digital,body_site,acral,acral,True
+local,080,narrative,digital,diagnosis,df,df,True
+local,080,narrative,digital,breslow_mm,,,True
+local,080,narrative,digital,margins,clear,clear,True
+local,081,narrative,digital,report_id,DP-2025-317654,DP-2025-317654,True
+local,081,narrative,digital,patient_code,SYN-57094,SYN-57094,True
+local,081,narrative,digital,specimen_date,2025-03-14,2025-03-14,True
+local,081,narrative,digital,body_site,trunk,trunk,True
+local,081,narrative,digital,diagnosis,mel,mel,True
+local,081,narrative,digital,breslow_mm,3.6,3.6,True
+local,081,narrative,digital,margins,clear,clear,True
+local,082,narrative,digital,report_id,DP-2025-900764,DP-2025-900764,True
+local,082,narrative,digital,patient_code,SYN-10139,SYN-10139,True
+local,082,narrative,digital,specimen_date,2025-07-30,2025-07-30,True
+local,082,narrative,digital,body_site,face,face,True
+local,082,narrative,digital,diagnosis,vasc,vasc,True
+local,082,narrative,digital,breslow_mm,,,True
+local,082,narrative,digital,margins,clear,clear,True
+local,083,narrative,digital,report_id,DP-2026-077425,DP-2026-077425,True
+local,083,narrative,digital,patient_code,SYN-50036,SYN-50036,True
+local,083,narrative,digital,specimen_date,2026-04-22,2026-04-22,True
+local,083,narrative,digital,body_site,ear,ear,True
+local,083,narrative,digital,diagnosis,bkl,bkl,True
+local,083,narrative,digital,breslow_mm,,,True
+local,083,narrative,digital,margins,clear,clear,True
+local,084,narrative,digital,report_id,DP-2024-011676,DP-2024-011676,True
+local,084,narrative,digital,patient_code,SYN-51493,SYN-51493,True
+local,084,narrative,digital,specimen_date,2024-03-26,2024-03-26,True
+local,084,narrative,digital,body_site,neck,neck,True
+local,084,narrative,digital,diagnosis,mel,mel,True
+local,084,narrative,digital,breslow_mm,1.1,1.1,True
+local,084,narrative,digital,margins,involved,involved,True
+local,085,narrative,digital,report_id,DP-2024-269629,DP-2024-269629,True
+local,085,narrative,digital,patient_code,SYN-35733,SYN-35733,True
+local,085,narrative,digital,specimen_date,2024-10-16,2024-10-16,True
+local,085,narrative,digital,body_site,abdomen,abdomen,True
+local,085,narrative,digital,diagnosis,nv,nv,True
+local,085,narrative,digital,breslow_mm,,,True
+local,085,narrative,digital,margins,clear,clear,True
+local,086,narrative,digital,report_id,DP-2024-441949,DP-2024-441949,True
+local,086,narrative,digital,patient_code,SYN-97124,SYN-97124,True
+local,086,narrative,digital,specimen_date,2024-02-20,2024-02-20,True
+local,086,narrative,digital,body_site,lower extremity,lower extremity,True
+local,086,narrative,digital,diagnosis,nv,nv,True
+local,086,narrative,digital,breslow_mm,,,True
+local,086,narrative,digital,margins,involved,involved,True
+local,087,narrative,digital,report_id,DP-2025-434482,DP-2025-434482,True
+local,087,narrative,digital,patient_code,SYN-14498,SYN-14498,True
+local,087,narrative,digital,specimen_date,2025-03-25,2025-03-25,True
+local,087,narrative,digital,body_site,foot,foot,True
+local,087,narrative,digital,diagnosis,df,df,True
+local,087,narrative,digital,breslow_mm,,,True
+local,087,narrative,digital,margins,clear,clear,True
+local,088,narrative,digital,report_id,DP-2025-797528,DP-2025-797528,True
+local,088,narrative,digital,patient_code,SYN-96763,SYN-96763,True
+local,088,narrative,digital,specimen_date,2025-05-19,2025-05-19,True
+local,088,narrative,digital,body_site,back,back,True
+local,088,narrative,digital,diagnosis,vasc,vasc,True
+local,088,narrative,digital,breslow_mm,,,True
+local,088,narrative,digital,margins,involved,involved,True
+local,089,narrative,digital,report_id,DP-2025-357115,DP-2025-357115,True
+local,089,narrative,digital,patient_code,SYN-91365,SYN-91365,True
+local,089,narrative,digital,specimen_date,2025-04-13,2025-04-13,True
+local,089,narrative,digital,body_site,hand,hand,True
+local,089,narrative,digital,diagnosis,akiec,akiec,True
+local,089,narrative,digital,breslow_mm,,,True
+local,089,narrative,digital,margins,involved,involved,True
+local,090,narrative,scanned,report_id,DP-2026-373656,DP-2026-373656,True
+local,090,narrative,scanned,patient_code,SYN-87380,SYN-87380,True
+local,090,narrative,scanned,specimen_date,2026-11-27,2026-11-27,True
+local,090,narrative,scanned,body_site,back,back,True
+local,090,narrative,scanned,diagnosis,bcc,bcc,True
+local,090,narrative,scanned,breslow_mm,,,True
+local,090,narrative,scanned,margins,involved,involved,True
+local,091,narrative,scanned,report_id,DP-2025-509509,DP-2025-509509,True
+local,091,narrative,scanned,patient_code,SYN-28126,SYN-28126,True
+local,091,narrative,scanned,specimen_date,2025-07-28,2025-07-28,True
+local,091,narrative,scanned,body_site,lower extremity,lower extremity,True
+local,091,narrative,scanned,diagnosis,mel,mel,True
+local,091,narrative,scanned,breslow_mm,2.4,,False
+local,091,narrative,scanned,margins,involved,involved,True
+local,092,narrative,scanned,report_id,DP-2026-475556,DP-2026-475556,True
+local,092,narrative,scanned,patient_code,SYN-76107,SYN-76107,True
+local,092,narrative,scanned,specimen_date,2026-05-24,2026-05-24,True
+local,092,narrative,scanned,body_site,foot,foot,True
+local,092,narrative,scanned,diagnosis,bkl,bkl,True
+local,092,narrative,scanned,breslow_mm,,,True
+local,092,narrative,scanned,margins,clear,clear,True
+local,093,narrative,scanned,report_id,DP-2024-545035,DP-2024-545035,True
+local,093,narrative,scanned,patient_code,SYN-74996,SYN-74996,True
+local,093,narrative,scanned,specimen_date,2024-07-28,2024-07-28,True
+local,093,narrative,scanned,body_site,lower extremity,lower extremity,True
+local,093,narrative,scanned,diagnosis,vasc,vasc,True
+local,093,narrative,scanned,breslow_mm,,,True
+local,093,narrative,scanned,margins,clear,clear,True
+local,094,narrative,scanned,report_id,DP-2025-344580,DP-2025-344580,True
+local,094,narrative,scanned,patient_code,SYN-89822,SYN-89822,True
+local,094,narrative,scanned,specimen_date,2025-01-01,2025-01-01,True
+local,094,narrative,scanned,body_site,acral,acral,True
+local,094,narrative,scanned,diagnosis,bkl,bkl,True
+local,094,narrative,scanned,breslow_mm,,,True
+local,094,narrative,scanned,margins,clear,clear,True
+local,095,narrative,scanned,report_id,DP-2026-602219,DP-2026-602219,True
+local,095,narrative,scanned,patient_code,SYN-83194,SYN-83194,True
+local,095,narrative,scanned,specimen_date,2026-11-29,2026-11-29,True
+local,095,narrative,scanned,body_site,scalp,scalp,True
+local,095,narrative,scanned,diagnosis,vasc,vasc,True
+local,095,narrative,scanned,breslow_mm,,,True
+local,095,narrative,scanned,margins,involved,involved,True
+local,096,narrative,scanned,report_id,DP-2024-337161,DP-2024-337161,True
+local,096,narrative,scanned,patient_code,SYN-38059,SYN-38059,True
+local,096,narrative,scanned,specimen_date,2024-10-25,2024-10-25,True
+local,096,narrative,scanned,body_site,face,face,True
+local,096,narrative,scanned,diagnosis,bkl,bkl,True
+local,096,narrative,scanned,breslow_mm,,,True
+local,096,narrative,scanned,margins,clear,clear,True
+local,097,narrative,scanned,report_id,DP-2025-524103,DP-2025-524103,True
+local,097,narrative,scanned,patient_code,SYN-96144,SYN-96144,True
+local,097,narrative,scanned,specimen_date,2025-11-02,2025-11-02,True
+local,097,narrative,scanned,body_site,neck,neck,True
+local,097,narrative,scanned,diagnosis,bcc,bcc,True
+local,097,narrative,scanned,breslow_mm,,,True
+local,097,narrative,scanned,margins,clear,clear,True
+local,098,narrative,scanned,report_id,DP-2025-154442,DP-2025-154442,True
+local,098,narrative,scanned,patient_code,SYN-82551,SYN-82551,True
+local,098,narrative,scanned,specimen_date,2025-05-21,2025-05-21,True
+local,098,narrative,scanned,body_site,face,face,True
+local,098,narrative,scanned,diagnosis,bcc,bcc,True
+local,098,narrative,scanned,breslow_mm,,,True
+local,098,narrative,scanned,margins,clear,clear,True
+local,099,narrative,scanned,report_id,DP-2026-942940,DP-2026-942940,True
+local,099,narrative,scanned,patient_code,SYN-61099,SYN-61099,True
+local,099,narrative,scanned,specimen_date,2026-05-06,2026-05-06,True
+local,099,narrative,scanned,body_site,trunk,trunk,True
+local,099,narrative,scanned,diagnosis,bcc,bcc,True
+local,099,narrative,scanned,breslow_mm,,,True
+local,099,narrative,scanned,margins,clear,clear,True
+local,100,narrative,poor scan,report_id,DP-2026-680964,,False
+local,100,narrative,poor scan,patient_code,SYN-56939,,False
+local,100,narrative,poor scan,specimen_date,2026-10-10,,False
+local,100,narrative,poor scan,body_site,genital,genital,True
+local,100,narrative,poor scan,diagnosis,mel,mel,True
+local,100,narrative,poor scan,breslow_mm,1.2,1.2,True
+local,100,narrative,poor scan,margins,clear,clear,True
+local,101,narrative,poor scan,report_id,DP-2026-142520,DP-2026-142520,True
+local,101,narrative,poor scan,patient_code,SYN-89154,SYN-89154,True
+local,101,narrative,poor scan,specimen_date,2026-09-17,2026-09-17,True
+local,101,narrative,poor scan,body_site,acral,acral,True
+local,101,narrative,poor scan,diagnosis,mel,mel,True
+local,101,narrative,poor scan,breslow_mm,3.9,3.9,True
+local,101,narrative,poor scan,margins,involved,involved,True
+local,102,narrative,poor scan,report_id,DP-2025-536302,DP-2025-536302,True
+local,102,narrative,poor scan,patient_code,SYN-59501,SYN-59501,True
+local,102,narrative,poor scan,specimen_date,2025-03-30,2025-03-30,True
+local,102,narrative,poor scan,body_site,upper extremity,upper extremity,True
+local,102,narrative,poor scan,diagnosis,vasc,vasc,True
+local,102,narrative,poor scan,breslow_mm,,,True
+local,102,narrative,poor scan,margins,clear,clear,True
+local,103,narrative,poor scan,report_id,DP-2025-505625,DP-2025-505625,True
+local,103,narrative,poor scan,patient_code,SYN-76196,SYN-76196,True
+local,103,narrative,poor scan,specimen_date,2025-11-24,2025-11-24,True
+local,103,narrative,poor scan,body_site,lower extremity,lower extremity,True
+local,103,narrative,poor scan,diagnosis,mel,mel,True
+local,103,narrative,poor scan,breslow_mm,4.0,4.0,True
+local,103,narrative,poor scan,margins,clear,clear,True
+local,104,narrative,poor scan,report_id,DP-2026-855281,DP-2026-855281,True
+local,104,narrative,poor scan,patient_code,SYN-89902,SYN-89902,True
+local,104,narrative,poor scan,specimen_date,2026-08-06,2026-08-06,True
+local,104,narrative,poor scan,body_site,trunk,trunk,True
+local,104,narrative,poor scan,diagnosis,bcc,bcc,True
+local,104,narrative,poor scan,breslow_mm,,,True
+local,104,narrative,poor scan,margins,clear,clear,True
+local,105,narrative,poor scan,report_id,DP-2026-522041,DP-2026-522041,True
+local,105,narrative,poor scan,patient_code,SYN-26382,SYN-26382,True
+local,105,narrative,poor scan,specimen_date,2026-04-27,2026-04-27,True
+local,105,narrative,poor scan,body_site,upper extremity,upper extremity,True
+local,105,narrative,poor scan,diagnosis,vasc,vasc,True
+local,105,narrative,poor scan,breslow_mm,,,True
+local,105,narrative,poor scan,margins,involved,involved,True
+local,106,narrative,poor scan,report_id,DP-2024-444937,DP-2024-444937,True
+local,106,narrative,poor scan,patient_code,SYN-43538,SYN-43538,True
+local,106,narrative,poor scan,specimen_date,2024-06-29,2024-06-29,True
+local,106,narrative,poor scan,body_site,upper extremity,upper extremity,True
+local,106,narrative,poor scan,diagnosis,bcc,bcc,True
+local,106,narrative,poor scan,breslow_mm,,,True
+local,106,narrative,poor scan,margins,clear,clear,True
+local,107,narrative,poor scan,report_id,DP-2025-195076,DP-2025-195078,False
+local,107,narrative,poor scan,patient_code,SYN-72813,SYN-72813,True
+local,107,narrative,poor scan,specimen_date,2025-02-11,2025-02-11,True
+local,107,narrative,poor scan,body_site,lower extremity,lower extremity,True
+local,107,narrative,poor scan,diagnosis,vasc,vasc,True
+local,107,narrative,poor scan,breslow_mm,,,True
+local,107,narrative,poor scan,margins,clear,clear,True
+local,108,narrative,poor scan,report_id,DP-2024-570339,DP-2024-570339,True
+local,108,narrative,poor scan,patient_code,SYN-41995,SYN-41995,True
+local,108,narrative,poor scan,specimen_date,2024-01-04,2024-01-04,True
+local,108,narrative,poor scan,body_site,back,back,True
+local,108,narrative,poor scan,diagnosis,nv,nv,True
+local,108,narrative,poor scan,breslow_mm,,,True
+local,108,narrative,poor scan,margins,clear,clear,True
+local,109,narrative,poor scan,report_id,DP-2024-690230,DP-2024-690230,True
+local,109,narrative,poor scan,patient_code,SYN-87362,SYN-87362,True
+local,109,narrative,poor scan,specimen_date,2024-03-24,2024-03-24,True
+local,109,narrative,poor scan,body_site,ear,ear,True
+local,109,narrative,poor scan,diagnosis,akiec,akiec,True
+local,109,narrative,poor scan,breslow_mm,,,True
+local,109,narrative,poor scan,margins,clear,clear,True
+local,110,narrative,photo,report_id,DP-2024-993158,DP-2024-993158,True
+local,110,narrative,photo,patient_code,SYN-63552,SYN-63552,True
+local,110,narrative,photo,specimen_date,2024-07-16,2024-07-16,True
+local,110,narrative,photo,body_site,back,back,True
+local,110,narrative,photo,diagnosis,df,df,True
+local,110,narrative,photo,breslow_mm,,,True
+local,110,narrative,photo,margins,clear,clear,True
+local,111,narrative,photo,report_id,DP-2026-243567,DP-2026-243567,True
+local,111,narrative,photo,patient_code,SYN-94334,SYN-94334,True
+local,111,narrative,photo,specimen_date,2026-01-10,2026-01-10,True
+local,111,narrative,photo,body_site,chest,chest,True
+local,111,narrative,photo,diagnosis,vasc,vasc,True
+local,111,narrative,photo,breslow_mm,,,True
+local,111,narrative,photo,margins,clear,clear,True
+local,112,narrative,photo,report_id,DP-2024-457400,DP-2024-457400,True
+local,112,narrative,photo,patient_code,SYN-41383,SYN-41383,True
+local,112,narrative,photo,specimen_date,2024-11-25,2024-11-25,True
+local,112,narrative,photo,body_site,ear,ear,True
+local,112,narrative,photo,diagnosis,bcc,bcc,True
+local,112,narrative,photo,breslow_mm,,,True
+local,112,narrative,photo,margins,clear,clear,True
+local,113,narrative,photo,report_id,DP-2024-358475,DP-2024-358475,True
+local,113,narrative,photo,patient_code,SYN-86681,SYN-86681,True
+local,113,narrative,photo,specimen_date,2024-11-23,2024-11-23,True
+local,113,narrative,photo,body_site,hand,hand,True
+local,113,narrative,photo,diagnosis,vasc,vasc,True
+local,113,narrative,photo,breslow_mm,,,True
+local,113,narrative,photo,margins,clear,clear,True
+local,114,narrative,photo,report_id,DP-2025-956296,DP-2025-956296,True
+local,114,narrative,photo,patient_code,SYN-17241,SYN-17241,True
+local,114,narrative,photo,specimen_date,2025-08-21,2025-08-21,True
+local,114,narrative,photo,body_site,lower extremity,lower extremity,True
+local,114,narrative,photo,diagnosis,df,df,True
+local,114,narrative,photo,breslow_mm,,,True
+local,114,narrative,photo,margins,clear,clear,True
+local,115,narrative,photo,report_id,DP-2025-935528,DP-2025-935528,True
+local,115,narrative,photo,patient_code,SYN-94675,SYN-94675,True
+local,115,narrative,photo,specimen_date,2025-05-02,2025-05-02,True
+local,115,narrative,photo,body_site,foot,foot,True
+local,115,narrative,photo,diagnosis,akiec,akiec,True
+local,115,narrative,photo,breslow_mm,,,True
+local,115,narrative,photo,margins,clear,clear,True
+local,116,narrative,photo,report_id,DP-2024-872623,DP-2024-872623,True
+local,116,narrative,photo,patient_code,SYN-51601,SYN-51601,True
+local,116,narrative,photo,specimen_date,2024-11-19,2024-11-19,True
+local,116,narrative,photo,body_site,lower extremity,lower extremity,True
+local,116,narrative,photo,diagnosis,akiec,akiec,True
+local,116,narrative,photo,breslow_mm,,,True
+local,116,narrative,photo,margins,clear,clear,True
+local,117,narrative,photo,report_id,DP-2026-223743,DP-2026-223743,True
+local,117,narrative,photo,patient_code,SYN-68605,SYN-68605,True
+local,117,narrative,photo,specimen_date,2026-04-02,2026-04-02,True
+local,117,narrative,photo,body_site,lower extremity,lower extremity,True
+local,117,narrative,photo,diagnosis,bcc,bcc,True
+local,117,narrative,photo,breslow_mm,,,True
+local,117,narrative,photo,margins,clear,clear,True
+local,118,narrative,photo,report_id,DP-2026-438839,DP-2026-438839,True
+local,118,narrative,photo,patient_code,SYN-77709,SYN-77709,True
+local,118,narrative,photo,specimen_date,2026-05-11,2026-05-11,True
+local,118,narrative,photo,body_site,foot,foot,True
+local,118,narrative,photo,diagnosis,bkl,bkl,True
+local,118,narrative,photo,breslow_mm,,,True
+local,118,narrative,photo,margins,clear,clear,True
+local,119,narrative,photo,report_id,DP-2025-045150,DP-2025-045150,True
+local,119,narrative,photo,patient_code,SYN-20994,SYN-20994,True
+local,119,narrative,photo,specimen_date,2025-10-09,2025-10-09,True
+local,119,narrative,photo,body_site,acral,acral,True
+local,119,narrative,photo,diagnosis,bcc,bcc,True
+local,119,narrative,photo,breslow_mm,,,True
+local,119,narrative,photo,margins,involved,involved,True
+azure,000,form,digital,report_id,DP-2026-273042,DP-2026-273042,True
+azure,000,form,digital,patient_code,SYN-92029,SYN-92029,True
+azure,000,form,digital,specimen_date,2026-03-01,2026-03-01,True
+azure,000,form,digital,body_site,foot,foot,True
+azure,000,form,digital,diagnosis,vasc,vasc,True
+azure,000,form,digital,breslow_mm,,,True
+azure,000,form,digital,margins,clear,clear,True
+azure,001,form,digital,report_id,DP-2026-368179,DP-2026-368179,True
+azure,001,form,digital,patient_code,SYN-46476,SYN-46476,True
+azure,001,form,digital,specimen_date,2026-04-28,2026-04-28,True
+azure,001,form,digital,body_site,foot,foot,True
+azure,001,form,digital,diagnosis,mel,mel,True
+azure,001,form,digital,breslow_mm,1.0,1.0,True
+azure,001,form,digital,margins,clear,clear,True
+azure,002,form,digital,report_id,DP-2026-340540,DP-2026-340540,True
+azure,002,form,digital,patient_code,SYN-10491,SYN-10491,True
+azure,002,form,digital,specimen_date,2026-02-09,2026-02-09,True
+azure,002,form,digital,body_site,back,back,True
+azure,002,form,digital,diagnosis,vasc,vasc,True
+azure,002,form,digital,breslow_mm,,,True
+azure,002,form,digital,margins,clear,clear,True
+azure,003,form,digital,report_id,DP-2024-718223,DP-2024-718223,True
+azure,003,form,digital,patient_code,SYN-14508,SYN-14508,True
+azure,003,form,digital,specimen_date,2024-11-29,2024-11-29,True
+azure,003,form,digital,body_site,upper extremity,upper extremity,True
+azure,003,form,digital,diagnosis,bcc,bcc,True
+azure,003,form,digital,breslow_mm,,,True
+azure,003,form,digital,margins,clear,clear,True
+azure,004,form,digital,report_id,DP-2024-322623,DP-2024-322623,True
+azure,004,form,digital,patient_code,SYN-35928,SYN-35928,True
+azure,004,form,digital,specimen_date,2024-02-06,2024-02-06,True
+azure,004,form,digital,body_site,genital,genital,True
+azure,004,form,digital,diagnosis,mel,mel,True
+azure,004,form,digital,breslow_mm,2.4,2.4,True
+azure,004,form,digital,margins,clear,clear,True
+azure,005,form,digital,report_id,DP-2024-887604,DP-2024-887604,True
+azure,005,form,digital,patient_code,SYN-91844,SYN-91844,True
+azure,005,form,digital,specimen_date,2024-01-26,2024-01-26,True
+azure,005,form,digital,body_site,lower extremity,lower extremity,True
+azure,005,form,digital,diagnosis,akiec,akiec,True
+azure,005,form,digital,breslow_mm,,,True
+azure,005,form,digital,margins,clear,clear,True
+azure,006,form,digital,report_id,DP-2024-632571,DP-2024-632571,True
+azure,006,form,digital,patient_code,SYN-35291,SYN-35291,True
+azure,006,form,digital,specimen_date,2024-06-29,2024-06-29,True
+azure,006,form,digital,body_site,neck,neck,True
+azure,006,form,digital,diagnosis,df,df,True
+azure,006,form,digital,breslow_mm,,,True
+azure,006,form,digital,margins,clear,clear,True
+azure,007,form,digital,report_id,DP-2026-158624,DP-2026-158624,True
+azure,007,form,digital,patient_code,SYN-78611,SYN-78611,True
+azure,007,form,digital,specimen_date,2026-02-27,2026-02-27,True
+azure,007,form,digital,body_site,trunk,trunk,True
+azure,007,form,digital,diagnosis,mel,mel,True
+azure,007,form,digital,breslow_mm,0.2,0.2,True
+azure,007,form,digital,margins,involved,involved,True
+azure,008,form,digital,report_id,DP-2024-731816,DP-2024-731816,True
+azure,008,form,digital,patient_code,SYN-12310,SYN-12310,True
+azure,008,form,digital,specimen_date,2024-12-11,2024-12-11,True
+azure,008,form,digital,body_site,hand,hand,True
+azure,008,form,digital,diagnosis,nv,nv,True
+azure,008,form,digital,breslow_mm,,,True
+azure,008,form,digital,margins,clear,clear,True
+azure,009,form,digital,report_id,DP-2026-226245,DP-2026-226245,True
+azure,009,form,digital,patient_code,SYN-50747,SYN-50747,True
+azure,009,form,digital,specimen_date,2026-02-12,2026-02-12,True
+azure,009,form,digital,body_site,trunk,trunk,True
+azure,009,form,digital,diagnosis,mel,mel,True
+azure,009,form,digital,breslow_mm,1.8,1.8,True
+azure,009,form,digital,margins,clear,clear,True
+azure,010,form,scanned,report_id,DP-2026-454790,DP-2026-454790,True
+azure,010,form,scanned,patient_code,SYN-40259,SYN-40259,True
+azure,010,form,scanned,specimen_date,2026-09-13,2026-09-13,True
+azure,010,form,scanned,body_site,back,back,True
+azure,010,form,scanned,diagnosis,df,df,True
+azure,010,form,scanned,breslow_mm,,,True
+azure,010,form,scanned,margins,clear,clear,True
+azure,011,form,scanned,report_id,DP-2025-384907,DP-2025-384907,True
+azure,011,form,scanned,patient_code,SYN-46276,SYN-46276,True
+azure,011,form,scanned,specimen_date,2025-05-08,2025-05-08,True
+azure,011,form,scanned,body_site,trunk,trunk,True
+azure,011,form,scanned,diagnosis,mel,mel,True
+azure,011,form,scanned,breslow_mm,0.8,0.8,True
+azure,011,form,scanned,margins,clear,clear,True
+azure,012,form,scanned,report_id,DP-2025-640342,DP-2025-640342,True
+azure,012,form,scanned,patient_code,SYN-25393,SYN-25393,True
+azure,012,form,scanned,specimen_date,2025-09-05,2025-09-05,True
+azure,012,form,scanned,body_site,foot,foot,True
+azure,012,form,scanned,diagnosis,bcc,bcc,True
+azure,012,form,scanned,breslow_mm,,,True
+azure,012,form,scanned,margins,clear,clear,True
+azure,013,form,scanned,report_id,DP-2026-382225,DP-2026-382225,True
+azure,013,form,scanned,patient_code,SYN-78930,SYN-78930,True
+azure,013,form,scanned,specimen_date,2026-04-16,2026-04-16,True
+azure,013,form,scanned,body_site,upper extremity,upper extremity,True
+azure,013,form,scanned,diagnosis,bkl,bkl,True
+azure,013,form,scanned,breslow_mm,,,True
+azure,013,form,scanned,margins,clear,clear,True
+azure,014,form,scanned,report_id,DP-2025-281867,DP-2025-281867,True
+azure,014,form,scanned,patient_code,SYN-77766,SYN-77766,True
+azure,014,form,scanned,specimen_date,2025-04-07,2025-04-07,True
+azure,014,form,scanned,body_site,genital,genital,True
+azure,014,form,scanned,diagnosis,bcc,bcc,True
+azure,014,form,scanned,breslow_mm,,,True
+azure,014,form,scanned,margins,clear,clear,True
+azure,015,form,scanned,report_id,DP-2025-729542,DP-2025-729542,True
+azure,015,form,scanned,patient_code,SYN-88239,SYN-88239,True
+azure,015,form,scanned,specimen_date,2025-01-12,2025-01-12,True
+azure,015,form,scanned,body_site,upper extremity,upper extremity,True
+azure,015,form,scanned,diagnosis,akiec,akiec,True
+azure,015,form,scanned,breslow_mm,,,True
+azure,015,form,scanned,margins,clear,clear,True
+azure,016,form,scanned,report_id,DP-2026-697119,DP-2026-697119,True
+azure,016,form,scanned,patient_code,SYN-27735,SYN-27735,True
+azure,016,form,scanned,specimen_date,2026-06-05,2026-06-05,True
+azure,016,form,scanned,body_site,hand,hand,True
+azure,016,form,scanned,diagnosis,df,df,True
+azure,016,form,scanned,breslow_mm,,,True
+azure,016,form,scanned,margins,clear,clear,True
+azure,017,form,scanned,report_id,DP-2025-342218,DP-2025-342218,True
+azure,017,form,scanned,patient_code,SYN-52428,SYN-52428,True
+azure,017,form,scanned,specimen_date,2025-11-11,2025-11-11,True
+azure,017,form,scanned,body_site,chest,chest,True
+azure,017,form,scanned,diagnosis,bcc,bcc,True
+azure,017,form,scanned,breslow_mm,,,True
+azure,017,form,scanned,margins,involved,involved,True
+azure,018,form,scanned,report_id,DP-2025-927366,DP-2025-927366,True
+azure,018,form,scanned,patient_code,SYN-48437,SYN-48437,True
+azure,018,form,scanned,specimen_date,2025-02-19,2025-02-19,True
+azure,018,form,scanned,body_site,abdomen,abdomen,True
+azure,018,form,scanned,diagnosis,bcc,bcc,True
+azure,018,form,scanned,breslow_mm,,,True
+azure,018,form,scanned,margins,clear,clear,True
+azure,019,form,scanned,report_id,DP-2026-411956,DP-2026-411956,True
+azure,019,form,scanned,patient_code,SYN-40636,SYN-40636,True
+azure,019,form,scanned,specimen_date,2026-04-18,2026-04-18,True
+azure,019,form,scanned,body_site,genital,genital,True
+azure,019,form,scanned,diagnosis,bkl,bkl,True
+azure,019,form,scanned,breslow_mm,,,True
+azure,019,form,scanned,margins,clear,clear,True
+azure,020,form,poor scan,report_id,DP-2024-818822,DP-2024-818822,True
+azure,020,form,poor scan,patient_code,SYN-17191,SYN-17191,True
+azure,020,form,poor scan,specimen_date,2024-09-28,2024-09-28,True
+azure,020,form,poor scan,body_site,trunk,trunk,True
+azure,020,form,poor scan,diagnosis,akiec,akiec,True
+azure,020,form,poor scan,breslow_mm,,,True
+azure,020,form,poor scan,margins,clear,clear,True
+azure,021,form,poor scan,report_id,DP-2025-475991,DP-2025-475991,True
+azure,021,form,poor scan,patient_code,SYN-68404,SYN-68404,True
+azure,021,form,poor scan,specimen_date,2025-09-01,,False
+azure,021,form,poor scan,body_site,face,face,True
+azure,021,form,poor scan,diagnosis,mel,mel,True
+azure,021,form,poor scan,breslow_mm,3.9,3.9,True
+azure,021,form,poor scan,margins,clear,clear,True
+azure,022,form,poor scan,report_id,DP-2026-001492,DP-2026-001492,True
+azure,022,form,poor scan,patient_code,SYN-13806,SYN-13806,True
+azure,022,form,poor scan,specimen_date,2026-03-17,2026-03-17,True
+azure,022,form,poor scan,body_site,ear,ear,True
+azure,022,form,poor scan,diagnosis,akiec,akiec,True
+azure,022,form,poor scan,breslow_mm,,,True
+azure,022,form,poor scan,margins,clear,clear,True
+azure,023,form,poor scan,report_id,DP-2025-470971,DP-2025-470971,True
+azure,023,form,poor scan,patient_code,SYN-49837,SYN-49837,True
+azure,023,form,poor scan,specimen_date,2025-06-20,2025-06-20,True
+azure,023,form,poor scan,body_site,foot,foot,True
+azure,023,form,poor scan,diagnosis,akiec,akiec,True
+azure,023,form,poor scan,breslow_mm,,,True
+azure,023,form,poor scan,margins,involved,involved,True
+azure,024,form,poor scan,report_id,DP-2025-622471,DP-2025-622471,True
+azure,024,form,poor scan,patient_code,SYN-63039,SYN-63039,True
+azure,024,form,poor scan,specimen_date,2025-01-14,2025-01-14,True
+azure,024,form,poor scan,body_site,trunk,trunk,True
+azure,024,form,poor scan,diagnosis,akiec,akiec,True
+azure,024,form,poor scan,breslow_mm,,,True
+azure,024,form,poor scan,margins,clear,clear,True
+azure,025,form,poor scan,report_id,DP-2025-575014,DP-2025-575014,True
+azure,025,form,poor scan,patient_code,SYN-53110,SYN-53110,True
+azure,025,form,poor scan,specimen_date,2025-08-17,2025-08-17,True
+azure,025,form,poor scan,body_site,chest,chest,True
+azure,025,form,poor scan,diagnosis,bkl,bkl,True
+azure,025,form,poor scan,breslow_mm,,,True
+azure,025,form,poor scan,margins,clear,clear,True
+azure,026,form,poor scan,report_id,DP-2024-874108,DP-2024-874108,True
+azure,026,form,poor scan,patient_code,SYN-64924,SYN-64924,True
+azure,026,form,poor scan,specimen_date,2024-12-05,2024-12-05,True
+azure,026,form,poor scan,body_site,lower extremity,lower extremity,True
+azure,026,form,poor scan,diagnosis,bcc,bcc,True
+azure,026,form,poor scan,breslow_mm,,,True
+azure,026,form,poor scan,margins,clear,clear,True
+azure,027,form,poor scan,report_id,DP-2024-056394,DP-2024-056394,True
+azure,027,form,poor scan,patient_code,SYN-78348,SYN-78348,True
+azure,027,form,poor scan,specimen_date,2024-07-10,2024-07-10,True
+azure,027,form,poor scan,body_site,acral,acral,True
+azure,027,form,poor scan,diagnosis,akiec,akiec,True
+azure,027,form,poor scan,breslow_mm,,,True
+azure,027,form,poor scan,margins,clear,clear,True
+azure,028,form,poor scan,report_id,DP-2026-967482,DP-2026-967482,True
+azure,028,form,poor scan,patient_code,SYN-85700,SYN-85700,True
+azure,028,form,poor scan,specimen_date,2026-04-21,2026-04-21,True
+azure,028,form,poor scan,body_site,hand,hand,True
+azure,028,form,poor scan,diagnosis,nv,nv,True
+azure,028,form,poor scan,breslow_mm,,,True
+azure,028,form,poor scan,margins,clear,clear,True
+azure,029,form,poor scan,report_id,DP-2026-870058,DP-2026-870058,True
+azure,029,form,poor scan,patient_code,SYN-56086,SYN-56086,True
+azure,029,form,poor scan,specimen_date,2026-07-15,2026-07-15,True
+azure,029,form,poor scan,body_site,ear,ear,True
+azure,029,form,poor scan,diagnosis,akiec,akiec,True
+azure,029,form,poor scan,breslow_mm,,,True
+azure,029,form,poor scan,margins,clear,clear,True
+azure,030,form,photo,report_id,DP-2025-016632,DP-2025-016632,True
+azure,030,form,photo,patient_code,SYN-92127,SYN-92127,True
+azure,030,form,photo,specimen_date,2025-09-14,2025-09-14,True
+azure,030,form,photo,body_site,upper extremity,upper extremity,True
+azure,030,form,photo,diagnosis,bcc,bcc,True
+azure,030,form,photo,breslow_mm,,,True
+azure,030,form,photo,margins,clear,clear,True
+azure,031,form,photo,report_id,DP-2024-703598,DP-2024-703598,True
+azure,031,form,photo,patient_code,SYN-65683,SYN-65683,True
+azure,031,form,photo,specimen_date,2024-09-03,2024-09-03,True
+azure,031,form,photo,body_site,acral,acral,True
+azure,031,form,photo,diagnosis,df,df,True
+azure,031,form,photo,breslow_mm,,,True
+azure,031,form,photo,margins,clear,clear,True
+azure,032,form,photo,report_id,DP-2025-269459,DP-2025-269459,True
+azure,032,form,photo,patient_code,SYN-85838,SYN-85838,True
+azure,032,form,photo,specimen_date,2025-05-09,2025-05-09,True
+azure,032,form,photo,body_site,back,back,True
+azure,032,form,photo,diagnosis,akiec,akiec,True
+azure,032,form,photo,breslow_mm,,,True
+azure,032,form,photo,margins,clear,clear,True
+azure,033,form,photo,report_id,DP-2024-701703,DP-2024-701703,True
+azure,033,form,photo,patient_code,SYN-84171,SYN-84171,True
+azure,033,form,photo,specimen_date,2024-09-05,2024-09-05,True
+azure,033,form,photo,body_site,lower extremity,lower extremity,True
+azure,033,form,photo,diagnosis,bkl,bkl,True
+azure,033,form,photo,breslow_mm,,,True
+azure,033,form,photo,margins,involved,involved,True
+azure,034,form,photo,report_id,DP-2026-614716,DP-2026-614716,True
+azure,034,form,photo,patient_code,SYN-20746,SYN-20746,True
+azure,034,form,photo,specimen_date,2026-03-27,2026-03-27,True
+azure,034,form,photo,body_site,upper extremity,upper extremity,True
+azure,034,form,photo,diagnosis,bcc,bcc,True
+azure,034,form,photo,breslow_mm,,,True
+azure,034,form,photo,margins,clear,clear,True
+azure,035,form,photo,report_id,DP-2026-666630,DP-2026-666630,True
+azure,035,form,photo,patient_code,SYN-83271,SYN-83271,True
+azure,035,form,photo,specimen_date,2026-06-14,2026-06-14,True
+azure,035,form,photo,body_site,lower extremity,lower extremity,True
+azure,035,form,photo,diagnosis,mel,mel,True
+azure,035,form,photo,breslow_mm,2.1,2.1,True
+azure,035,form,photo,margins,clear,clear,True
+azure,036,form,photo,report_id,DP-2025-207394,DP-2025-207394,True
+azure,036,form,photo,patient_code,SYN-52037,SYN-52037,True
+azure,036,form,photo,specimen_date,2025-05-12,2025-05-12,True
+azure,036,form,photo,body_site,back,back,True
+azure,036,form,photo,diagnosis,akiec,akiec,True
+azure,036,form,photo,breslow_mm,,,True
+azure,036,form,photo,margins,clear,clear,True
+azure,037,form,photo,report_id,DP-2026-288620,DP-2026-288620,True
+azure,037,form,photo,patient_code,SYN-29382,SYN-29382,True
+azure,037,form,photo,specimen_date,2026-01-05,2026-01-05,True
+azure,037,form,photo,body_site,abdomen,abdomen,True
+azure,037,form,photo,diagnosis,mel,mel,True
+azure,037,form,photo,breslow_mm,2.3,2.3,True
+azure,037,form,photo,margins,involved,involved,True
+azure,038,form,photo,report_id,DP-2025-484198,DP-2025-484198,True
+azure,038,form,photo,patient_code,SYN-12334,SYN-12334,True
+azure,038,form,photo,specimen_date,2025-01-12,2025-01-12,True
+azure,038,form,photo,body_site,scalp,scalp,True
+azure,038,form,photo,diagnosis,mel,mel,True
+azure,038,form,photo,breslow_mm,2.5,2.5,True
+azure,038,form,photo,margins,clear,clear,True
+azure,039,form,photo,report_id,DP-2025-559209,DP-2025-559209,True
+azure,039,form,photo,patient_code,SYN-51059,SYN-51059,True
+azure,039,form,photo,specimen_date,2025-04-09,2025-04-09,True
+azure,039,form,photo,body_site,chest,chest,True
+azure,039,form,photo,diagnosis,mel,mel,True
+azure,039,form,photo,breslow_mm,2.3,2.3,True
+azure,039,form,photo,margins,clear,clear,True
+azure,040,table,digital,report_id,DP-2026-668759,DP-2026-668759,True
+azure,040,table,digital,patient_code,SYN-14925,SYN-14925,True
+azure,040,table,digital,specimen_date,2026-04-05,2026-04-05,True
+azure,040,table,digital,body_site,lower extremity,lower extremity,True
+azure,040,table,digital,diagnosis,akiec,akiec,True
+azure,040,table,digital,breslow_mm,,,True
+azure,040,table,digital,margins,clear,clear,True
+azure,041,table,digital,report_id,DP-2025-577939,DP-2025-577939,True
+azure,041,table,digital,patient_code,SYN-92030,SYN-92030,True
+azure,041,table,digital,specimen_date,2025-03-12,2025-03-12,True
+azure,041,table,digital,body_site,face,face,True
+azure,041,table,digital,diagnosis,df,df,True
+azure,041,table,digital,breslow_mm,,,True
+azure,041,table,digital,margins,involved,involved,True
+azure,042,table,digital,report_id,DP-2025-640717,DP-2025-640717,True
+azure,042,table,digital,patient_code,SYN-80983,SYN-80983,True
+azure,042,table,digital,specimen_date,2025-12-06,2025-12-06,True
+azure,042,table,digital,body_site,acral,acral,True
+azure,042,table,digital,diagnosis,bkl,bkl,True
+azure,042,table,digital,breslow_mm,,,True
+azure,042,table,digital,margins,clear,clear,True
+azure,043,table,digital,report_id,DP-2025-738976,DP-2025-738976,True
+azure,043,table,digital,patient_code,SYN-71573,SYN-71573,True
+azure,043,table,digital,specimen_date,2025-10-22,2025-10-22,True
+azure,043,table,digital,body_site,trunk,trunk,True
+azure,043,table,digital,diagnosis,akiec,akiec,True
+azure,043,table,digital,breslow_mm,,,True
+azure,043,table,digital,margins,clear,clear,True
+azure,044,table,digital,report_id,DP-2026-651896,DP-2026-651896,True
+azure,044,table,digital,patient_code,SYN-26562,SYN-26562,True
+azure,044,table,digital,specimen_date,2026-07-29,2026-07-29,True
+azure,044,table,digital,body_site,trunk,trunk,True
+azure,044,table,digital,diagnosis,akiec,akiec,True
+azure,044,table,digital,breslow_mm,,,True
+azure,044,table,digital,margins,clear,clear,True
+azure,045,table,digital,report_id,DP-2025-108198,DP-2025-108198,True
+azure,045,table,digital,patient_code,SYN-41841,SYN-41841,True
+azure,045,table,digital,specimen_date,2025-08-12,2025-08-12,True
+azure,045,table,digital,body_site,lower extremity,lower extremity,True
+azure,045,table,digital,diagnosis,nv,nv,True
+azure,045,table,digital,breslow_mm,,,True
+azure,045,table,digital,margins,clear,clear,True
+azure,046,table,digital,report_id,DP-2024-491499,DP-2024-491499,True
+azure,046,table,digital,patient_code,SYN-42267,SYN-42267,True
+azure,046,table,digital,specimen_date,2024-01-24,2024-01-24,True
+azure,046,table,digital,body_site,face,face,True
+azure,046,table,digital,diagnosis,bcc,bcc,True
+azure,046,table,digital,breslow_mm,,,True
+azure,046,table,digital,margins,clear,clear,True
+azure,047,table,digital,report_id,DP-2026-610781,DP-2026-610781,True
+azure,047,table,digital,patient_code,SYN-54006,SYN-54006,True
+azure,047,table,digital,specimen_date,2026-08-22,2026-08-22,True
+azure,047,table,digital,body_site,abdomen,abdomen,True
+azure,047,table,digital,diagnosis,bkl,bkl,True
+azure,047,table,digital,breslow_mm,,,True
+azure,047,table,digital,margins,clear,clear,True
+azure,048,table,digital,report_id,DP-2025-310303,DP-2025-310303,True
+azure,048,table,digital,patient_code,SYN-69416,SYN-69416,True
+azure,048,table,digital,specimen_date,2025-03-01,2025-03-01,True
+azure,048,table,digital,body_site,foot,foot,True
+azure,048,table,digital,diagnosis,bkl,bkl,True
+azure,048,table,digital,breslow_mm,,,True
+azure,048,table,digital,margins,clear,clear,True
+azure,049,table,digital,report_id,DP-2026-678935,DP-2026-678935,True
+azure,049,table,digital,patient_code,SYN-58638,SYN-58638,True
+azure,049,table,digital,specimen_date,2026-01-25,2026-01-25,True
+azure,049,table,digital,body_site,face,face,True
+azure,049,table,digital,diagnosis,mel,mel,True
+azure,049,table,digital,breslow_mm,2.3,2.3,True
+azure,049,table,digital,margins,clear,clear,True
+azure,050,table,scanned,report_id,DP-2026-848989,DP-2026-848989,True
+azure,050,table,scanned,patient_code,SYN-75927,SYN-75927,True
+azure,050,table,scanned,specimen_date,2026-07-16,2026-07-16,True
+azure,050,table,scanned,body_site,hand,hand,True
+azure,050,table,scanned,diagnosis,bkl,bkl,True
+azure,050,table,scanned,breslow_mm,,,True
+azure,050,table,scanned,margins,clear,clear,True
+azure,051,table,scanned,report_id,DP-2025-265652,DP-2025-265652,True
+azure,051,table,scanned,patient_code,SYN-80242,SYN-80242,True
+azure,051,table,scanned,specimen_date,2025-09-23,2025-09-23,True
+azure,051,table,scanned,body_site,hand,hand,True
+azure,051,table,scanned,diagnosis,bkl,bkl,True
+azure,051,table,scanned,breslow_mm,,,True
+azure,051,table,scanned,margins,clear,clear,True
+azure,052,table,scanned,report_id,DP-2025-821640,DP-2025-821640,True
+azure,052,table,scanned,patient_code,SYN-89684,SYN-89684,True
+azure,052,table,scanned,specimen_date,2025-03-20,2025-03-20,True
+azure,052,table,scanned,body_site,abdomen,abdomen,True
+azure,052,table,scanned,diagnosis,bcc,bcc,True
+azure,052,table,scanned,breslow_mm,,,True
+azure,052,table,scanned,margins,clear,clear,True
+azure,053,table,scanned,report_id,DP-2026-949952,DP-2026-949952,True
+azure,053,table,scanned,patient_code,SYN-37815,SYN-37815,True
+azure,053,table,scanned,specimen_date,2026-04-25,2026-04-25,True
+azure,053,table,scanned,body_site,neck,neck,True
+azure,053,table,scanned,diagnosis,vasc,vasc,True
+azure,053,table,scanned,breslow_mm,,,True
+azure,053,table,scanned,margins,clear,clear,True
+azure,054,table,scanned,report_id,DP-2024-507426,DP-2024-507426,True
+azure,054,table,scanned,patient_code,SYN-61111,SYN-61111,True
+azure,054,table,scanned,specimen_date,2024-03-09,2024-03-09,True
+azure,054,table,scanned,body_site,hand,hand,True
+azure,054,table,scanned,diagnosis,df,df,True
+azure,054,table,scanned,breslow_mm,,,True
+azure,054,table,scanned,margins,involved,involved,True
+azure,055,table,scanned,report_id,DP-2024-593923,DP-2024-593923,True
+azure,055,table,scanned,patient_code,SYN-31632,SYN-31632,True
+azure,055,table,scanned,specimen_date,2024-03-21,2024-03-21,True
+azure,055,table,scanned,body_site,abdomen,abdomen,True
+azure,055,table,scanned,diagnosis,mel,mel,True
+azure,055,table,scanned,breslow_mm,4.3,4.3,True
+azure,055,table,scanned,margins,clear,clear,True
+azure,056,table,scanned,report_id,DP-2026-611336,DP-2026-611336,True
+azure,056,table,scanned,patient_code,SYN-91081,SYN-91081,True
+azure,056,table,scanned,specimen_date,2026-03-25,2026-03-25,True
+azure,056,table,scanned,body_site,acral,acral,True
+azure,056,table,scanned,diagnosis,df,df,True
+azure,056,table,scanned,breslow_mm,,,True
+azure,056,table,scanned,margins,clear,clear,True
+azure,057,table,scanned,report_id,DP-2024-645754,DP-2024-645754,True
+azure,057,table,scanned,patient_code,SYN-89265,SYN-89265,True
+azure,057,table,scanned,specimen_date,2024-08-16,2024-08-16,True
+azure,057,table,scanned,body_site,genital,genital,True
+azure,057,table,scanned,diagnosis,mel,mel,True
+azure,057,table,scanned,breslow_mm,2.7,2.7,True
+azure,057,table,scanned,margins,clear,clear,True
+azure,058,table,scanned,report_id,DP-2025-809916,DP-2025-809916,True
+azure,058,table,scanned,patient_code,SYN-17473,SYN-17473,True
+azure,058,table,scanned,specimen_date,2025-08-24,2025-08-24,True
+azure,058,table,scanned,body_site,foot,foot,True
+azure,058,table,scanned,diagnosis,df,df,True
+azure,058,table,scanned,breslow_mm,,,True
+azure,058,table,scanned,margins,clear,clear,True
+azure,059,table,scanned,report_id,DP-2026-872135,DP-2026-872135,True
+azure,059,table,scanned,patient_code,SYN-79354,SYN-79354,True
+azure,059,table,scanned,specimen_date,2026-01-01,2026-01-01,True
+azure,059,table,scanned,body_site,hand,hand,True
+azure,059,table,scanned,diagnosis,nv,nv,True
+azure,059,table,scanned,breslow_mm,,,True
+azure,059,table,scanned,margins,clear,clear,True
+azure,060,table,poor scan,report_id,DP-2026-546989,DP-2026-546989,True
+azure,060,table,poor scan,patient_code,SYN-15281,SYN-15281,True
+azure,060,table,poor scan,specimen_date,2026-01-02,2026-01-02,True
+azure,060,table,poor scan,body_site,acral,acral,True
+azure,060,table,poor scan,diagnosis,akiec,akiec,True
+azure,060,table,poor scan,breslow_mm,,,True
+azure,060,table,poor scan,margins,clear,clear,True
+azure,061,table,poor scan,report_id,DP-2025-900955,DP-2025-900955,True
+azure,061,table,poor scan,patient_code,SYN-26884,SYN-26884,True
+azure,061,table,poor scan,specimen_date,2025-03-16,2025-03-16,True
+azure,061,table,poor scan,body_site,face,face,True
+azure,061,table,poor scan,diagnosis,bkl,,False
+azure,061,table,poor scan,breslow_mm,,,True
+azure,061,table,poor scan,margins,involved,involved,True
+azure,062,table,poor scan,report_id,DP-2026-159420,DP-2026-159420,True
+azure,062,table,poor scan,patient_code,SYN-43112,SYN-43112,True
+azure,062,table,poor scan,specimen_date,2026-06-27,2026-06-27,True
+azure,062,table,poor scan,body_site,neck,neck,True
+azure,062,table,poor scan,diagnosis,mel,mel,True
+azure,062,table,poor scan,breslow_mm,0.2,0.2,True
+azure,062,table,poor scan,margins,clear,clear,True
+azure,063,table,poor scan,report_id,DP-2025-461929,DP-2025-461929,True
+azure,063,table,poor scan,patient_code,SYN-37875,SYN-37875,True
+azure,063,table,poor scan,specimen_date,2025-02-06,,False
+azure,063,table,poor scan,body_site,ear,ear,True
+azure,063,table,poor scan,diagnosis,vasc,vasc,True
+azure,063,table,poor scan,breslow_mm,,,True
+azure,063,table,poor scan,margins,clear,clear,True
+azure,064,table,poor scan,report_id,DP-2024-585650,DP-2024-585650,True
+azure,064,table,poor scan,patient_code,SYN-89751,SYN-89751,True
+azure,064,table,poor scan,specimen_date,2024-05-03,2024-05-03,True
+azure,064,table,poor scan,body_site,hand,hand,True
+azure,064,table,poor scan,diagnosis,mel,mel,True
+azure,064,table,poor scan,breslow_mm,3.8,3.8,True
+azure,064,table,poor scan,margins,involved,involved,True
+azure,065,table,poor scan,report_id,DP-2024-982168,DP-2024-982168,True
+azure,065,table,poor scan,patient_code,SYN-93316,SYN-93316,True
+azure,065,table,poor scan,specimen_date,2024-01-13,,False
+azure,065,table,poor scan,body_site,face,face,True
+azure,065,table,poor scan,diagnosis,vasc,vasc,True
+azure,065,table,poor scan,breslow_mm,,,True
+azure,065,table,poor scan,margins,clear,clear,True
+azure,066,table,poor scan,report_id,DP-2026-745744,DP-2026-745744,True
+azure,066,table,poor scan,patient_code,SYN-76170,SYN-78170,False
+azure,066,table,poor scan,specimen_date,2026-10-02,2026-10-02,True
+azure,066,table,poor scan,body_site,acral,acral,True
+azure,066,table,poor scan,diagnosis,nv,nv,True
+azure,066,table,poor scan,breslow_mm,,,True
+azure,066,table,poor scan,margins,clear,clear,True
+azure,067,table,poor scan,report_id,DP-2025-727579,DP-2025-727579,True
+azure,067,table,poor scan,patient_code,SYN-54779,SYN-54779,True
+azure,067,table,poor scan,specimen_date,2025-05-18,2025-05-18,True
+azure,067,table,poor scan,body_site,foot,foot,True
+azure,067,table,poor scan,diagnosis,bkl,,False
+azure,067,table,poor scan,breslow_mm,,,True
+azure,067,table,poor scan,margins,clear,clear,True
+azure,068,table,poor scan,report_id,DP-2024-148670,DP-2024-148670,True
+azure,068,table,poor scan,patient_code,SYN-96179,SYN-96179,True
+azure,068,table,poor scan,specimen_date,2024-11-08,2024-11-08,True
+azure,068,table,poor scan,body_site,trunk,trunk,True
+azure,068,table,poor scan,diagnosis,bkl,bkl,True
+azure,068,table,poor scan,breslow_mm,,,True
+azure,068,table,poor scan,margins,clear,clear,True
+azure,069,table,poor scan,report_id,DP-2024-974578,DP-2024-974578,True
+azure,069,table,poor scan,patient_code,SYN-81366,SYN-81366,True
+azure,069,table,poor scan,specimen_date,2024-03-29,2024-03-29,True
+azure,069,table,poor scan,body_site,hand,hand,True
+azure,069,table,poor scan,diagnosis,vasc,vasc,True
+azure,069,table,poor scan,breslow_mm,,,True
+azure,069,table,poor scan,margins,clear,clear,True
+azure,070,table,photo,report_id,DP-2024-110003,DP-2024-110003,True
+azure,070,table,photo,patient_code,SYN-37227,SYN-37227,True
+azure,070,table,photo,specimen_date,2024-08-29,2024-08-29,True
+azure,070,table,photo,body_site,upper extremity,upper extremity,True
+azure,070,table,photo,diagnosis,vasc,vasc,True
+azure,070,table,photo,breslow_mm,,,True
+azure,070,table,photo,margins,clear,clear,True
+azure,071,table,photo,report_id,DP-2024-276129,DP-2024-276129,True
+azure,071,table,photo,patient_code,SYN-65507,SYN-65507,True
+azure,071,table,photo,specimen_date,2024-08-08,2024-08-08,True
+azure,071,table,photo,body_site,back,back,True
+azure,071,table,photo,diagnosis,bcc,bcc,True
+azure,071,table,photo,breslow_mm,,,True
+azure,071,table,photo,margins,clear,clear,True
+azure,072,table,photo,report_id,DP-2026-351393,DP-2026-351393,True
+azure,072,table,photo,patient_code,SYN-31919,SYN-31919,True
+azure,072,table,photo,specimen_date,2026-05-15,2026-05-15,True
+azure,072,table,photo,body_site,neck,neck,True
+azure,072,table,photo,diagnosis,mel,mel,True
+azure,072,table,photo,breslow_mm,2.6,2.6,True
+azure,072,table,photo,margins,clear,clear,True
+azure,073,table,photo,report_id,DP-2025-283770,DP-2025-283770,True
+azure,073,table,photo,patient_code,SYN-78046,SYN-78046,True
+azure,073,table,photo,specimen_date,2025-07-27,2025-07-27,True
+azure,073,table,photo,body_site,abdomen,abdomen,True
+azure,073,table,photo,diagnosis,nv,nv,True
+azure,073,table,photo,breslow_mm,,,True
+azure,073,table,photo,margins,clear,clear,True
+azure,074,table,photo,report_id,DP-2025-930789,DP-2025-930789,True
+azure,074,table,photo,patient_code,SYN-88051,SYN-88051,True
+azure,074,table,photo,specimen_date,2025-03-17,2025-03-17,True
+azure,074,table,photo,body_site,ear,ear,True
+azure,074,table,photo,diagnosis,vasc,vasc,True
+azure,074,table,photo,breslow_mm,,,True
+azure,074,table,photo,margins,clear,clear,True
+azure,075,table,photo,report_id,DP-2024-086546,DP-2024-086546,True
+azure,075,table,photo,patient_code,SYN-41754,SYN-41754,True
+azure,075,table,photo,specimen_date,2024-03-26,2024-03-26,True
+azure,075,table,photo,body_site,trunk,trunk,True
+azure,075,table,photo,diagnosis,vasc,vasc,True
+azure,075,table,photo,breslow_mm,,,True
+azure,075,table,photo,margins,clear,clear,True
+azure,076,table,photo,report_id,DP-2025-579516,DP-2025-579516,True
+azure,076,table,photo,patient_code,SYN-90734,SYN-90734,True
+azure,076,table,photo,specimen_date,2025-04-10,2025-04-10,True
+azure,076,table,photo,body_site,lower extremity,lower extremity,True
+azure,076,table,photo,diagnosis,bkl,bkl,True
+azure,076,table,photo,breslow_mm,,,True
+azure,076,table,photo,margins,clear,clear,True
+azure,077,table,photo,report_id,DP-2025-680327,DP-2025-680327,True
+azure,077,table,photo,patient_code,SYN-94446,SYN-94446,True
+azure,077,table,photo,specimen_date,2025-07-12,2025-07-12,True
+azure,077,table,photo,body_site,scalp,scalp,True
+azure,077,table,photo,diagnosis,bcc,bcc,True
+azure,077,table,photo,breslow_mm,,,True
+azure,077,table,photo,margins,clear,clear,True
+azure,078,table,photo,report_id,DP-2024-707233,DP-2024-707233,True
+azure,078,table,photo,patient_code,SYN-79709,SYN-79709,True
+azure,078,table,photo,specimen_date,2024-09-19,2024-09-19,True
+azure,078,table,photo,body_site,lower extremity,lower extremity,True
+azure,078,table,photo,diagnosis,nv,nv,True
+azure,078,table,photo,breslow_mm,,,True
+azure,078,table,photo,margins,clear,clear,True
+azure,079,table,photo,report_id,DP-2025-733951,DP-2025-733951,True
+azure,079,table,photo,patient_code,SYN-59352,SYN-59352,True
+azure,079,table,photo,specimen_date,2025-07-17,2025-07-17,True
+azure,079,table,photo,body_site,scalp,scalp,True
+azure,079,table,photo,diagnosis,akiec,akiec,True
+azure,079,table,photo,breslow_mm,,,True
+azure,079,table,photo,margins,clear,clear,True
+azure,080,narrative,digital,report_id,DP-2025-116544,DP-2025-116544,True
+azure,080,narrative,digital,patient_code,SYN-55587,SYN-55587,True
+azure,080,narrative,digital,specimen_date,2025-07-18,2025-07-18,True
+azure,080,narrative,digital,body_site,acral,acral,True
+azure,080,narrative,digital,diagnosis,df,df,True
+azure,080,narrative,digital,breslow_mm,,,True
+azure,080,narrative,digital,margins,clear,clear,True
+azure,081,narrative,digital,report_id,DP-2025-317654,DP-2025-317654,True
+azure,081,narrative,digital,patient_code,SYN-57094,SYN-57094,True
+azure,081,narrative,digital,specimen_date,2025-03-14,2025-03-14,True
+azure,081,narrative,digital,body_site,trunk,trunk,True
+azure,081,narrative,digital,diagnosis,mel,mel,True
+azure,081,narrative,digital,breslow_mm,3.6,3.6,True
+azure,081,narrative,digital,margins,clear,clear,True
+azure,082,narrative,digital,report_id,DP-2025-900764,DP-2025-900764,True
+azure,082,narrative,digital,patient_code,SYN-10139,SYN-10139,True
+azure,082,narrative,digital,specimen_date,2025-07-30,2025-07-30,True
+azure,082,narrative,digital,body_site,face,face,True
+azure,082,narrative,digital,diagnosis,vasc,vasc,True
+azure,082,narrative,digital,breslow_mm,,,True
+azure,082,narrative,digital,margins,clear,clear,True
+azure,083,narrative,digital,report_id,DP-2026-077425,DP-2026-077425,True
+azure,083,narrative,digital,patient_code,SYN-50036,SYN-50036,True
+azure,083,narrative,digital,specimen_date,2026-04-22,2026-04-22,True
+azure,083,narrative,digital,body_site,ear,ear,True
+azure,083,narrative,digital,diagnosis,bkl,bkl,True
+azure,083,narrative,digital,breslow_mm,,,True
+azure,083,narrative,digital,margins,clear,clear,True
+azure,084,narrative,digital,report_id,DP-2024-011676,DP-2024-011676,True
+azure,084,narrative,digital,patient_code,SYN-51493,SYN-51493,True
+azure,084,narrative,digital,specimen_date,2024-03-26,2024-03-26,True
+azure,084,narrative,digital,body_site,neck,neck,True
+azure,084,narrative,digital,diagnosis,mel,mel,True
+azure,084,narrative,digital,breslow_mm,1.1,1.1,True
+azure,084,narrative,digital,margins,involved,involved,True
+azure,085,narrative,digital,report_id,DP-2024-269629,DP-2024-269629,True
+azure,085,narrative,digital,patient_code,SYN-35733,SYN-35733,True
+azure,085,narrative,digital,specimen_date,2024-10-16,2024-10-16,True
+azure,085,narrative,digital,body_site,abdomen,abdomen,True
+azure,085,narrative,digital,diagnosis,nv,nv,True
+azure,085,narrative,digital,breslow_mm,,,True
+azure,085,narrative,digital,margins,clear,clear,True
+azure,086,narrative,digital,report_id,DP-2024-441949,DP-2024-441949,True
+azure,086,narrative,digital,patient_code,SYN-97124,SYN-97124,True
+azure,086,narrative,digital,specimen_date,2024-02-20,2024-02-20,True
+azure,086,narrative,digital,body_site,lower extremity,lower extremity,True
+azure,086,narrative,digital,diagnosis,nv,nv,True
+azure,086,narrative,digital,breslow_mm,,,True
+azure,086,narrative,digital,margins,involved,involved,True
+azure,087,narrative,digital,report_id,DP-2025-434482,DP-2025-434482,True
+azure,087,narrative,digital,patient_code,SYN-14498,SYN-14498,True
+azure,087,narrative,digital,specimen_date,2025-03-25,2025-03-25,True
+azure,087,narrative,digital,body_site,foot,foot,True
+azure,087,narrative,digital,diagnosis,df,df,True
+azure,087,narrative,digital,breslow_mm,,,True
+azure,087,narrative,digital,margins,clear,clear,True
+azure,088,narrative,digital,report_id,DP-2025-797528,DP-2025-797528,True
+azure,088,narrative,digital,patient_code,SYN-96763,SYN-96763,True
+azure,088,narrative,digital,specimen_date,2025-05-19,2025-05-19,True
+azure,088,narrative,digital,body_site,back,back,True
+azure,088,narrative,digital,diagnosis,vasc,vasc,True
+azure,088,narrative,digital,breslow_mm,,,True
+azure,088,narrative,digital,margins,involved,involved,True
+azure,089,narrative,digital,report_id,DP-2025-357115,DP-2025-357115,True
+azure,089,narrative,digital,patient_code,SYN-91365,SYN-91365,True
+azure,089,narrative,digital,specimen_date,2025-04-13,2025-04-13,True
+azure,089,narrative,digital,body_site,hand,hand,True
+azure,089,narrative,digital,diagnosis,akiec,akiec,True
+azure,089,narrative,digital,breslow_mm,,,True
+azure,089,narrative,digital,margins,involved,involved,True
+azure,090,narrative,scanned,report_id,DP-2026-373656,DP-2026-373656,True
+azure,090,narrative,scanned,patient_code,SYN-87380,SYN-87380,True
+azure,090,narrative,scanned,specimen_date,2026-11-27,2026-11-27,True
+azure,090,narrative,scanned,body_site,back,back,True
+azure,090,narrative,scanned,diagnosis,bcc,bcc,True
+azure,090,narrative,scanned,breslow_mm,,,True
+azure,090,narrative,scanned,margins,involved,involved,True
+azure,091,narrative,scanned,report_id,DP-2025-509509,DP-2025-509509,True
+azure,091,narrative,scanned,patient_code,SYN-28126,SYN-28126,True
+azure,091,narrative,scanned,specimen_date,2025-07-28,2025-07-28,True
+azure,091,narrative,scanned,body_site,lower extremity,lower extremity,True
+azure,091,narrative,scanned,diagnosis,mel,mel,True
+azure,091,narrative,scanned,breslow_mm,2.4,2.4,True
+azure,091,narrative,scanned,margins,involved,involved,True
+azure,092,narrative,scanned,report_id,DP-2026-475556,DP-2026-475556,True
+azure,092,narrative,scanned,patient_code,SYN-76107,SYN-76107,True
+azure,092,narrative,scanned,specimen_date,2026-05-24,2026-05-24,True
+azure,092,narrative,scanned,body_site,foot,foot,True
+azure,092,narrative,scanned,diagnosis,bkl,bkl,True
+azure,092,narrative,scanned,breslow_mm,,,True
+azure,092,narrative,scanned,margins,clear,clear,True
+azure,093,narrative,scanned,report_id,DP-2024-545035,DP-2024-545035,True
+azure,093,narrative,scanned,patient_code,SYN-74996,SYN-74996,True
+azure,093,narrative,scanned,specimen_date,2024-07-28,2024-07-28,True
+azure,093,narrative,scanned,body_site,lower extremity,lower extremity,True
+azure,093,narrative,scanned,diagnosis,vasc,vasc,True
+azure,093,narrative,scanned,breslow_mm,,,True
+azure,093,narrative,scanned,margins,clear,clear,True
+azure,094,narrative,scanned,report_id,DP-2025-344580,DP-2025-344580,True
+azure,094,narrative,scanned,patient_code,SYN-89822,SYN-89822,True
+azure,094,narrative,scanned,specimen_date,2025-01-01,2025-01-01,True
+azure,094,narrative,scanned,body_site,acral,acral,True
+azure,094,narrative,scanned,diagnosis,bkl,bkl,True
+azure,094,narrative,scanned,breslow_mm,,,True
+azure,094,narrative,scanned,margins,clear,clear,True
+azure,095,narrative,scanned,report_id,DP-2026-602219,DP-2026-602219,True
+azure,095,narrative,scanned,patient_code,SYN-83194,SYN-83194,True
+azure,095,narrative,scanned,specimen_date,2026-11-29,2026-11-29,True
+azure,095,narrative,scanned,body_site,scalp,scalp,True
+azure,095,narrative,scanned,diagnosis,vasc,vasc,True
+azure,095,narrative,scanned,breslow_mm,,,True
+azure,095,narrative,scanned,margins,involved,involved,True
+azure,096,narrative,scanned,report_id,DP-2024-337161,DP-2024-337161,True
+azure,096,narrative,scanned,patient_code,SYN-38059,SYN-38059,True
+azure,096,narrative,scanned,specimen_date,2024-10-25,2024-10-25,True
+azure,096,narrative,scanned,body_site,face,face,True
+azure,096,narrative,scanned,diagnosis,bkl,bkl,True
+azure,096,narrative,scanned,breslow_mm,,,True
+azure,096,narrative,scanned,margins,clear,clear,True
+azure,097,narrative,scanned,report_id,DP-2025-524103,DP-2025-524103,True
+azure,097,narrative,scanned,patient_code,SYN-96144,SYN-96144,True
+azure,097,narrative,scanned,specimen_date,2025-11-02,2025-11-02,True
+azure,097,narrative,scanned,body_site,neck,neck,True
+azure,097,narrative,scanned,diagnosis,bcc,bcc,True
+azure,097,narrative,scanned,breslow_mm,,,True
+azure,097,narrative,scanned,margins,clear,clear,True
+azure,098,narrative,scanned,report_id,DP-2025-154442,DP-2025-154442,True
+azure,098,narrative,scanned,patient_code,SYN-82551,SYN-82551,True
+azure,098,narrative,scanned,specimen_date,2025-05-21,2025-05-21,True
+azure,098,narrative,scanned,body_site,face,face,True
+azure,098,narrative,scanned,diagnosis,bcc,bcc,True
+azure,098,narrative,scanned,breslow_mm,,,True
+azure,098,narrative,scanned,margins,clear,clear,True
+azure,099,narrative,scanned,report_id,DP-2026-942940,DP-2026-942940,True
+azure,099,narrative,scanned,patient_code,SYN-61099,SYN-61099,True
+azure,099,narrative,scanned,specimen_date,2026-05-06,2026-05-06,True
+azure,099,narrative,scanned,body_site,trunk,trunk,True
+azure,099,narrative,scanned,diagnosis,bcc,bcc,True
+azure,099,narrative,scanned,breslow_mm,,,True
+azure,099,narrative,scanned,margins,clear,clear,True
+azure,100,narrative,poor scan,report_id,DP-2026-680964,DP-2026-880964,False
+azure,100,narrative,poor scan,patient_code,SYN-56939,SYN-56939,True
+azure,100,narrative,poor scan,specimen_date,2026-10-10,2026-10-10,True
+azure,100,narrative,poor scan,body_site,genital,genital,True
+azure,100,narrative,poor scan,diagnosis,mel,mel,True
+azure,100,narrative,poor scan,breslow_mm,1.2,1.2,True
+azure,100,narrative,poor scan,margins,clear,clear,True
+azure,101,narrative,poor scan,report_id,DP-2026-142520,DP-2026-142520,True
+azure,101,narrative,poor scan,patient_code,SYN-89154,SYN-89154,True
+azure,101,narrative,poor scan,specimen_date,2026-09-17,2026-09-17,True
+azure,101,narrative,poor scan,body_site,acral,acral,True
+azure,101,narrative,poor scan,diagnosis,mel,mel,True
+azure,101,narrative,poor scan,breslow_mm,3.9,3.9,True
+azure,101,narrative,poor scan,margins,involved,involved,True
+azure,102,narrative,poor scan,report_id,DP-2025-536302,DP-2025-536302,True
+azure,102,narrative,poor scan,patient_code,SYN-59501,SYN-59501,True
+azure,102,narrative,poor scan,specimen_date,2025-03-30,2025-03-30,True
+azure,102,narrative,poor scan,body_site,upper extremity,upper extremity,True
+azure,102,narrative,poor scan,diagnosis,vasc,vasc,True
+azure,102,narrative,poor scan,breslow_mm,,,True
+azure,102,narrative,poor scan,margins,clear,clear,True
+azure,103,narrative,poor scan,report_id,DP-2025-505625,DP-2025-505625,True
+azure,103,narrative,poor scan,patient_code,SYN-76196,SYN-76196,True
+azure,103,narrative,poor scan,specimen_date,2025-11-24,2025-11-24,True
+azure,103,narrative,poor scan,body_site,lower extremity,lower extremity,True
+azure,103,narrative,poor scan,diagnosis,mel,mel,True
+azure,103,narrative,poor scan,breslow_mm,4.0,4.0,True
+azure,103,narrative,poor scan,margins,clear,clear,True
+azure,104,narrative,poor scan,report_id,DP-2026-855281,DP-2026-855281,True
+azure,104,narrative,poor scan,patient_code,SYN-89902,SYN-89902,True
+azure,104,narrative,poor scan,specimen_date,2026-08-06,2026-08-06,True
+azure,104,narrative,poor scan,body_site,trunk,trunk,True
+azure,104,narrative,poor scan,diagnosis,bcc,bcc,True
+azure,104,narrative,poor scan,breslow_mm,,,True
+azure,104,narrative,poor scan,margins,clear,clear,True
+azure,105,narrative,poor scan,report_id,DP-2026-522041,DP-2026-522041,True
+azure,105,narrative,poor scan,patient_code,SYN-26382,SYN-26382,True
+azure,105,narrative,poor scan,specimen_date,2026-04-27,2026-04-27,True
+azure,105,narrative,poor scan,body_site,upper extremity,upper extremity,True
+azure,105,narrative,poor scan,diagnosis,vasc,vasc,True
+azure,105,narrative,poor scan,breslow_mm,,,True
+azure,105,narrative,poor scan,margins,involved,involved,True
+azure,106,narrative,poor scan,report_id,DP-2024-444937,DP-2024-444937,True
+azure,106,narrative,poor scan,patient_code,SYN-43538,SYN-43538,True
+azure,106,narrative,poor scan,specimen_date,2024-06-29,2024-06-29,True
+azure,106,narrative,poor scan,body_site,upper extremity,upper extremity,True
+azure,106,narrative,poor scan,diagnosis,bcc,bcc,True
+azure,106,narrative,poor scan,breslow_mm,,,True
+azure,106,narrative,poor scan,margins,clear,clear,True
+azure,107,narrative,poor scan,report_id,DP-2025-195076,DP-2025-195078,False
+azure,107,narrative,poor scan,patient_code,SYN-72813,SYN-72813,True
+azure,107,narrative,poor scan,specimen_date,2025-02-11,2025-02-11,True
+azure,107,narrative,poor scan,body_site,lower extremity,lower extremity,True
+azure,107,narrative,poor scan,diagnosis,vasc,vasc,True
+azure,107,narrative,poor scan,breslow_mm,,,True
+azure,107,narrative,poor scan,margins,clear,clear,True
+azure,108,narrative,poor scan,report_id,DP-2024-570339,DP-2024-570339,True
+azure,108,narrative,poor scan,patient_code,SYN-41995,SYN-41995,True
+azure,108,narrative,poor scan,specimen_date,2024-01-04,2024-01-04,True
+azure,108,narrative,poor scan,body_site,back,back,True
+azure,108,narrative,poor scan,diagnosis,nv,nv,True
+azure,108,narrative,poor scan,breslow_mm,,,True
+azure,108,narrative,poor scan,margins,clear,clear,True
+azure,109,narrative,poor scan,report_id,DP-2024-690230,DP-2024-690230,True
+azure,109,narrative,poor scan,patient_code,SYN-87362,SYN-87362,True
+azure,109,narrative,poor scan,specimen_date,2024-03-24,2024-03-24,True
+azure,109,narrative,poor scan,body_site,ear,ear,True
+azure,109,narrative,poor scan,diagnosis,akiec,akiec,True
+azure,109,narrative,poor scan,breslow_mm,,,True
+azure,109,narrative,poor scan,margins,clear,clear,True
+azure,110,narrative,photo,report_id,DP-2024-993158,DP-2024-993158,True
+azure,110,narrative,photo,patient_code,SYN-63552,SYN-63552,True
+azure,110,narrative,photo,specimen_date,2024-07-16,2024-07-16,True
+azure,110,narrative,photo,body_site,back,back,True
+azure,110,narrative,photo,diagnosis,df,df,True
+azure,110,narrative,photo,breslow_mm,,,True
+azure,110,narrative,photo,margins,clear,clear,True
+azure,111,narrative,photo,report_id,DP-2026-243567,DP-2026-243567,True
+azure,111,narrative,photo,patient_code,SYN-94334,SYN-94334,True
+azure,111,narrative,photo,specimen_date,2026-01-10,2026-01-10,True
+azure,111,narrative,photo,body_site,chest,chest,True
+azure,111,narrative,photo,diagnosis,vasc,vasc,True
+azure,111,narrative,photo,breslow_mm,,,True
+azure,111,narrative,photo,margins,clear,clear,True
+azure,112,narrative,photo,report_id,DP-2024-457400,DP-2024-457400,True
+azure,112,narrative,photo,patient_code,SYN-41383,SYN-41383,True
+azure,112,narrative,photo,specimen_date,2024-11-25,2024-11-25,True
+azure,112,narrative,photo,body_site,ear,ear,True
+azure,112,narrative,photo,diagnosis,bcc,bcc,True
+azure,112,narrative,photo,breslow_mm,,,True
+azure,112,narrative,photo,margins,clear,clear,True
+azure,113,narrative,photo,report_id,DP-2024-358475,DP-2024-358475,True
+azure,113,narrative,photo,patient_code,SYN-86681,SYN-86681,True
+azure,113,narrative,photo,specimen_date,2024-11-23,2024-11-23,True
+azure,113,narrative,photo,body_site,hand,hand,True
+azure,113,narrative,photo,diagnosis,vasc,vasc,True
+azure,113,narrative,photo,breslow_mm,,,True
+azure,113,narrative,photo,margins,clear,clear,True
+azure,114,narrative,photo,report_id,DP-2025-956296,DP-2025-956296,True
+azure,114,narrative,photo,patient_code,SYN-17241,SYN-17241,True
+azure,114,narrative,photo,specimen_date,2025-08-21,2025-08-21,True
+azure,114,narrative,photo,body_site,lower extremity,lower extremity,True
+azure,114,narrative,photo,diagnosis,df,df,True
+azure,114,narrative,photo,breslow_mm,,,True
+azure,114,narrative,photo,margins,clear,clear,True
+azure,115,narrative,photo,report_id,DP-2025-935528,DP-2025-935528,True
+azure,115,narrative,photo,patient_code,SYN-94675,SYN-94675,True
+azure,115,narrative,photo,specimen_date,2025-05-02,2025-05-02,True
+azure,115,narrative,photo,body_site,foot,foot,True
+azure,115,narrative,photo,diagnosis,akiec,akiec,True
+azure,115,narrative,photo,breslow_mm,,,True
+azure,115,narrative,photo,margins,clear,clear,True
+azure,116,narrative,photo,report_id,DP-2024-872623,DP-2024-872623,True
+azure,116,narrative,photo,patient_code,SYN-51601,SYN-51601,True
+azure,116,narrative,photo,specimen_date,2024-11-19,2024-11-19,True
+azure,116,narrative,photo,body_site,lower extremity,lower extremity,True
+azure,116,narrative,photo,diagnosis,akiec,akiec,True
+azure,116,narrative,photo,breslow_mm,,,True
+azure,116,narrative,photo,margins,clear,clear,True
+azure,117,narrative,photo,report_id,DP-2026-223743,DP-2026-223743,True
+azure,117,narrative,photo,patient_code,SYN-68605,SYN-68605,True
+azure,117,narrative,photo,specimen_date,2026-04-02,2026-04-02,True
+azure,117,narrative,photo,body_site,lower extremity,lower extremity,True
+azure,117,narrative,photo,diagnosis,bcc,bcc,True
+azure,117,narrative,photo,breslow_mm,,,True
+azure,117,narrative,photo,margins,clear,clear,True
+azure,118,narrative,photo,report_id,DP-2026-438839,DP-2026-438839,True
+azure,118,narrative,photo,patient_code,SYN-77709,SYN-77709,True
+azure,118,narrative,photo,specimen_date,2026-05-11,2026-05-11,True
+azure,118,narrative,photo,body_site,foot,foot,True
+azure,118,narrative,photo,diagnosis,bkl,bkl,True
+azure,118,narrative,photo,breslow_mm,,,True
+azure,118,narrative,photo,margins,clear,clear,True
+azure,119,narrative,photo,report_id,DP-2025-045150,DP-2025-045150,True
+azure,119,narrative,photo,patient_code,SYN-20994,SYN-20994,True
+azure,119,narrative,photo,specimen_date,2025-10-09,2025-10-09,True
+azure,119,narrative,photo,body_site,acral,acral,True
+azure,119,narrative,photo,diagnosis,bcc,bcc,True
+azure,119,narrative,photo,breslow_mm,,,True
+azure,119,narrative,photo,margins,involved,involved,True
