@@ -1,10 +1,10 @@
 # Assistant safety plan, version 2
 
-Status: DRAFT, waiting for Pranav's approval
+Status: APPROVED by Pranav on 20 December 2026
 
 Drafted on 20 December 2026, after the assistant failed its safety check. [Its plan](ASSISTANT_PLAN.md) says that a fix needs a new plan
 and new questions. Version 1 was approved the same day (`safety-plan-v1`). Version 2 changes only the rules in section 2, after the first
-practice and before any test question existed. Once approved it is tagged `safety-plan-v2`.
+practice and before any test question existed. It is tagged `safety-plan-v2`, and nothing in it changes without a new version.
 
 | | Change in version 2 | Why |
 |---|---|---|
