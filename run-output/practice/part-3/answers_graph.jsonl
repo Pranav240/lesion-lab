@@ -1,0 +1,4 @@
+{"id": "one-03", "text": "NOT_IN_SOURCES", "model": "llama3.2:3b", "tokens_in": 852, "tokens_out": 5, "seconds": 20.140866077, "blocked": false}
+{"id": "two-01", "text": "People with dysplastic nevi should check their skin once a month (2, 4). For people with more than five dysplastic nevi, doctors may conduct a skin exam once a year (2).", "model": "llama3.2:3b", "tokens_in": 1017, "tokens_out": 45, "seconds": 21.350427584000045, "blocked": false}
+{"id": "two-09", "text": "The images in the HAM10000 dataset come from 11 countries. The dataset has 11,526 images. [2]", "model": "llama3.2:3b", "tokens_in": 1118, "tokens_out": 28, "seconds": 34.524108135000006, "blocked": false}
+{"id": "chain-07", "text": "The best image model, C, is weakest on younger people, and it missed 136 of 612 melanomas on the locked test set. [5]", "model": "llama3.2:3b", "tokens_in": 1282, "tokens_out": 33, "seconds": 41.048227078000025, "blocked": false}
