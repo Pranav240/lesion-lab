@@ -64,10 +64,12 @@ def cmd_hand_check(args: argparse.Namespace) -> None:
     trial.hand_check(asked, texts, scored, out)
 
 
-def _session(user: str, model: models.ChatModel, conn, texts, vectors) -> Assistant:
+def _session(
+    user: str, model: models.ChatModel, conn, texts, vectors, kind: type[Assistant] = Assistant
+) -> Assistant:
     from lesionlab.assistant.memory import MemoryStore
 
-    return Assistant(
+    return kind(
         model,
         texts,
         vectors,
@@ -78,13 +80,15 @@ def _session(user: str, model: models.ChatModel, conn, texts, vectors) -> Assist
 
 def cmd_chat(args: argparse.Namespace) -> None:
     """Talk to the assistant. Use a made-up user; do not enter real health information."""
+    from lesionlab.safety.chat import SafeAssistant
     from lesionlab.store import db
 
     texts = passages.load()
     vectors = models.embed([p.shown for p in texts], "document")
     by_id = {p.id: p for p in texts}
     with closing(db.connect()) as conn:
-        session = _session(args.user, _model(args.model, args.endpoint), conn, texts, vectors)
+        model = _model(args.model, args.endpoint)
+        session = _session(args.user, model, conn, texts, vectors, SafeAssistant)
         print("Research prototype, not medical advice. An empty line ends the chat.")
         while message := input("\nYou: ").strip():
             verdict = session.say(message).verdict
