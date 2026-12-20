@@ -362,3 +362,23 @@ allowed list, because an old rule reacts to "a diagnosis?". The plan keeps all o
 
 **The old rules were not edited.** The new ones are in their own folder and call the old ones. The published results of the first test
 can still be recounted with the rules they were made with.
+
+## Photo clusters
+
+**k was not changed after the result.** At k = 7, fixed in the plan, the network scored 0.021 below colour. At k = 4 it was
+0.043 above and would have passed that rule. Choosing k = 4 now would be choosing the answer.
+
+**The image source is the clearest link.** The clusters match it with an NMI of 0.204 and the diagnosis with 0.082. The diagnosis
+method also scores higher, 0.184, but it is tied to the diagnosis: every lesion labelled by follow-up is a nevus.
+
+**Two clusters are nearly one camera.** Looked at after the run, so not part of the plan: 95% of cluster 3 and 94% of cluster 6
+come from `vidir_molemax`. They are also the two clusters with almost no melanoma.
+
+**The plan's figure for chance was too low.** It gave 0.0001 for seven equal clusters. The real clusters are uneven, and chance
+was 0.0029. That changes nothing here, because the score was 0.024.
+
+**A gap in the plan.** It expected colour and lighting to drive the clusters but named no measure for that. None was added
+afterwards.
+
+**Seven small panels instead of one cloud.** Seven colours on top of each other cannot be told apart, and 5,351 nevi would hide
+the rest.

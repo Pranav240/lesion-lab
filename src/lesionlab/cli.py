@@ -131,6 +131,13 @@ def cmd_final_test(args: argparse.Namespace) -> None:
     print((REPO_ROOT / "results" / "final_test" / "tables.md").read_text(encoding="utf-8"))
 
 
+def cmd_clusters(args: argparse.Namespace) -> None:
+    from lesionlab.evaluate.clusters import run
+
+    run(REPO_ROOT, args.data, ham_with_folds(args.data), args.reason)
+    print((REPO_ROOT / "results" / "clusters" / "tables.md").read_text(encoding="utf-8"))
+
+
 def cmd_intake_dev(args: argparse.Namespace) -> None:
     from lesionlab.intake.compare import describe, run
 
@@ -318,6 +325,10 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--runs", type=Path, default=Path("runs"))
     s.add_argument("--reason", help="required for any repeat; must be disclosed")
     s.set_defaults(run=cmd_final_test)
+
+    s = sub.add_parser("clusters", help="compare photo clusters with the diagnoses, once")
+    s.add_argument("--reason", help="required for any repeat; must be disclosed")
+    s.set_defaults(run=cmd_clusters)
 
     s = sub.add_parser("intake-dev", help="read the synthetic development reports and list misses")
     s.add_argument("--azure", metavar="ENDPOINT", help="also read them with Azure")
