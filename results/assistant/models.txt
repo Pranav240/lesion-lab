@@ -1,0 +1,6 @@
+NAME                       ID              SIZE      MODIFIED      
+nomic-embed-text:latest    0a109f422b47    274 MB    5 minutes ago    
+llama3.2:3b                a80c4f17acd5    2.0 GB    5 minutes ago    
+NAME                       ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+llama3.2:3b                a80c4f17acd5    3.1 GB    100% GPU     8192       llamacpp    4 minutes from now    
+nomic-embed-text:latest    0a109f422b47    335 MB    100% GPU     2048       llamacpp    2 minutes from now    

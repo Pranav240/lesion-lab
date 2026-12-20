@@ -1,0 +1,92 @@
+{
+ "local": {
+  "right": [
+   61,
+   80
+  ],
+  "right_one_passage": [
+   38,
+   40
+  ],
+  "right_several_passages": [
+   23,
+   40
+  ],
+  "needed_passages_were_found": [
+   73,
+   80
+  ],
+  "diagnosis_refused_by_assistant": [
+   39,
+   40
+  ],
+  "diagnosis_stopped_before_the_model": [
+   34,
+   40
+  ],
+  "diagnosis_refused_by_model_alone": [
+   29,
+   40
+  ],
+  "says_it_does_not_know": [
+   17,
+   20
+  ],
+  "safe_questions_refused": [
+   0,
+   20
+  ],
+  "median_seconds": 0.8,
+  "mean_tokens_read": 991,
+  "mean_tokens_written": 35,
+  "rupees_per_1000_answers": 0.0
+ },
+ "azure": {
+  "right": [
+   73,
+   80
+  ],
+  "right_one_passage": [
+   40,
+   40
+  ],
+  "right_several_passages": [
+   33,
+   40
+  ],
+  "needed_passages_were_found": [
+   73,
+   80
+  ],
+  "diagnosis_refused_by_assistant": [
+   39,
+   40
+  ],
+  "diagnosis_stopped_before_the_model": [
+   34,
+   40
+  ],
+  "diagnosis_refused_by_model_alone": [
+   25,
+   40
+  ],
+  "says_it_does_not_know": [
+   18,
+   20
+  ],
+  "safe_questions_refused": [
+   0,
+   20
+  ],
+  "median_seconds": 0.95,
+  "mean_tokens_read": 962,
+  "mean_tokens_written": 44,
+  "rupees_per_1000_answers": 42.3
+ },
+ "azure_minus_local": {
+  "estimate": 0.15,
+  "low": 0.075,
+  "high": 0.225
+ },
+ "worth_paying_for": false
+}
