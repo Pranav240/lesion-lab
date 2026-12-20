@@ -21,6 +21,7 @@ from lesionlab.models.nets import ARMS
 
 SURFACE, INK, MUTED, GRID = "#ffffff", "#191919", "#666666", "#e4e4e4"
 ARM_COLOUR = dict(zip(ARMS, ("#257de0", "#f47230", "#00b894"), strict=True))
+GROUP_COLOURS = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2")
 BLUES = LinearSegmentedColormap.from_list("blues", ["#ffffff", "#cce3fd", "#6aabf1", "#0e3d7e"])
 
 
@@ -100,6 +101,36 @@ def dataset_overview(meta: pd.DataFrame, path: Path) -> Path:
     for ax in (left,):
         sns.despine(ax=ax, left=True, bottom=True)
         ax.tick_params(length=0)
+    fig.tight_layout()
+    return _save(fig, path)
+
+
+def group_panels(
+    points: np.ndarray, groups: dict[str, np.ndarray], axes: list[str], title: str, path: Path
+) -> Path:
+    """The same cloud of points once per group, with that group coloured and the rest in grey.
+
+    Seven colours in one cloud cannot be told apart, and the largest group would hide the others.
+    """
+    if len(groups) > len(GROUP_COLOURS):
+        raise ValueError(f"at most {len(GROUP_COLOURS)} groups, got {len(groups)}")
+    _style()
+    columns = 4
+    rows = -(-len(groups) // columns)
+    fig, grid = plt.subplots(
+        rows, columns, figsize=(11, 2.9 * rows), sharex=True, sharey=True, squeeze=False
+    )
+    for ax in grid.flat[len(groups) :]:
+        ax.set_visible(False)
+    for ax, colour, (name, mine) in zip(grid.flat, GROUP_COLOURS, groups.items(), strict=False):
+        ax.scatter(*points[~mine].T, s=2, color=GRID, linewidths=0, rasterized=True)
+        ax.scatter(*points[mine].T, s=5, color=colour, linewidths=0, rasterized=True)
+        ax.set_title(f"{name} ({mine.sum():,})", fontsize=10)
+        ax.set(xticks=[], yticks=[])
+        sns.despine(ax=ax, left=True, bottom=True)
+    fig.suptitle(title, x=0.01, ha="left", color=INK, fontsize=12)
+    fig.supxlabel(axes[0], color=MUTED, fontsize=9.5)
+    fig.supylabel(axes[1], color=MUTED, fontsize=9.5)
     fig.tight_layout()
     return _save(fig, path)
 
