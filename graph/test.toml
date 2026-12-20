@@ -1,0 +1,871 @@
+# The 120 locked test questions of docs/GRAPH_PLAN.md. They were written after the tag graph-frozen-v1, without
+# looking at the graph's terms and links. No search and no model may see them before they are locked.
+#
+# "drawn" is the passage that the question starts from. Passages were drawn by lot: see "lesionlab-graph draw".
+# Facts are written as in questions/test.toml. "in" lists every passage that really answers that part.
+
+# --- 40 questions: the answer is in one passage ---
+
+[[one]]
+drawn = "nci-melanoma-treatment-47"
+ask = "How is oncolytic virus therapy given to people with stage IV melanoma?"
+facts = [{ need = "it is injected into the tumor", accept = 'inject[^.]{0,60}tumor', in = ["nci-melanoma-treatment-47"] }]
+
+[[one]]
+drawn = "cdc-prevention-01"
+ask = "What two things does the CDC say you can do to lower your risk of skin cancer?"
+facts = [
+  { need = "protect your skin from the sun", accept = 'protect|sun', in = ["cdc-prevention-01", "nci-moles-07"] },
+  { need = "avoid tanning beds", accept = 'tanning', in = ["cdc-prevention-01", "nci-moles-07"] },
+]
+
+[[one]]
+drawn = "project-readme-06"
+ask = "On the source it had never trained on, how many of the 32 melanomas did this project's pretrained model find?"
+facts = [{ need = "29", accept = '\b29\b', in = ["project-readme-06"] }]
+
+[[one]]
+drawn = "nci-moles-18"
+ask = "Which colors can a dysplastic nevus be a mixture of?"
+facts = [
+  { need = "brown", accept = 'brown', in = ["nci-moles-18", "nci-moles-04"] },
+  { need = "pink or red", accept = 'pink|red\b', in = ["nci-moles-18", "nci-moles-04"] },
+]
+
+[[one]]
+drawn = "project-readme-01"
+ask = "How many images was the accuracy of the 2023 CNN measured on?"
+facts = [{ need = "660", accept = '\b660\b', in = ["project-readme-01"] }]
+
+[[one]]
+drawn = "nci-melanoma-treatment-06"
+ask = "What is another name for having a family history of unusual moles?"
+facts = [{ need = "atypical nevus syndrome", accept = 'atypical nevus', in = ["nci-melanoma-treatment-06", "nci-prevention-09"] }]
+
+[[one]]
+drawn = "nci-screening-04"
+ask = "In which part of the epidermis are melanocytes found?"
+facts = [{ need = "the lower part", accept = 'lower|bottom', in = ["nci-screening-04", "nci-melanoma-treatment-01", "nci-prevention-03", "cdc-basics-01"] }]
+
+[[one]]
+drawn = "nci-prevention-13"
+ask = "What is chemoprevention?"
+facts = [
+  { need = "the use of drugs, vitamins or other agents", accept = 'drug|vitamin|agent|medicine', in = ["nci-prevention-13"] },
+  { need = "to reduce the risk of cancer", accept = 'reduc|lower|prevent', in = ["nci-prevention-13"] },
+]
+
+[[one]]
+drawn = "nci-melanoma-treatment-39"
+ask = "Which kind of test may a doctor suggest to predict how someone responds to targeted therapy?"
+facts = [{ need = "biomarker tests", accept = 'biomarker', in = ["nci-melanoma-treatment-39"] }]
+
+[[one]]
+drawn = "nci-moles-16"
+ask = "How do moles and melanoma differ after they are removed by a full excisional biopsy?"
+facts = [{ need = "a mole does not return, melanoma sometimes grows back", accept = 'grows? back|return|comes? back|recur', in = ["nci-moles-16"] }]
+
+[[one]]
+drawn = "project-readme-24"
+ask = "What kind of use is allowed for this project's images and trained weights?"
+facts = [{ need = "non-commercial use only", accept = 'non-?commercial', in = ["project-readme-24"] }]
+
+[[one]]
+drawn = "nci-prevention-17"
+ask = "What kind of drug is celecoxib?"
+facts = [{ need = "a nonsteroidal anti-inflammatory drug (NSAID)", accept = 'nsaid|anti-?inflammatory', in = ["nci-prevention-17"] }]
+
+[[one]]
+drawn = "nci-melanoma-treatment-20"
+ask = "What about the lymph nodes affects the prognosis of melanoma?"
+facts = [{ need = "how much cancer is in them", accept = 'how much cancer|amount of cancer|much cancer', in = ["nci-melanoma-treatment-20"] }]
+
+[[one]]
+drawn = "nci-melanoma-treatment-31"
+ask = "What does the type of treatment for recurrent melanoma depend on?"
+facts = [{ need = "where it has come back", accept = 'where|location', in = ["nci-melanoma-treatment-31"] }]
+
+[[one]]
+drawn = "nci-moles-04"
+ask = "What does the edge of a dysplastic nevus look like?"
+facts = [{ need = "irregular, and it may fade into the skin around it", accept = 'irregular|fade|notched', in = ["nci-moles-04", "nci-moles-19"] }]
+
+[[one]]
+drawn = "nci-moles-07"
+ask = "Which changes in a dysplastic nevus should people tell their doctor about?"
+facts = [
+  { need = "a change in color", accept = 'color', in = ["nci-moles-07"] },
+  { need = "a change in size, shape or texture, or itching or bleeding", accept = 'size|bigger|smaller|shape|texture|height|itch|bleed|ooz', in = ["nci-moles-07"] },
+]
+
+[[one]]
+drawn = "nci-melanoma-treatment-15"
+ask = "Why do tumor cells show up brighter than normal cells on a PET scan?"
+facts = [{ need = "they are more active and take up more glucose", accept = 'glucose|sugar|more active', in = ["nci-melanoma-treatment-15"] }]
+
+[[one]]
+drawn = "project-readme-18"
+ask = "Why is the retraining in this project only a simulation?"
+facts = [{ need = "the dataset has no arrival dates", accept = '\bdates?\b', in = ["project-readme-18"] }]
+
+[[one]]
+drawn = "cdc-basics-03"
+ask = "What can damage from UV rays cause in the short term?"
+facts = [{ need = "a sunburn", accept = 'sunburn', in = ["cdc-basics-03"] }]
+
+[[one]]
+drawn = "nci-screening-08"
+ask = "What do cancer screening trials aim to show about early detection?"
+facts = [{ need = "whether it helps people live longer or lowers the chance of dying", accept = 'live longer|dying|death', in = ["nci-screening-08"] }]
+
+[[one]]
+drawn = "nci-melanoma-treatment-11"
+ask = "What is staging?"
+facts = [{ need = "finding out whether cancer has spread", accept = 'spread', in = ["nci-melanoma-treatment-11", "nci-melanoma-treatment-08"] }]
+
+[[one]]
+drawn = "project-decisions-05"
+ask = "Why does this project not use Tesseract?"
+facts = [{ need = "it needs a separate system install", accept = 'separate|install', in = ["project-decisions-05"] }]
+
+[[one]]
+drawn = "nci-melanoma-treatment-14"
+ask = "Of which parts of the body may a CT scan take pictures for melanoma?"
+facts = [
+  { need = "neck", accept = 'neck', in = ["nci-melanoma-treatment-14"] },
+  { need = "chest", accept = 'chest', in = ["nci-melanoma-treatment-14"] },
+  { need = "abdomen", accept = 'abdomen', in = ["nci-melanoma-treatment-14"] },
+  { need = "pelvis", accept = 'pelvis', in = ["nci-melanoma-treatment-14"] },
+]
+
+[[one]]
+drawn = "project-decisions-03"
+ask = "Why does this project not rotate its photos by free angles?"
+facts = [{ need = "it leaves black corners", accept = 'corner', in = ["project-decisions-03"] }]
+
+[[one]]
+drawn = "nci-melanoma-treatment-42"
+ask = "What may decisions to continue, change or stop melanoma treatment be based on?"
+facts = [{ need = "the results of follow-up tests", accept = '\btests?\b|check-?ups?', in = ["nci-melanoma-treatment-42"] }]
+
+[[one]]
+drawn = "nci-melanoma-treatment-02"
+ask = "What is melanoma called when it starts in the skin?"
+facts = [{ need = "cutaneous melanoma", accept = 'cutaneous', in = ["nci-melanoma-treatment-02"] }]
+
+[[one]]
+drawn = "nci-screening-06"
+ask = "Why may the rates of nonmelanoma skin cancer in the United States have gone up?"
+facts = [{ need = "more awareness has led to more exams and detection", accept = 'awareness|screening|self-?exam|detect', in = ["nci-screening-06"] }]
+
+[[one]]
+drawn = "nci-prevention-22"
+ask = "Can healthy people take part in cancer prevention clinical trials?"
+facts = [{ need = "yes, some trials include healthy people", accept = '\byes\b|include[^.]{0,20}healthy', in = ["nci-prevention-22"] }]
+
+[[one]]
+drawn = "nci-melanoma-treatment-04"
+ask = "Where does melanoma form most often in women?"
+facts = [{ need = "on the arms and legs", accept = '\blegs?\b', in = ["nci-melanoma-treatment-04", "nci-moles-10"] }]
+
+[[one]]
+drawn = "nci-screening-07"
+ask = "Until which year did the rate of melanoma in children and adolescents go up?"
+facts = [{ need = "2001", accept = '\b2001\b', in = ["nci-screening-07"] }]
+
+[[one]]
+drawn = "nci-melanoma-treatment-12"
+ask = "After a melanoma diagnosis, when may more tests not be needed?"
+facts = [{ need = "when the melanoma is not likely to spread or recur", accept = 'not likely|unlikely', in = ["nci-melanoma-treatment-12", "nci-melanoma-treatment-13", "nci-melanoma-treatment-14", "nci-melanoma-treatment-15", "nci-melanoma-treatment-16", "nci-melanoma-treatment-17", "nci-melanoma-treatment-18"] }]
+
+[[one]]
+drawn = "nci-moles-05"
+ask = "Where on the body are dysplastic nevi usually seen?"
+facts = [{ need = "in areas exposed to the sun, such as the back", accept = 'expos|\bback\b', in = ["nci-moles-05"] }]
+
+[[one]]
+drawn = "nci-melanoma-treatment-21"
+ask = "From where to where is the thickness of a melanoma measured?"
+facts = [{ need = "from the surface of the skin to the deepest part of the tumor", accept = 'deepest', in = ["nci-melanoma-treatment-21"] }]
+
+[[one]]
+drawn = "project-readme-02"
+ask = "What share of the melanomas did the rebuilt 2023 CNN find in cross-validation?"
+facts = [{ need = "69.1%", accept = '69\.1', in = ["project-readme-02"] }]
+
+[[one]]
+drawn = "nci-moles-11"
+ask = "What was the lifetime risk of a melanoma diagnosis for Hispanic people in 2017 to 2018?"
+facts = [{ need = "0.5%, or 1 in 200", accept = '0\.5|1 in 200', in = ["nci-moles-11"] }]
+
+[[one]]
+drawn = "nci-prevention-01"
+ask = "What is a cancer protective factor?"
+facts = [{ need = "anything that decreases the chance of getting cancer", accept = 'decreas|lower|reduc', in = ["nci-prevention-01"] }]
+
+[[one]]
+drawn = "nci-melanoma-treatment-37"
+ask = "Where is the machine in external radiation therapy?"
+facts = [{ need = "outside the body", accept = 'outside', in = ["nci-melanoma-treatment-37"] }]
+
+[[one]]
+drawn = "project-decisions-10"
+ask = "In which file is this project's inner split kept now?"
+facts = [{ need = "splits/inner_validation.csv", accept = 'inner ?validation', in = ["project-decisions-10"] }]
+
+[[one]]
+drawn = "project-readme-09"
+ask = "How coarse is the map that shows where this project's model looks?"
+facts = [{ need = "7 x 7 cells", accept = '7 ?(x|by|\u00d7) ?7', in = ["project-readme-09"] }]
+
+[[one]]
+drawn = "project-decisions-16"
+ask = "Which part does Airflow's status page show as missing in this project?"
+facts = [{ need = "the triggerer", accept = 'triggerer', in = ["project-decisions-16"] }]
+
+# --- 40 questions: they ask for two things and name both ---
+
+[[two]]
+drawn = "nci-melanoma-treatment-13"
+ask = "What is injected to find the sentinel lymph node, and what is injected for an MRI?"
+facts = [
+  { need = "a radioactive substance or blue dye", accept = 'radioactive|\bdye\b', in = ["nci-melanoma-treatment-13"] },
+  { need = "gadolinium", accept = 'gadolinium', in = ["nci-melanoma-treatment-16"] },
+]
+
+[[two]]
+drawn = "nci-screening-03"
+ask = "What shape are basal cells, and what did topical fluorouracil do to the risk of basal cell carcinoma?"
+facts = [
+  { need = "round", accept = '\bround', in = ["nci-screening-03", "nci-melanoma-treatment-01", "nci-prevention-03", "cdc-basics-01"] },
+  { need = "it did not change it", accept = 'not[^.]{0,20}change|no (change|effect|difference)|unchanged', in = ["nci-prevention-10"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-17"
+ask = "What is the picture from an ultrasound exam called, and when may ultrasound be recommended instead of more surgery?"
+facts = [
+  { need = "a sonogram", accept = 'sonogram', in = ["nci-melanoma-treatment-17"] },
+  { need = "when only a small amount of cancer cells is found in the sentinel lymph node biopsy", accept = 'small (amount|number)|few', in = ["nci-melanoma-treatment-33"] },
+]
+
+[[two]]
+drawn = "project-readme-13"
+ask = "How many reports had Azure read when the first document run lost its connection, and what share of fields did Azure get right on image-only reports?"
+facts = [
+  { need = "61", accept = '\b61\b', in = ["project-readme-13"] },
+  { need = "98.7%", accept = '98\.7', in = ["project-readme-12"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-26"
+ask = "In how many lymph nodes is cancer found at stage IIIA, and how thick is a stage IIB melanoma that is ulcerated?"
+facts = [
+  { need = "1 to 3", accept = '1 ?(to|-|and) ?3', in = ["nci-melanoma-treatment-26"] },
+  { need = "more than 2 but not more than 4 millimeters", accept = '\b2\b[^.]{0,40}\b4 millimeter', in = ["nci-melanoma-treatment-25"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-01"
+ask = "Which vitamin does the skin store, and what does a suntan say about the skin?"
+facts = [
+  { need = "vitamin D", accept = 'vitamin d', in = ["nci-melanoma-treatment-01", "nci-prevention-03", "nci-screening-03", "nci-screening-04"] },
+  { need = "that it has been damaged", accept = 'damage|injur', in = ["nci-moles-26", "cdc-prevention-04"] },
+]
+
+[[two]]
+drawn = "nci-moles-14"
+ask = "What can an advanced melanoma feel like to the person who has it, and what is melanoma in the eye called?"
+facts = [
+  { need = "itchy, tender or painful", accept = 'itch|tender|pain', in = ["nci-moles-14"] },
+  { need = "intraocular, ocular or uveal melanoma", accept = 'ocular|uveal', in = ["nci-melanoma-treatment-04", "nci-moles-10"] },
+]
+
+[[two]]
+drawn = "nci-screening-08"
+ask = "Which screening tests are scientists trying to find, and what is it important to know before having a screening test?"
+facts = [
+  { need = "those with the fewest harms and most benefits", accept = 'harm|benefit', in = ["nci-screening-08"] },
+  { need = "its risks, and whether it is proven to reduce the risk of dying", accept = 'risks?\b', in = ["nci-screening-12"] },
+]
+
+[[two]]
+drawn = "project-readme-23"
+ask = "What share of the nevus labels in this project is not proven by a biopsy, and why does the project score by lesion and not by image?"
+facts = [
+  { need = "75%", accept = '\b75\b', in = ["project-readme-23"] },
+  { need = "a doctor decides about a lesion, and one with six photos would count six times", accept = 'doctor|6 (photos|times)|more than once', in = ["project-decisions-01"] },
+]
+
+[[two]]
+drawn = "project-readme-22"
+ask = "How long did the plain script take for the nine batches, and how long was the wait before Airflow tried a killed training again?"
+facts = [
+  { need = "45 seconds", accept = '\b45 ?s', in = ["project-readme-22"] },
+  { need = "20 seconds", accept = '\b20 ?s', in = ["project-readme-21"] },
+]
+
+[[two]]
+drawn = "project-decisions-14"
+ask = "Can a person overrule this project's promotion rule, and how many melanomas does the retraining gate have?"
+facts = [
+  { need = "yes, with a command, and it is logged", accept = '\byes\b|champion|\bcan (be )?overrul', in = ["project-decisions-14"] },
+  { need = "122", accept = '\b122\b', in = ["project-decisions-13"] },
+]
+
+[[two]]
+drawn = "nci-prevention-04"
+ask = "On which parts of the body is skin cancer most common, and where are common moles seldom found?"
+facts = [
+  { need = "the face, neck, hands and arms", accept = 'face|neck|hands|arms|expos', in = ["nci-prevention-04"] },
+  { need = "on the scalp, breast or buttocks", accept = 'scalp|breast|buttock', in = ["nci-moles-01"] },
+]
+
+[[two]]
+drawn = "nci-prevention-10"
+ask = "For how long after treatment did topical fluorouracil lower the risk of squamous cell carcinoma, and what did DFMO do to the rate of basal cell carcinoma?"
+facts = [
+  { need = "1 year", accept = '\b1 year|a year|12 months', in = ["nci-prevention-10"] },
+  { need = "it lowered it", accept = 'lower|reduc|decreas|fewer', in = ["nci-prevention-18"] },
+]
+
+[[two]]
+drawn = "nci-prevention-07"
+ask = "What is UV radiation, and what does the UV Index forecast?"
+facts = [
+  { need = "invisible rays that are part of the sun's energy", accept = 'invisible|energy', in = ["nci-prevention-07"] },
+  { need = "the strength of UV rays each day", accept = 'strength|how strong|intensity', in = ["cdc-prevention-02", "cdc-prevention-03"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-04"
+ask = "Which area of the body is the trunk, and where are common moles usually found?"
+facts = [
+  { need = "from the shoulders to the hips", accept = 'shoulder', in = ["nci-melanoma-treatment-04"] },
+  { need = "above the waist, on areas exposed to the sun", accept = 'waist|expos', in = ["nci-moles-01"] },
+]
+
+[[two]]
+drawn = "nci-prevention-01"
+ask = "What is a cancer risk factor, and what may regular exercise be for some types of cancer?"
+facts = [
+  { need = "anything that increases the chance of getting cancer", accept = 'increas|rais|higher', in = ["nci-prevention-01", "nci-melanoma-treatment-05"] },
+  { need = "a protective factor", accept = 'protective', in = ["nci-prevention-02", "nci-prevention-06"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-23"
+ask = "In which layer of the skin are the abnormal cells of stage 0 melanoma, and how thick is a stage IB melanoma?"
+facts = [
+  { need = "in the epidermis", accept = 'epidermis', in = ["nci-melanoma-treatment-23"] },
+  { need = "more than 1 but not more than 2 millimeters", accept = '\b1\b[^.]{0,40}\b2 millimeter', in = ["nci-melanoma-treatment-24"] },
+]
+
+[[two]]
+drawn = "cdc-symptoms-03"
+ask = "What kind of bump can squamous cell carcinoma be, and what kind of bump can basal cell carcinoma be?"
+facts = [
+  { need = "a firm, red or skin-colored bump", accept = 'firm|skin-?colored', in = ["cdc-symptoms-03"] },
+  { need = "a shiny bump", accept = 'shiny', in = ["cdc-symptoms-02"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-08"
+ask = "What does a doctor or nurse check the skin for in a skin exam, and which tool is used for a shave biopsy?"
+facts = [
+  { need = "moles, birthmarks or other pigmented areas that look abnormal", accept = 'mole|birthmark|pigment', in = ["nci-melanoma-treatment-08", "nci-screening-09"] },
+  { need = "a sterile razor blade", accept = 'razor|blade', in = ["nci-melanoma-treatment-10"] },
+]
+
+[[two]]
+drawn = "project-readme-14"
+ask = "How many wrong values did the local reader give on the made-up reports, and how many seconds did it need per page?"
+facts = [
+  { need = "1", accept = '\b1 (wrong|value|incorrect)|(only|just|gave) 1\b', in = ["project-readme-14"] },
+  { need = "3.4", accept = '\b3\.4\b', in = ["project-readme-12"] },
+]
+
+[[two]]
+drawn = "nci-moles-22"
+ask = "What does one severe, blistering sunburn do to the risk of melanoma, and has sunscreen been shown to prevent sunburns?"
+facts = [
+  { need = "it increases it", accept = 'increas|rais|higher|greater', in = ["nci-moles-22"] },
+  { need = "yes", accept = '\byes\b|prevents? sunburn|shown to prevent', in = ["nci-prevention-11"] },
+]
+
+[[two]]
+drawn = "project-readme-11"
+ask = "When does this project's code refuse to open the test set, and how often was the locked test set opened?"
+facts = [
+  { need = "unless the plan is approved, tagged and unchanged", accept = 'approv|tagged|unchanged', in = ["project-readme-11"] },
+  { need = "once", accept = '\bonce\b|\b1 (time|attempt)', in = ["project-readme-05", "project-readme-07"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-41"
+ask = "How does vaccine therapy work against a tumor, and where are the drugs placed in regional chemotherapy?"
+facts = [
+  { need = "it stimulates the immune system to find and kill it", accept = 'immune', in = ["nci-melanoma-treatment-41"] },
+  { need = "directly into the spinal fluid, an organ, a body cavity or a limb", accept = 'cerebrospinal|organ|cavity|limb|\barm\b', in = ["nci-melanoma-treatment-35", "nci-melanoma-treatment-36"] },
+]
+
+[[two]]
+drawn = "cdc-risk-factors-02"
+ask = "What does the CDC say to reduce to lower the chances of skin cancer, and which hair colors go with a greater risk?"
+facts = [
+  { need = "too much exposure to UV rays", accept = '\buv\b|ultraviolet|sun', in = ["cdc-risk-factors-02", "cdc-prevention-01"] },
+  { need = "blond and red", accept = 'blonde?\b[^.]{0,12}\bred|\bred\b[^.]{0,12}blond', in = ["cdc-risk-factors-01", "nci-melanoma-treatment-05", "nci-prevention-08", "nci-prevention-09", "nci-moles-21"] },
+]
+
+[[two]]
+drawn = "project-readme-20"
+ask = "How did the share of melanomas found on fold 4 change from the first to the last model, and which spoiled batch did the checks refuse?"
+facts = [
+  { need = "from 56% to 60%", accept = '\b56\b[^.]{0,25}\b60\b', in = ["project-readme-20"] },
+  { need = "the one with 50 repeated lesions", accept = 'repeat|duplicate', in = ["project-readme-19"] },
+]
+
+[[two]]
+drawn = "project-decisions-01"
+ask = "How many lesion IDs in this project have more than one photo, and how many photos were compared to check the IDs?"
+facts = [
+  { need = "1,956", accept = '\b1956\b', in = ["project-decisions-01"] },
+  { need = "11,526", accept = '\b11526\b', in = ["project-readme-10"] },
+]
+
+[[two]]
+drawn = "nci-prevention-03"
+ask = "What does the dermis contain, and how much of a growth does an incisional biopsy remove?"
+facts = [
+  { need = "blood and lymph vessels, hair follicles and glands", accept = 'vessel|follicle|gland', in = ["nci-prevention-03"] },
+  { need = "part of it", accept = '\bpart\b|portion', in = ["nci-melanoma-treatment-10"] },
+]
+
+[[two]]
+drawn = "cdc-symptoms-01"
+ask = "Which changes in the skin can be signs of skin cancer according to the CDC, and what is a dermatologist?"
+facts = [
+  { need = "a new growth, a sore that does not heal or a change in a mole", accept = 'growth|sore|mole', in = ["cdc-symptoms-01"] },
+  { need = "a doctor who specializes in diseases of the skin", accept = 'speciali', in = ["nci-moles-20"] },
+]
+
+[[two]]
+drawn = "nci-prevention-20"
+ask = "Is it proven that sunscreen protects against melanoma, and what does sunscreen do for actinic keratoses?"
+facts = [
+  { need = "no, it has not been proven", accept = '\bno\b|\bnot\b[^.]{0,25}(proven|known|shown)|unproven', in = ["nci-prevention-20"] },
+  { need = "it prevents them and eases existing ones", accept = 'prevent|decreas|reduc', in = ["nci-prevention-11"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-36"
+ask = "What stops the blood flow during hyperthermic isolated limb perfusion, and what does a wide local excision remove?"
+facts = [
+  { need = "a tourniquet", accept = 'tourniquet', in = ["nci-melanoma-treatment-36"] },
+  { need = "the melanoma and some of the normal tissue around it", accept = 'normal tissue|tissue around|surrounding', in = ["nci-melanoma-treatment-33"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-44"
+ask = "What is removed in surgery for stage I melanoma, and how does a pathologist look at the sentinel lymph node?"
+facts = [
+  { need = "the tumor and some of the normal tissue around it", accept = 'normal tissue|tissue around|surrounding', in = ["nci-melanoma-treatment-44", "nci-melanoma-treatment-33"] },
+  { need = "under a microscope", accept = 'microscope', in = ["nci-melanoma-treatment-13"] },
+]
+
+[[two]]
+drawn = "project-decisions-09"
+ask = "How many services had to be switched on for the Azure Machine Learning test, and on how many CPU cores did it train?"
+facts = [
+  { need = "8", accept = '\b8\b', in = ["project-decisions-09"] },
+  { need = "4", accept = '\b4\b', in = ["project-readme-15"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-12"
+ask = "For which melanoma may more tests not be needed after the diagnosis, and what happens with tests after treatment has ended?"
+facts = [
+  { need = "melanoma that is not likely to spread or recur", accept = 'not likely|unlikely', in = ["nci-melanoma-treatment-12", "nci-melanoma-treatment-13", "nci-melanoma-treatment-14", "nci-melanoma-treatment-15", "nci-melanoma-treatment-16", "nci-melanoma-treatment-17", "nci-melanoma-treatment-18"] },
+  { need = "some are still done from time to time", accept = 'continu|time to time|still', in = ["nci-melanoma-treatment-42"] },
+]
+
+[[two]]
+drawn = "project-decisions-06"
+ask = "Why were poor scans and phone photos added to this project's document test, and why were only made-up reports used?"
+facts = [
+  { need = "the local reader got every field right, so the test could not separate the readers", accept = 'every field|all (the )?fields|separate', in = ["project-decisions-06"] },
+  { need = "the answers are known exactly, so every field can be scored", accept = 'known|scored', in = ["project-decisions-05"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-19"
+ask = "What does the second doctor review for a second opinion, and why may a second pathologist check a biopsy sample?"
+facts = [
+  { need = "the pathology report, slides and scans", accept = 'slides|scans|pathology report', in = ["nci-melanoma-treatment-19"] },
+  { need = "it can be hard to tell whether a growth is cancer", accept = 'hard to tell|difficult to tell|hard|difficult', in = ["nci-melanoma-treatment-09", "nci-screening-10"] },
+]
+
+[[two]]
+drawn = "nci-moles-19"
+ask = "What does the surface of a common mole look like when it begins, and in which people do common moles tend to fade away?"
+facts = [
+  { need = "flat and smooth", accept = 'flat|smooth', in = ["nci-moles-19"] },
+  { need = "in older people", accept = '\bolder\b|elderly', in = ["nci-moles-01"] },
+]
+
+[[two]]
+drawn = "nci-melanoma-treatment-33"
+ask = "Where does the skin for a skin graft come from, and which drugs may be given after surgery for stage III melanoma?"
+facts = [
+  { need = "from another part of the body", accept = '(another|different|other) (part|area)', in = ["nci-melanoma-treatment-33"] },
+  { need = "nivolumab, pembrolizumab or ipilimumab, or dabrafenib and trametinib", accept = 'nivolumab|pembrolizumab|ipilimumab|dabrafenib|trametinib', in = ["nci-melanoma-treatment-46"] },
+]
+
+[[two]]
+drawn = "nci-prevention-13"
+ask = "What does chemoprevention use to reduce the risk of cancer, and what are retinoids?"
+facts = [
+  { need = "drugs, vitamins or other agents", accept = 'drugs|agents', in = ["nci-prevention-13"] },
+  { need = "vitamin A or similar compounds", accept = 'vitamin a\b', in = ["nci-prevention-15"] },
+]
+
+[[two]]
+drawn = "nci-screening-14"
+ask = "What may someone with a false-negative screening result delay, and what may be needed if a screening result is abnormal?"
+facts = [
+  { need = "getting medical care", accept = 'medical care|\bcare\b|treatment|seeing a doctor', in = ["nci-screening-14"] },
+  { need = "more tests, called diagnostic tests", accept = 'diagnostic|more tests|further tests|additional tests|biopsy', in = ["nci-screening-02", "nci-screening-15"] },
+]
+
+[[two]]
+drawn = "nci-prevention-05"
+ask = "Is nonmelanoma skin cancer becoming more common in the United States, and how many Americans have at least one dysplastic nevus?"
+facts = [
+  { need = "yes, new cases appear to increase every year", accept = '\byes\b|increas|rising', in = ["nci-prevention-05", "nci-screening-06"] },
+  { need = "about 1 in 10", accept = '1 in 10|\b10 ?(%|percent)', in = ["nci-moles-17"] },
+]
+
+# --- 40 chains: the second passage is reached through the first ---
+
+[[chain]]
+drawn = "nci-moles-17"
+ask = "Which kind of mole do about 1 in 10 Americans have, and what other name do some doctors use for it?"
+facts = [
+  { need = "a dysplastic nevus", accept = 'dysplastic', in = ["nci-moles-17"] },
+  { need = "atypical mole", accept = 'atypical', in = ["nci-moles-04"] },
+]
+
+[[chain]]
+drawn = "cdc-prevention-04"
+ask = "Besides the skin, which part of the body can get cancer from indoor tanning, and what is melanoma in that part called?"
+facts = [
+  { need = "the eye", accept = '\beyes?\b', in = ["cdc-prevention-04"] },
+  { need = "intraocular, ocular or uveal melanoma", accept = 'ocular|uveal', in = ["nci-melanoma-treatment-04", "nci-moles-10"] },
+]
+
+[[chain]]
+drawn = "nci-melanoma-treatment-16"
+ask = "Which organ is named as an example of what an MRI can show, and which treatments may relieve symptoms when melanoma has spread to it?"
+facts = [
+  { need = "the brain", accept = '\bbrain\b', in = ["nci-melanoma-treatment-16"] },
+  { need = "surgery or radiation therapy", accept = 'surgery|radiation', in = ["nci-melanoma-treatment-47", "nci-melanoma-treatment-34"] },
+]
+
+[[chain]]
+drawn = "cdc-symptoms-01"
+ask = "What is the most common sign of skin cancer according to the CDC, and what do doctors usually do to find out if it is cancer?"
+facts = [
+  { need = "a change in the skin", accept = 'change', in = ["cdc-symptoms-01"] },
+  { need = "a biopsy: they remove tissue and check it", accept = 'biops|remov', in = ["nci-screening-10", "nci-moles-15", "nci-melanoma-treatment-09"] },
+]
+
+[[chain]]
+drawn = "nci-screening-11"
+ask = "What still has to be shown about mobile apps that look for skin cancer, and what may a person delay if such a test wrongly shows no cancer?"
+facts = [
+  { need = "that they are accurate and useful", accept = 'accura|useful', in = ["nci-screening-11"] },
+  { need = "getting medical care", accept = 'medical care|\bcare\b|treatment|seeing a doctor', in = ["nci-screening-14"] },
+]
+
+[[chain]]
+drawn = "nci-moles-26"
+ask = "What is the best way to prevent melanoma, and which harms may come from doing that?"
+facts = [
+  { need = "limiting exposure to sunlight", accept = 'limit|avoid|less sun|reduc', in = ["nci-moles-26"] },
+  { need = "such as mood or sleep problems, higher blood pressure or less vitamin D", accept = 'mood|sleep|blood pressure|vitamin d', in = ["nci-prevention-21"] },
+]
+
+[[chain]]
+drawn = "project-decisions-03"
+ask = "Why can lesion IDs not show that this project's training and test sets share no lesion, and how many test lesions were left out after the photos were compared?"
+facts = [
+  { need = "the test set uses its own IDs", accept = 'own ids|different ids|hamtest', in = ["project-decisions-03"] },
+  { need = "20", accept = '\b20\b', in = ["project-readme-07", "project-readme-10"] },
+]
+
+[[chain]]
+drawn = "nci-moles-22"
+ask = "What raises the risk of melanoma even in people who tan well without burning, and what does the CDC say to wear against it?"
+facts = [
+  { need = "time in the sun without protection", accept = 'without protection|unprotected|\bsun', in = ["nci-moles-22"] },
+  { need = "clothing that covers arms and legs, a wide hat and sunglasses", accept = '\bhat|arms and legs|sunglasses|cover', in = ["cdc-prevention-02"] },
+]
+
+[[chain]]
+drawn = "project-readme-22"
+ask = "What went away and made two parts of Airflow stop, and for how long was it switched off in the test?"
+facts = [
+  { need = "MySQL", accept = 'mysql', in = ["project-readme-22", "project-decisions-15"] },
+  { need = "for a minute", accept = '\b(a|1) minute|60 seconds', in = ["project-readme-21"] },
+]
+
+[[chain]]
+drawn = "cdc-basics-02"
+ask = "Which type of skin cancer causes the most deaths, and what share of all skin cancer cases is it?"
+facts = [
+  { need = "melanoma", accept = 'melanoma', in = ["cdc-basics-02"] },
+  { need = "about 1%", accept = '\b1 ?(%|percent)', in = ["nci-moles-17"] },
+]
+
+[[chain]]
+drawn = "nci-prevention-08"
+ask = "Which skin condition is a risk factor for nonmelanoma skin cancer, and which vitamin could help prevent new spots of it?"
+facts = [
+  { need = "actinic keratosis", accept = 'actinic', in = ["nci-prevention-08"] },
+  { need = "nicotinamide (vitamin B3)", accept = 'nicotinamide|\bb3\b', in = ["nci-prevention-19"] },
+]
+
+[[chain]]
+drawn = "nci-melanoma-treatment-22"
+ask = "What are tumors called that have spread to lymph vessels in the skin more than 2 centimeters from the first tumor, and at which stage of melanoma can they be present?"
+facts = [
+  { need = "in-transit metastases", accept = 'in-?\s?transit', in = ["nci-melanoma-treatment-22"] },
+  { need = "stage III", accept = 'stage (iii|3)', in = ["nci-melanoma-treatment-27", "nci-melanoma-treatment-28", "nci-melanoma-treatment-29"] },
+]
+
+[[chain]]
+drawn = "nci-moles-25"
+ask = "Which system of the body raises the risk of melanoma when it is weak, and which drugs used against melanoma help that system fight cancer?"
+facts = [
+  { need = "the immune system", accept = 'immune', in = ["nci-moles-25", "nci-melanoma-treatment-06"] },
+  { need = "immunotherapy drugs, such as pembrolizumab or nivolumab", accept = 'immunotherap|pembrolizumab|nivolumab|ipilimumab|interleukin|atezolizumab|lifileucel|relatimab|tebentafusp', in = ["nci-melanoma-treatment-38", "nci-melanoma-treatment-45", "nci-melanoma-treatment-46", "nci-melanoma-treatment-47"] },
+]
+
+[[chain]]
+drawn = "project-readme-01"
+ask = "Which accuracy did the 2023 CNN reach, and what share of the melanomas did the same network find after it was rebuilt?"
+facts = [
+  { need = "82.6%", accept = '82\.6', in = ["project-readme-01"] },
+  { need = "69.1% in cross-validation, or 74.1% on the locked test set", accept = '69\.1|74\.1', in = ["project-readme-02", "project-readme-05"] },
+]
+
+[[chain]]
+drawn = "project-decisions-05"
+ask = "Which of this project's reading tools brings its models inside the package, and how many seconds per page did the reader with it need?"
+facts = [
+  { need = "RapidOCR", accept = 'rapidocr', in = ["project-decisions-05"] },
+  { need = "3.4", accept = '\b3\.4\b', in = ["project-readme-12"] },
+]
+
+[[chain]]
+drawn = "nci-moles-15"
+ask = "Where can the procedure that diagnoses melanoma be done, and which risks does it have?"
+facts = [
+  { need = "in a doctor's office, clinic or hospital", accept = 'office|clinic|hospital', in = ["nci-moles-15"] },
+  { need = "scarring and infection", accept = 'scar|infection', in = ["nci-screening-16"] },
+]
+
+[[chain]]
+drawn = "project-readme-04"
+ask = "Which setting may have held the old CNN back in this project, and why was that setting not tuned just once?"
+facts = [
+  { need = "the learning rate", accept = 'learning rate', in = ["project-readme-04"] },
+  { need = "lesions from the test folds would have influenced the choice", accept = 'influence|\bleak|test folds?', in = ["project-decisions-02"] },
+]
+
+[[chain]]
+drawn = "project-decisions-01"
+ask = "What does this project measure instead of accuracy, and how much of it did the pretrained model reach in cross-validation?"
+facts = [
+  { need = "melanomas found (recall) at a fixed false-alarm rate", accept = 'recall|false-?\s?alarm|melanomas found', in = ["project-decisions-01", "project-readme-10"] },
+  { need = "77.8%", accept = '77\.8', in = ["project-readme-02"] },
+]
+
+[[chain]]
+drawn = "nci-moles-13"
+ask = "What is often the first sign of melanoma, and which kind of doctor may a family doctor send people with it to?"
+facts = [
+  { need = "a change in an existing mole", accept = 'change', in = ["nci-moles-13"] },
+  { need = "a dermatologist", accept = 'dermatologist', in = ["nci-moles-20"] },
+]
+
+[[chain]]
+drawn = "nci-prevention-01"
+ask = "What is something called that lowers the chance of getting cancer, and which habits may be examples of it?"
+facts = [
+  { need = "a protective factor", accept = 'protective', in = ["nci-prevention-01"] },
+  { need = "regular exercise, a healthy diet or quitting smoking", accept = 'exercis|diet|smoking', in = ["nci-prevention-02", "nci-prevention-06"] },
+]
+
+[[chain]]
+drawn = "nci-prevention-13"
+ask = "What is it called when drugs or vitamins are used to lower the risk of cancer, and which drug studied for this may cause serious heart side effects?"
+facts = [
+  { need = "chemoprevention", accept = 'chemoprevent', in = ["nci-prevention-13"] },
+  { need = "celecoxib", accept = 'celecoxib', in = ["nci-prevention-17"] },
+]
+
+[[chain]]
+drawn = "nci-melanoma-treatment-30"
+ask = "What is stage IV melanoma also called, and which substance in the blood may predict a poor response to treatment in people with it?"
+facts = [
+  { need = "metastatic melanoma", accept = 'metasta', in = ["nci-melanoma-treatment-30"] },
+  { need = "lactate dehydrogenase (LDH)", accept = 'lactate|\bldh\b', in = ["nci-melanoma-treatment-18"] },
+]
+
+[[chain]]
+drawn = "project-readme-05"
+ask = "Which model found the most melanomas on this project's locked test set, and where in the photo does it look when it finds one?"
+facts = [
+  { need = "model C, the pretrained ResNet-18", accept = 'pretrained|\bc\b|resnet', in = ["project-readme-05", "project-readme-06"] },
+  { need = "at the middle", accept = 'middle|center', in = ["project-readme-09"] },
+]
+
+[[chain]]
+drawn = "cdc-symptoms-02"
+ask = "Which type of skin cancer can look like a shiny bump, and which drug lowered its rate but made hearing worse?"
+facts = [
+  { need = "basal cell carcinoma", accept = 'basal', in = ["cdc-symptoms-02"] },
+  { need = "DFMO (alpha-difluoromethylornithine)", accept = 'dfmo|difluoromethyl', in = ["nci-prevention-18"] },
+]
+
+[[chain]]
+drawn = "project-decisions-12"
+ask = "What does this project's database store in place of decisions, and what share of the lesions that are not melanoma was it meant to clear?"
+facts = [
+  { need = "cutoffs", accept = 'cut-?\s?off', in = ["project-decisions-12"] },
+  { need = "90%", accept = '\b90\b', in = ["project-readme-02", "project-readme-06"] },
+]
+
+[[chain]]
+drawn = "nci-screening-08"
+ask = "Is there enough evidence that screening for skin cancer lowers deaths, and what may happen when it finds a cancer that would never have caused symptoms?"
+facts = [
+  { need = "no", accept = '\bno\b|not enough|not been shown|not known', in = ["nci-screening-08", "nci-screening-09"] },
+  { need = "it may be treated, and treatment may have serious side effects", accept = 'treat|side effect', in = ["nci-screening-13"] },
+]
+
+[[chain]]
+drawn = "nci-melanoma-treatment-28"
+ask = "At which stage is a melanoma more than 4 millimeters thick, ulcerated and found in one lymph node, and which drug may be given before surgery at that stage?"
+facts = [
+  { need = "stage III (IIIC)", accept = 'iii|stage 3', in = ["nci-melanoma-treatment-28"] },
+  { need = "pembrolizumab", accept = 'pembrolizumab', in = ["nci-melanoma-treatment-46"] },
+]
+
+[[chain]]
+drawn = "nci-melanoma-treatment-42"
+ask = "What can tests after the end of melanoma treatment show, and which virus therapies may be used if that has happened?"
+facts = [
+  { need = "whether the cancer has come back", accept = 'recur|come back|came back|return|changed', in = ["nci-melanoma-treatment-42"] },
+  { need = "talimogene laherparepvec or vusolimogene oderparepvec", accept = 'talimogene|vusolimogene|t-vec', in = ["nci-melanoma-treatment-47", "nci-melanoma-treatment-40"] },
+]
+
+[[chain]]
+drawn = "nci-melanoma-treatment-01"
+ask = "Which cells make more pigment when skin is exposed to the sun, and what develops when they grow in clusters?"
+facts = [
+  { need = "melanocytes", accept = 'melanocyte', in = ["nci-melanoma-treatment-01", "cdc-basics-01", "nci-prevention-03", "nci-screening-04"] },
+  { need = "a common mole", accept = '\bmoles?\b|\bnev(us|i)\b', in = ["nci-moles-01"] },
+]
+
+[[chain]]
+drawn = "project-readme-20"
+ask = "What kind of model does this project's retraining part use, and how many lesions was the first one trained on?"
+facts = [
+  { need = "a small classifier on ImageNet features", accept = 'classifier|imagenet', in = ["project-readme-20"] },
+  { need = "1,000", accept = '\b1000\b', in = ["project-readme-19"] },
+]
+
+[[chain]]
+drawn = "project-decisions-11"
+ask = "Which database holds this project's audit log, and which other two programs keep their data on the same server?"
+facts = [
+  { need = "MySQL", accept = 'mysql', in = ["project-decisions-11"] },
+  { need = "MLflow and Airflow", accept = 'mlflow[^.]*airflow|airflow[^.]*mlflow', in = ["project-decisions-16"] },
+]
+
+[[chain]]
+drawn = "nci-prevention-10"
+ask = "Of which type of skin cancer did topical fluorouracil lower the risk for a year, and what does that type usually look like?"
+facts = [
+  { need = "squamous cell carcinoma", accept = 'squamous', in = ["nci-prevention-10"] },
+  { need = "a firm bump, a scaly patch or an open sore", accept = 'firm|scaly|\bsore', in = ["cdc-symptoms-03"] },
+]
+
+[[chain]]
+drawn = "project-readme-06"
+ask = "Which model cleared 88% of the non-melanomas on the locked test set, and by how many points did it beat the 2023 CNN in cross-validation?"
+facts = [
+  { need = "model C, the pretrained ResNet-18", accept = 'pretrained|\bc\b|resnet', in = ["project-readme-06", "project-readme-05"] },
+  { need = "8.7", accept = '\b8\.7\b', in = ["project-readme-03"] },
+]
+
+[[chain]]
+drawn = "project-readme-18"
+ask = "What happened to the correct version of the batch with the wrong labels, and why had the gate missed those labels?"
+facts = [
+  { need = "it was refused as already stored", accept = 'refus|already stored|reject', in = ["project-readme-18", "project-readme-19"] },
+  { need = "they were diluted by thousands of good ones, and the gate has few melanomas", accept = 'dilut|thousands|uncertain|\b122\b', in = ["project-decisions-13"] },
+]
+
+[[chain]]
+drawn = "nci-melanoma-treatment-23"
+ask = "In which layer of the skin does melanoma in situ sit, and which kinds of cells make up that layer?"
+facts = [
+  { need = "the epidermis", accept = 'epidermis', in = ["nci-melanoma-treatment-23"] },
+  { need = "squamous cells, basal cells and melanocytes", accept = 'squamous[\s\S]*basal|basal[\s\S]*squamous', in = ["nci-melanoma-treatment-01", "cdc-basics-01", "nci-prevention-03", "nci-screening-03"] },
+]
+
+[[chain]]
+drawn = "nci-prevention-02"
+ask = "Which example of a cancer risk factor cannot be avoided, and which one of these is usually changed in families with many unusual moles and melanoma?"
+facts = [
+  { need = "inheriting certain genes", accept = '\bgenes?\b|genetic|inherit', in = ["nci-prevention-02", "nci-melanoma-treatment-05"] },
+  { need = "the CDKN2A gene", accept = 'cdkn2a', in = ["nci-moles-24"] },
+]
+
+[[chain]]
+drawn = "nci-screening-06"
+ask = "Which form of skin cancer do about 3 million people in the United States get each year, and which two types belong to it?"
+facts = [
+  { need = "nonmelanoma skin cancer", accept = 'non-?\s?melanoma|keratinocyte', in = ["nci-screening-06"] },
+  { need = "basal cell carcinoma and squamous cell carcinoma", accept = 'squamous[\s\S]*basal|basal[\s\S]*squamous', in = ["nci-screening-05", "nci-prevention-04", "nci-prevention-05", "nci-melanoma-treatment-03"] },
+]
+
+[[chain]]
+drawn = "project-readme-10"
+ask = "Which effect can this project measure because it has three models and not two, and how many melanomas did the new network find without it in cross-validation?"
+facts = [
+  { need = "the effect of pretraining", accept = 'pretrain', in = ["project-readme-10"] },
+  { need = "72.5%", accept = '72\.5', in = ["project-readme-02"] },
+]
+
+[[chain]]
+drawn = "project-readme-16"
+ask = "How many tuning photos did the Kaggle and Azure runs have in common, and for what share of lesions did their two models still agree?"
+facts = [
+  { need = "148", accept = '\b148\b', in = ["project-readme-16"] },
+  { need = "91%", accept = '\b91\b', in = ["project-readme-17"] },
+]
+
+[[chain]]
+drawn = "nci-prevention-04"
+ask = "Which type of skin cancer grows and spreads quickly, and does it develop more often from a mole or in skin that looks normal?"
+facts = [
+  { need = "melanoma", accept = 'melanoma', in = ["nci-prevention-04"] },
+  { need = "in skin that looks normal", accept = 'normal[^.]{0,12} skin|skin that (looks|appears) normal|(do|does) not start', in = ["nci-moles-10", "nci-moles-09"] },
+]
+
+# Drawn passages that could not carry a question, each with the reason. None so far.
+[skipped]
