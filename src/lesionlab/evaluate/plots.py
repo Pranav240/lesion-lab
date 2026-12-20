@@ -277,7 +277,9 @@ def found_by_search(summary: dict, path: Path) -> Path:
         share = [100 * yes / out_of for yes, out_of in counts]
         at = np.arange(len(kinds)) + (n - 1) * 0.25
         bars = ax.bar(at, share, width=0.23, color=list(ARM_COLOUR.values())[n], label=label)
-        ax.bar_label(bars, [f"{yes}" for yes, _ in counts], padding=2, fontsize=9, color=INK)
+        numbers = ax.bar_label(bars, [yes for yes, _ in counts], padding=3, fontsize=9, color=INK)
+        for number in numbers:  # so that no grid line runs through a number
+            number.set_bbox({"facecolor": SURFACE, "edgecolor": "none", "pad": 0.6})
     out_of = {summary["plain"][k][1] for k in kinds}
     ax.set_xticks(range(len(kinds)), kinds.values())
     ax.set(

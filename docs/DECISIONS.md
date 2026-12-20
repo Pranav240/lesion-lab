@@ -256,3 +256,17 @@ their keys. On 20 December 2026 Pranav was asked whether he wanted to read them 
 them as they were, so none was changed. Code checked that every fact is in its passage, that no passage answers a
 two-passage question alone, and that every question starts from the drawn passage. While checking the keys, before any search
 had run, the tool reworded one question and allowed three more passages for another.
+
+**Neo4j is not used.** The locked run met two of the four conditions. The graph was 10 points ahead of plain search, the
+smallest gain that could pass, but the interval reaches from -1.3 to +22.5, so it could be luck. It was only 2.5 points ahead of "words",
+which needs no database. Both failed conditions are about search alone, so no later check of the answers can change this.
+
+**"Words does as well" is the row of the plan that applies.** The word bonus is noted as the better next step and is not switched
+on. It found the passages for 6 more questions than plain search (+7.5 points [-2.5, +17.5]; this interval was not planned), but the
+small model gave two fewer right answers with it. Using it would need its own test.
+
+**What Neo4j would have cost.** Walking the graph was quick, about 0.01 seconds per question. The price is a server that uses about
+530 MB of memory, about 220 lines of code for the graph, and a list of terms and links that must be kept up to date by hand.
+
+**Looked at after the result, so only a hint.** In 25 of the 38 wrong answers where the graph had found everything, every fact
+was in the answer, but the passage cited for it was wrong or missing. The weak spot is the small model's citing, not the search.
