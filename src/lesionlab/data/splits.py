@@ -49,16 +49,35 @@ def assign_folds(df: pd.DataFrame, group_col: str = "group_id") -> pd.Series:
     return pd.Series(fold, index=df.index, name="fold")
 
 
+def add_inner_validation(df: pd.DataFrame, saved: pd.DataFrame) -> pd.DataFrame:
+    """Add one true/false column per outer fold, marking the photos the published runs tuned on.
+
+    scikit-learn 1.8 changed how StratifiedGroupKFold shuffles, so the same seed no longer gives the
+    same inner split. Reading it from a file keeps later runs comparable with the published one.
+    """
+    unknown = set(saved["image_id"]) - set(df["image_id"])
+    if unknown:
+        raise ValueError(f"{len(unknown)} saved validation photos are not in the metadata")
+    out = df.copy()
+    for k in range(N_FOLDS):
+        out[f"val{k}"] = out["image_id"].isin(saved.loc[saved["fold"] == k, "image_id"])
+    return out
+
+
 def fold_indices(df: pd.DataFrame, k: int, group_col: str = "group_id") -> FoldIndices:
     """Train, inner-validation and outer-test rows for outer fold ``k``."""
     if not 0 <= k < N_FOLDS:
         raise ValueError(f"fold must be 0..{N_FOLDS - 1}")
     test = np.flatnonzero(df["fold"].to_numpy() == k)
     rest = np.flatnonzero(df["fold"].to_numpy() != k)
-    inner = StratifiedGroupKFold(n_splits=INNER_SPLITS, shuffle=True, random_state=SEED + 1 + k)
-    part = df.iloc[rest]
-    tr, va = next(inner.split(part, part["label"], part[group_col]))
-    out = FoldIndices(train=rest[tr], val=rest[va], test=test)
+    if f"val{k}" in df:  # the saved split, see add_inner_validation
+        chosen = df[f"val{k}"].to_numpy(dtype=bool)
+        out = FoldIndices(train=rest[~chosen[rest]], val=np.flatnonzero(chosen), test=test)
+    else:
+        inner = StratifiedGroupKFold(n_splits=INNER_SPLITS, shuffle=True, random_state=SEED + 1 + k)
+        part = df.iloc[rest]
+        tr, va = next(inner.split(part, part["label"], part[group_col]))
+        out = FoldIndices(train=rest[tr], val=rest[va], test=test)
     assert_disjoint(df[group_col], train=out.train, val=out.val, test=out.test)
     assert_disjoint(df["lesion_id"], train=out.train, val=out.val, test=out.test)
     return out

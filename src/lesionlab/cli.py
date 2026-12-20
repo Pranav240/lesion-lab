@@ -9,10 +9,11 @@ import pandas as pd
 
 from lesionlab.config import N_FOLDS, REPO_ROOT, data_dir
 from lesionlab.data.metadata import load_ham
-from lesionlab.data.splits import assign_folds
+from lesionlab.data.splits import add_inner_validation, assign_folds
 from lesionlab.models.nets import ARMS
 
 SPLIT_FILE = REPO_ROOT / "splits" / "ham10000_folds.csv"
+INNER_FILE = REPO_ROOT / "splits" / "inner_validation.csv"
 PAIRS_FILE = REPO_ROOT / "splits" / "duplicate_pairs.csv"
 
 
@@ -25,7 +26,7 @@ def ham_with_folds(data: Path) -> pd.DataFrame:
         raise ValueError(f"{SPLIT_FILE.name} does not match the metadata")
     # From here on "lesion" means the real lesion, also where the dataset gave it two IDs.
     merged = merged.rename(columns={"lesion_id": "ham_lesion_id", "scored_as": "lesion_id"})
-    return merged.astype({"fold": int})
+    return add_inner_validation(merged.astype({"fold": int}), pd.read_csv(INNER_FILE))
 
 
 def cmd_download(args: argparse.Namespace) -> None:
@@ -157,6 +158,16 @@ def cmd_gradcam(args: argparse.Namespace) -> None:
     print(run(meta, images, args.runs, args.out).to_string(index=False))
 
 
+def cmd_same_job(args: argparse.Namespace) -> None:
+    import json
+
+    from lesionlab.evaluate.same_job import compare
+
+    result = compare(args.first, args.second, ham_with_folds(args.data))
+    args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(result, indent=2))
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="lesionlab", description=__doc__)
     p.add_argument("--data", type=Path, default=data_dir())
@@ -200,6 +211,12 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--runs", type=Path, default=Path("runs"))
     s.add_argument("--out", type=Path, default=REPO_ROOT / "results" / "gradcam")
     s.set_defaults(run=cmd_gradcam)
+
+    s = sub.add_parser("same-job", help="compare one fold trained in two places")
+    s.add_argument("first", type=Path)
+    s.add_argument("second", type=Path)
+    s.add_argument("--out", type=Path, required=True)
+    s.set_defaults(run=cmd_same_job)
 
     s = sub.add_parser("final-test", help="score the locked test set once")
     s.add_argument("--runs", type=Path, default=Path("runs"))

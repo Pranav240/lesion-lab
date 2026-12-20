@@ -1,0 +1,3 @@
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Platinum 8168 CPU @ 2.70GHz
+BIOS Model name:                         Intel(R) Xeon(R) Platinum 8168 CPU @ 2.70GHz None CPU @ 2.7GHz
