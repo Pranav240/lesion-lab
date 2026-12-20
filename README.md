@@ -333,6 +333,17 @@ uv run python airflow/recovery_test.py
 When you are done, run `docker compose --profile airflow down`. Containers that are only stopped can start
 again by themselves with Docker. The data stays in its volumes.
 
+The assistant needs the MySQL store for its memories and [Ollama](https://ollama.com) with `llama3.2:3b` and
+`nomic-embed-text`. The first command starts a chat. The second scores the saved test answers again and needs no model:
+
+```bash
+uv run lesionlab-assistant chat --user user-01
+uv run lesionlab-assistant report --set test
+```
+
+The comparison with Neo4j runs on GitHub's machines: see [the workflow](.github/workflows/graph.yml). The saved answers
+are scored again with `uv run lesionlab-graph report --set practice`.
+
 Data is stored next to the repo in `../data`, or wherever `LESIONLAB_DATA` points. The dataset
 and the weights are never committed; the only photos here are the 16 in the Grad-CAM picture.
 
