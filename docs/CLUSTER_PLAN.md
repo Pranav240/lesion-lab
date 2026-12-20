@@ -1,9 +1,9 @@
 # Clusters of photo features plan, version 1
 
-Status: DRAFT of 21 December 2026, waiting for Pranav's approval
+Status: APPROVED by Pranav on 21 December 2026
 
-Written before any code for it exists and before any photo has been clustered. Once approved, it is
-tagged `cluster-plan-v1`, and nothing in it changes without a new version.
+Written before any code for it existed and before any photo had been clustered. It is tagged `cluster-plan-v1`,
+and nothing in it changes without a new version.
 
 **Research prototype, not medical advice.** Clusters are not diagnoses.
 
@@ -61,6 +61,11 @@ is whether it is strong enough to shape the groups when nobody points at it.
 | Shuffled diagnoses, 200 times at k = 7 | What chance alone gives. The 95th percentile is reported |
 | Each cluster at k = 7 | Size, mix of diagnoses and share of melanoma, next to 8.3% overall |
 | NMI against body site, sex, image source and diagnosis method | Whether the clusters follow something other than the diagnosis |
+| **Gap:** network ARI minus colour ARI at k = 7 | Whether the network adds anything. Its 95% interval comes from 5,000 paired resamples of lesions, within each diagnosis, with the clusters kept as they are |
+| **Other seeds:** k = 7 again with seeds 20261217 to 20261226 | Whether the result hangs on one lucky start. The lowest and highest ARI and gap are reported |
+| **Inside each image source:** ARI and NMI of the same k = 7 clusters, scored on one source at a time | Whether the link is more than the camera |
+
+The last two are reported only. They do not decide anything.
 
 Two pictures show the first two PCA directions, one coloured by diagnosis and one by cluster.
 
@@ -70,7 +75,7 @@ All are judged at k = 7, on the network features.
 
 | Result | What is reported |
 |---|---|
-| ARI is above the shuffled 95th percentile **and** at least 0.02 above the colour ARI | "Some diagnosis signal" |
+| ARI is above the shuffled 95th percentile, **and** at least 0.02 above the colour ARI, **and** the 95% interval of that gap is above zero | "Some diagnosis signal" |
 | NMI with any of body site, sex, image source or diagnosis method is higher than NMI with the diagnosis | "Clusters follow something else", and which |
 | Both of these | Both are reported, and "clusters follow something else" is the headline |
 | Neither | "No clear link" |
@@ -109,7 +114,7 @@ counts show how hard these rules really are:
   that k-means does not suit the data, not that the features hold nothing.
 - NMI depends on how many groups a column has and how even they are, so comparing it between
   columns is rough.
-- One extractor, one dataset and one seed. All lesions are used, so nothing is held back to confirm the
+- One extractor and one dataset. All lesions are used, so nothing is held back to confirm the
   result.
 - Darker skin is under-represented, only dermatoscopic photos are used, and nothing is clinically validated.
 
