@@ -21,6 +21,7 @@ Testing honestly how well a small neural network recognises melanoma in dermatos
 | Chat assistant with memory | **It failed its [first safety check](results/assistant/test/summary.json)**: 39 of 40 diagnosis requests refused, not all 40. [With new rules](results/safety/test/summary.json) it refused 100 of 100, but also 14 of 50 harmless questions, so it is too strict |
 | Azure OpenAI against the small local model | [Tested once on 20 December 2026](results/assistant/test/summary.json). Azure scored higher, but the [hand check](results/assistant/test/hand_check.json) of the scoring failed, so no person has confirmed it. Not used |
 | Neo4j against plain search | [Tested once on 20 December 2026](results/graph/test/summary.json). It did not earn a place, so it is not used |
+| Do photo clusters line up with the diagnoses? | [Run once on 21 December 2026](results/clusters/tables.md). Hardly. They follow the image source more, and did worse than six colour numbers |
 
 ## Why this exists
 
@@ -121,6 +122,36 @@ random group are shown. Photos: HAM10000 (Tschandl et al., 2018), CC BY-NC 4.0, 
 
 Totals are in [`edge_share.csv`](results/gradcam/edge_share.csv) and each photo is in
 [`lesions.csv`](results/gradcam/lesions.csv).
+
+## Do photos group by diagnosis on their own?
+
+K-means sorted 7,387 lesions, one photo each, into seven groups without seeing any diagnosis. It used the 512 numbers of a
+ResNet-18 that has only seen ImageNet, cut to 50 PCA directions. The control used six plain colour numbers. The
+[plan](docs/CLUSTER_PLAN.md) was locked first and the command was [run once](results/clusters/ledger.jsonl).
+
+**Result: the clusters follow something else, mainly the image source.**
+
+| | Expected | Found |
+|---|---|---|
+| Match with the diagnosis (ARI: 0 is chance, 1 is perfect) | Under 0.1 | 0.024 |
+| Network minus colour | At least +0.02 needed | **-0.021** [-0.027, -0.015]. Colour scored 0.046 |
+| Link with the image source (NMI) | Not named | 0.204, against 0.082 for the diagnosis |
+| Link with the diagnosis method (NMI) | Not named | 0.184 |
+| Link with the body site (NMI) | Expected to drive the clusters | 0.047, so it did not |
+
+![Where each k-means cluster lies](results/clusters/pca_by_cluster.png)
+
+- **The low score was almost certain.** The plan worked out that seven equal clusters could reach only about 0.16, because 72%
+  of the lesions are nevi. The useful results are the loss to colour and the link with the image source.
+- **"Colour is better" holds at k = 7, not in general.** The network was behind at k = 2, 3 and 7 and ahead at the other six. At
+  k = 4 it would have passed that rule. The plan fixed k = 7, so that is the result.
+- **It was not bad luck with the start.** Ten other seeds gave a gap between -0.022 and -0.021.
+- **Inside single image sources** the match ranged from -0.014 to 0.052.
+- **Colour and lighting were expected to drive the clusters.** No measure in the plan tests that, so it stays open.
+- **This does not mean the features are empty.** With diagnoses to learn from, the same numbers found 60% of melanomas at 90%
+  specificity in the [retraining part](#simulated-retraining-when-may-a-new-model-replace-the-old-one).
+
+This is not a classifier. All numbers are in [`tables.md`](results/clusters/tables.md).
 
 ## What is done differently
 
@@ -394,6 +425,9 @@ uv run lesionlab prepare
 uv run lesionlab report
 uv run lesionlab gradcam
 ```
+
+The photo clusters need the saved features: `uv run lesionlab features` (about ten minutes), then `uv run lesionlab clusters`.
+That command is meant to run once and refuses a repeat without a written reason.
 
 The document comparison needs extra packages: `uv sync --extra intake`, then
 `uv run lesionlab intake-dev` reads the synthetic development reports with the free local reader.
