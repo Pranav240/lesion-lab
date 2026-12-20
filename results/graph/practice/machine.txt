@@ -1,0 +1,5 @@
+{"models":[{"name":"nomic-embed-text:latest","model":"nomic-embed-text:latest","modified_at":"2026-12-20T06:44:30.517880738Z","size":274302450,"digest":"0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f","details":{"parent_model":"","format":"gguf","family":"nomic-bert","families":["nomic-bert"],"parameter_size":"137M","quantization_level":"F16","context_length":2048,"embedding_length":768,"runner":"ggml"},"capabilities":["embedding"]}]}
+7529cd21fbf74a50a3366cb5c73ba742_neo4j52635community_91a39a neo4j:5.26.35-community
+f9664c08934c4e18abcd78afffb0be14_ollamaollama04011_aea625 ollama/ollama:0.40.11
+7529cd21fbf74a50a3366cb5c73ba742_neo4j52635community_91a39a 669.5MiB / 15.61GiB
+f9664c08934c4e18abcd78afffb0be14_ollamaollama04011_aea625 334.7MiB / 15.61GiB

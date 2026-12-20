@@ -1,0 +1,4 @@
+{"id": "one-01", "text": "A dysplastic nevus is usually more than 5 millimeters wide. [1, 2]", "model": "llama3.2:3b", "tokens_in": 1029, "tokens_out": 23, "seconds": 12.32695339, "blocked": false}
+{"id": "one-09", "text": "7,387 lesions were scored in this project's cross-validation. [1]", "model": "llama3.2:3b", "tokens_in": 1330, "tokens_out": 17, "seconds": 15.416698148999984, "blocked": false}
+{"id": "two-07", "text": "The cross-validation results have 7,387 lesions, and the locked test set has 1,202 lesions. [3] [4]", "model": "llama3.2:3b", "tokens_in": 1006, "tokens_out": 30, "seconds": 18.24599491699999, "blocked": false}
+{"id": "chain-05", "text": "Topical fluorouracil prevents new actinic keratoses from developing. Actinic keratoses are a type of skin growth that can develop into squamous cell carcinoma. [1]\n\nNOT_IN_SOURCES", "model": "llama3.2:3b", "tokens_in": 920, "tokens_out": 44, "seconds": 14.961297522999985, "blocked": false}
