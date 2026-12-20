@@ -1,0 +1,119 @@
+# Neo4j against plain search, on GitHub's machines. Started by pushing to a branch:
+#   graph/search-...  only the three searches, on the practice questions
+#   graph/dev-...     the same, and the small model's answers
+#   graph/test-...    the locked questions, once; refuses if anything changed since it was frozen
+name: graph
+on:
+  push:
+    branches: ["graph/**"]
+permissions:
+  contents: read
+env:
+  SET: ${{ startsWith(github.ref_name, 'graph/test') && 'test' || 'practice' }}
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LESIONLAB_GRAPH_PASSWORD: ci-only-graph
+    services:
+      ollama:
+        image: ollama/ollama:0.40.11
+        ports:
+          - 11434:11434
+      neo4j:
+        image: neo4j:5.26.35-community
+        env:
+          NEO4J_AUTH: neo4j/ci-only-graph
+        ports:
+          - 7687:7687
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p ci-only-graph 'RETURN 1'"
+          --health-interval 5s --health-timeout 10s --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the lock compares with the tags
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra graph --extra store
+      - name: Download the search model
+        run: |
+          curl -sf --retry 5 --retry-all-errors http://localhost:11434/api/pull \
+            -d '{"model": "nomic-embed-text", "stream": false}'
+      - run: uv run lesionlab-graph --out "$RUNNER_TEMP/out" search --set "$SET"
+      - name: Keep the ledger, the software versions and the memory used
+        run: |
+          cp results/graph/ledger.jsonl "$RUNNER_TEMP/out/" 2>/dev/null || true
+          {
+            curl -s http://localhost:11434/api/tags
+            echo
+            docker ps --format '{{.Names}} {{.Image}}'
+            docker stats --no-stream --format '{{.Name}} {{.MemUsage}}'
+          } > "$RUNNER_TEMP/out/$SET/machine.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: search
+          path: ${{ runner.temp }}/out
+
+  ask:
+    if: ${{ !startsWith(github.ref_name, 'graph/search') }}
+    needs: search
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    services:
+      ollama:
+        image: ollama/ollama:0.40.11
+        env:
+          OLLAMA_CONTEXT_LENGTH: 8192
+        ports:
+          - 11434:11434
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra graph --extra store
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: search
+          path: ${{ runner.temp }}/out
+      - name: Download the answering model
+        run: |
+          curl -sf --retry 5 --retry-all-errors http://localhost:11434/api/pull \
+            -d '{"model": "llama3.2:3b", "stream": false}'
+      - run: uv run lesionlab-graph --out "$RUNNER_TEMP/out" ask --set "$SET" --part "$PART/8"
+        env:
+          PART: ${{ matrix.part }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part-${{ matrix.part }}
+          path: ${{ runner.temp }}/out/*/part-*
+
+  # Only this job may write, and it runs none of our code or packages.
+  save:
+    if: ${{ !cancelled() && needs.search.result == 'success' }}
+    needs: [search, ask]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: run-output
+          merge-multiple: true
+      - name: Put the output on a results branch
+        run: |
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan "results/graph-${GITHUB_REF_NAME#graph/}"
+          git add run-output
+          git commit -qm "Output of $GITHUB_REF_NAME at $GITHUB_SHA"
+          git push -f origin HEAD

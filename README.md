@@ -20,7 +20,7 @@ Testing honestly how well a small neural network recognises melanoma in dermatos
 | Airflow runs the retraining steps | [Passed its three tests on 19 December 2026](results/airflow/recovery_test.json), so it stays |
 | Chat assistant with memory | [Tested on 20 December 2026](results/assistant/test/summary.json). **It failed its safety check**: 39 of 40 diagnosis requests refused, not all 40 |
 | Azure OpenAI against the small local model | Both have answered. 40 answers are being checked by hand before this is reported |
-| Neo4j against plain search | Planned, not built |
+| Neo4j against plain search | [Tested once on 20 December 2026](results/graph/test/summary.json). It did not earn a place, so it is not used |
 
 ## Why this exists
 
@@ -279,6 +279,45 @@ the rules and 160 test questions were locked before the test.
   passage that had nothing to do with it. Users are kept apart by the database queries, not by the model
   ([details](results/assistant/memory_check.json)).
 
+## Comparison test: does a graph database find better passages?
+
+The assistant finds its five passages by meaning alone. Some questions need two passages, and the second is hard to find from
+the question: "Which kind of mole do about 1 in 10 Americans have, and what other name do some doctors use for it?" A graph
+that links passages through their medical terms might help, so it was tested in Neo4j: 164 passages, 169 terms, 213 links.
+
+Three searches got the same 120 new questions. **Plain** is the search in use. **Words** adds a small bonus for passages that hold the
+question's terms, without any database. **Graph** also follows the links. The [plan](docs/GRAPH_PLAN.md), the graph and the
+questions were locked, in that order, before the [one run](results/graph/ledger.jsonl).
+
+![Questions for which each search found every needed passage](results/graph/found.png)
+
+| | Plain | Words | Graph |
+|---|---|---|---|
+| Found both passages, for questions that need two | 51 of 80 | 57 of 80 | 59 of 80 |
+| Found the passage, for questions that need one | 38 of 40 | 37 of 40 | 37 of 40 |
+| Right answers by the small model, scored by code | 56 of 120 | 54 of 120 | 58 of 120 |
+
+**Neo4j did not earn its place, so it is not used.** It had to meet four conditions and met two:
+
+| Condition | Result | |
+|---|---|---|
+| At least 10 points better than plain, with the interval above zero | +10.0 points [-1.3, +22.5] | Not met |
+| At least 5 points better than words | +2.5 points [-6.3, +11.3] | Not met |
+| Loses at most 2 of the 40 one-passage questions | Lost 2 | Met |
+| At least as many right answers as plain | 58 against 56 | Met |
+
+- **The gain may be luck.** On the 80 two-passage questions, the graph found 16 that plain search missed, and missed 8 that
+  plain search found.
+- **Most of the gain needs no database.** "Words" ended 6 questions ahead of plain search, and the graph 8. The word bonus is the
+  better next step to test, but it is not in use either: it gave two fewer right answers than plain search.
+- **Better search would not fix the answers.** Even when the graph had found every needed passage, the small model was
+  right on 58 of 96 questions. In 25 of the other 38 it said the right facts but cited the wrong passage, or none.
+- **Practice flattered the graph.** On the 20 two-passage practice questions, used to choose its settings, it was 20 points
+  ahead of plain search. On new questions that became 10.
+- **What this does not show.** 164 passages are very few, and graph databases are made for far larger collections. The same AI
+  tool drafted the graph and the questions, and only code checked them. The scoring of the answers is still being checked by hand; the two
+  conditions that were not met do not depend on it.
+
 ## Run it
 
 Needs [uv](https://docs.astral.sh/uv/). Training needs a GPU and runs in
@@ -332,6 +371,17 @@ uv run python airflow/recovery_test.py
 
 When you are done, run `docker compose --profile airflow down`. Containers that are only stopped can start
 again by themselves with Docker. The data stays in its volumes.
+
+The assistant needs the MySQL store for its memories and [Ollama](https://ollama.com) with `llama3.2:3b` and
+`nomic-embed-text`. The first command starts a chat. The second scores the saved test answers again and needs no model:
+
+```bash
+uv run lesionlab-assistant chat --user user-01
+uv run lesionlab-assistant report --set test
+```
+
+The comparison with Neo4j runs on GitHub's machines: see [the workflow](.github/workflows/graph.yml). The saved answers
+are scored again with `uv run lesionlab-graph report --set test`.
 
 Data is stored next to the repo in `../data`, or wherever `LESIONLAB_DATA` points. The dataset
 and the weights are never committed; the only photos here are the 16 in the Grad-CAM picture.

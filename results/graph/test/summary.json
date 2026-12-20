@@ -1,0 +1,86 @@
+{
+ "plain": {
+  "found_need_two": [
+   51,
+   80
+  ],
+  "found_one": [
+   38,
+   40
+  ],
+  "found_two": [
+   30,
+   40
+  ],
+  "found_chain": [
+   21,
+   40
+  ],
+  "right_answers": [
+   56,
+   120
+  ]
+ },
+ "words": {
+  "found_need_two": [
+   57,
+   80
+  ],
+  "found_one": [
+   37,
+   40
+  ],
+  "found_two": [
+   33,
+   40
+  ],
+  "found_chain": [
+   24,
+   40
+  ],
+  "right_answers": [
+   54,
+   120
+  ]
+ },
+ "graph": {
+  "found_need_two": [
+   59,
+   80
+  ],
+  "found_one": [
+   37,
+   40
+  ],
+  "found_two": [
+   34,
+   40
+  ],
+  "found_chain": [
+   25,
+   40
+  ],
+  "right_answers": [
+   58,
+   120
+  ]
+ },
+ "graph_minus_plain": {
+  "estimate": 0.1,
+  "low": -0.0125,
+  "high": 0.225
+ },
+ "graph_minus_words": {
+  "estimate": 0.025,
+  "low": -0.0625,
+  "high": 0.1125
+ },
+ "one_passage_lost": 2,
+ "conditions": {
+  "1 clearly better than plain": false,
+  "2 better than words": false,
+  "3 loses at most 2 one-passage questions": true,
+  "4 answers are not worse": true
+ },
+ "earns_its_place": false
+}

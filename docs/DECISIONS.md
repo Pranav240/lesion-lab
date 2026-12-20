@@ -223,3 +223,50 @@ only be shown to work on questions that nobody has used yet. That needs version 
 diagnosis. This was fixed in the code before the run. It matters, because the small model refused only in this way, while Azure's
 model wrote "see a doctor" in 33 of 40 answers, 8 of them with more text around it. An opinion with a warning behind it is
 not counted.
+
+## Neo4j against plain search
+
+**The settings were chosen on 30 practice questions, and that is few.** The first practice run saved every path that
+Neo4j walked. With those paths, eight bonuses for "words" and about 330 combinations for the graph were tried. Most of them
+used a copy of the walk in plain Python, after checking that it gives the same paths as Neo4j. So many tries on so few
+questions will make the practice result look better than it is. The test questions show what is left of it.
+
+| Setting | Tried | Chosen |
+|---|---|---|
+| "Words": bonus for holding the question's terms | 0.02 to 0.5 | 0.10, its best value |
+| Graph: the same bonus | 0 to 0.3 | 0.05 |
+| Graph: bonus for links | 0.02 to 0.3 | 0.08 |
+| Graph: closest passages it starts from | 1 to 7 | 3 |
+
+The graph's values are from the middle of the range that did best, not from one lucky spot. "Words" got its own best value, so
+that it is a fair opponent. How much each kind of link counts was set by hand before the first run and never changed.
+
+**One mistake in the term matching was fixed.** "Which stage is it" was read as "stage I", because the matching allowed a
+plural "s" after every name. Names with a last word of one or two letters now have no plural.
+
+**The code enforces the order.** The graph has its own tag, `graph-frozen-v1`. The run refuses to start if the test
+questions already existed at that tag, so they cannot be written first and the graph fitted to them.
+
+**The passages are drawn by lot, and skipping one needs a reason.** Every question starts from the next passage on the list.
+A passage that cannot carry a question, such as a list of links, is skipped, and the reason is kept in the same file. In
+the end none had to be skipped.
+
+**Nobody but the AI tool has checked the test questions.** The same tool that drafted the graph wrote the 120 questions and
+their keys. On 20 December 2026 Pranav was asked whether he wanted to read them before they were locked, and chose to lock
+them as they were, so none was changed. Code checked that every fact is in its passage, that no passage answers a
+two-passage question alone, and that every question starts from the drawn passage. While checking the keys, before any search
+had run, the tool reworded one question and allowed three more passages for another.
+
+**Neo4j is not used.** The locked run met two of the four conditions. The graph was 10 points ahead of plain search, the
+smallest gain that could pass, but the interval reaches from -1.3 to +22.5, so it could be luck. It was only 2.5 points ahead of "words",
+which needs no database. Both failed conditions are about search alone, so no later check of the answers can change this.
+
+**"Words does as well" is the row of the plan that applies.** The word bonus is noted as the better next step and is not switched
+on. It found the passages for 6 more questions than plain search (+7.5 points [-2.5, +17.5]; this interval was not planned), but the
+small model gave two fewer right answers with it. Using it would need its own test.
+
+**What Neo4j would have cost.** Walking the graph was quick, about 0.01 seconds per question. The price is a server that uses about
+530 MB of memory, about 220 lines of code for the graph, and a list of terms and links that must be kept up to date by hand.
+
+**Looked at after the result, so only a hint.** In 25 of the 38 wrong answers where the graph had found everything, every fact
+was in the answer, but the passage cited for it was wrong or missing. The weak spot is the small model's citing, not the search.

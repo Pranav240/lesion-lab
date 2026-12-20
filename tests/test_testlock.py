@@ -120,3 +120,39 @@ def test_assistant_lock_needs_both_tags_and_frozen_questions(tmp_path):
     git(tmp_path, "commit", "-qm", "an easier question")
     with pytest.raises(TestSetLocked, match=r"test\.toml"):
         open_test_set(tmp_path, "again", LOCK)
+
+
+def test_graph_questions_must_be_written_after_the_graph_is_frozen(tmp_path):
+    from lesionlab.evaluate.testlock import GRAPH_TEST as LOCK
+
+    git(tmp_path, "init", "-q")
+    asked = tmp_path / LOCK.written_after[0]
+    for path in (LOCK.plan, "src/lesionlab/graph/search.py", *LOCK.frozen[1:3]):
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_text("Status: APPROVED\n", encoding="utf-8")
+    for folder in LOCK.frozen[3:]:
+        (tmp_path / folder).mkdir(parents=True)
+        (tmp_path / folder / "a.py").write_text("a = 1\n", encoding="utf-8")
+
+    def save(*tags):
+        git(tmp_path, "add", "-A")
+        git(tmp_path, "commit", "-qm", "x", "--allow-empty")
+        for tag in tags:
+            git(tmp_path, "tag", tag)
+
+    save(f"{LOCK.tag}1", f"{LOCK.frozen_tag}1")
+    asked.write_text("a = 1\n", encoding="utf-8")
+    save()
+    with pytest.raises(TestSetLocked, match="graph-questions-v1"):
+        open_test_set(tmp_path, lock=LOCK)
+    save(f"{LOCK.written_tag}1")
+    entry = open_test_set(tmp_path, lock=LOCK)
+    assert (entry["frozen"], entry["questions"]) == (
+        f"{LOCK.frozen_tag}1",
+        f"{LOCK.written_tag}1",
+    )
+    # A graph that is changed and frozen again has seen the questions, so it may not use them.
+    (tmp_path / LOCK.frozen[1]).write_text("terms that fit the questions\n", encoding="utf-8")
+    save(f"{LOCK.frozen_tag}2")
+    with pytest.raises(TestSetLocked, match="was there before graph-frozen-v2"):
+        open_test_set(tmp_path, "again", LOCK)

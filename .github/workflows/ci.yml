@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches-ignore: ["run/**"]
+    branches-ignore: ["run/**", "graph/**"]
   pull_request:
 permissions:
   contents: read
@@ -13,6 +13,7 @@ jobs:
       # Throwaway server that exists only during this job.
       LESIONLAB_DB_ROOT_PASSWORD: ci-only
       LESIONLAB_DB_APP_PASSWORD: ci-only-app
+      LESIONLAB_GRAPH_PASSWORD: ci-only-graph
     services:
       mysql:
         image: mysql:8.4
@@ -23,6 +24,15 @@ jobs:
         options: >-
           --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -pci-only --silent"
           --health-interval 3s --health-timeout 5s --health-retries 40
+      neo4j:
+        image: neo4j:5.26.35-community
+        env:
+          NEO4J_AUTH: neo4j/ci-only-graph
+        ports:
+          - 7687:7687
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p ci-only-graph 'RETURN 1'"
+          --health-interval 5s --health-timeout 10s --health-retries 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
