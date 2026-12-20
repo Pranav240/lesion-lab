@@ -221,6 +221,10 @@ def analyse(lesions: pd.DataFrame, network: np.ndarray, colour: np.ndarray) -> t
     return result, {"points": points[:, :2], "share": share[:2], "labels": main}
 
 
+def _num(x: float) -> str:
+    return f"{x:.3f}".replace("-0.000", "0.000")
+
+
 def markdown(r: dict) -> str:
     net, col, gap, v = r["main"]["network"], r["main"]["colour"], r["gap"], r["verdict"]
     names = [OTHER_COLUMNS[c] for c in v["stronger_links"]]
@@ -231,9 +235,9 @@ def markdown(r: dict) -> str:
         "",
         "| Measure | Network | Colour |",
         "|---|---|---|",
-        f"| ARI with the diagnosis | {net['ari']:.3f} | {col['ari']:.3f} |",
-        f"| NMI with the diagnosis | {net['nmi']:.3f} | {col['nmi']:.3f} |",
-        f"| Silhouette | {net['silhouette']:.3f} | {col['silhouette']:.3f} |",
+        f"| ARI with the diagnosis | {_num(net['ari'])} | {_num(col['ari'])} |",
+        f"| NMI with the diagnosis | {_num(net['nmi'])} | {_num(col['nmi'])} |",
+        f"| Silhouette | {_num(net['silhouette'])} | {_num(col['silhouette'])} |",
         "",
         "| Rule | Needed | Result |",
         "|---|---|---|",
@@ -245,13 +249,15 @@ def markdown(r: dict) -> str:
         "",
         "| Network clusters against | NMI |",
         "|---|---|",
-        f"| **Diagnosis** | **{net['nmi']:.3f}** |",
+        f"| **Diagnosis** | **{_num(net['nmi'])}** |",
         *[
             f"| {OTHER_COLUMNS[c].capitalize()} | {n:.3f} |"
             for c, n in r["other_links_nmi"].items()
         ],
         "",
-        "| Cluster | Lesions | Melanoma | " + " | ".join(CLASS_NAMES[c] for c in CLASSES) + " |",
+        "| Cluster | Lesions | Melanoma share | "
+        + " | ".join(CLASS_NAMES[c] for c in CLASSES)
+        + " |",
         "|---|---|---|" + "---|" * len(CLASSES),
         *[
             f"| {c['cluster']} | {c['lesions']:,} | {c['melanoma_share']:.1%} | "
@@ -270,14 +276,14 @@ def markdown(r: dict) -> str:
     ]
     for k in KS:
         pair = {row["features"]: row for row in r["by_k"] if row["k"] == k}
-        cells = [f"{pair[f][m]:.3f}" for f in ("network", "colour") for m in MEASURES]
+        cells = [_num(pair[f][m]) for f in ("network", "colour") for m in MEASURES]
         lines.append(f"| {k} | " + " | ".join(cells) + " |")
     seeds = r["other_seeds"]
     lines += [
         "",
         f"With {len(OTHER_SEEDS)} other seeds at k = {K_MAIN}, lowest to highest: "
-        f"network ARI {seeds['network'][0]:.3f} to {seeds['network'][1]:.3f}, "
-        f"colour ARI {seeds['colour'][0]:.3f} to {seeds['colour'][1]:.3f}, "
+        f"network ARI {_num(seeds['network'][0])} to {_num(seeds['network'][1])}, "
+        f"colour ARI {_num(seeds['colour'][0])} to {_num(seeds['colour'][1])}, "
         f"gap {seeds['gap'][0]:+.3f} to {seeds['gap'][1]:+.3f}.",
         "",
         "The same network clusters, scored inside one image source at a time:",
@@ -285,7 +291,7 @@ def markdown(r: dict) -> str:
         "| Image source | Lesions | ARI | NMI |",
         "|---|---|---|---|",
         *[
-            f"| {s} | {x['lesions']:,} | {x['ari']:.3f} | {x['nmi']:.3f} |"
+            f"| {s} | {x['lesions']:,} | {_num(x['ari'])} | {_num(x['nmi'])} |"
             for s, x in r["inside_each_source"].items()
         ],
     ]
