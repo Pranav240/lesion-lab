@@ -1,1 +1,172 @@
 # lesion-lab
+
+Testing honestly how well a small neural network recognises melanoma in dermatoscopic images.
+
+> **Research prototype. Not a medical device and not medical advice.** It has not been clinically
+> validated. If you are worried about a mole, see a doctor.
+
+## Status
+
+| Part | State |
+|---|---|
+| Data checks, lesion-grouped splits, metrics, training code, tests | Built |
+| Evaluation plan | [Approved and locked on 16 December 2026](docs/EVAL_PLAN.md), before any training |
+| Cross-validation | [Reported on 19 December 2026](results/cv/tables.md): 3 models, 5 folds each |
+| Locked test set | [Opened once, on 19 December 2026](results/final_test/tables.md). The result held |
+| MySQL, Airflow, chat assistant, Neo4j, Azure comparisons | Planned, not built |
+
+## Why this exists
+
+My 2023 internship project was a CNN that reached 82.6% accuracy on 660 images, sorting lesions into
+benign or malignant. Looking back, that number has problems:
+
+- The 660 images were also used as validation data during training, so they were not truly unseen.
+- Only accuracy was reported. Nobody could tell how many cancers it missed.
+- The model was not saved, so it cannot be checked today.
+
+This project rebuilds the same network, trains it on a public dataset and compares it with a modern
+one, with the evaluation fixed in writing before any result is seen. The old 82.6% comes from a
+different dataset, so it is **not** comparable with anything reported here.
+
+## Cross-validation results
+
+Every one of the 7,387 lesions (612 melanomas) was scored by a model that never saw it. Each model's
+cutoff was set on separate lesions, aiming to clear 90% of the lesions that are not melanoma.
+
+| Model | Melanomas found | Others correctly cleared | Melanomas missed | False alarms |
+|---|---|---|---|---|
+| A: 2023 CNN, rebuilt | 69.1% [65.5, 72.5] | 89.0% [88.3, 89.7] | 189 | 742 |
+| B: ResNet-18 from scratch | 72.5% [69.0, 76.0] | 89.6% [88.9, 90.3] | 168 | 702 |
+| C: ResNet-18 pretrained | 77.8% [74.5, 81.0] | 89.3% [88.6, 90.1] | 136 | 722 |
+
+**The pretrained network finds more melanomas than the 2023 CNN: +8.7 points [+4.9, +12.4]**, with
+almost the same false-alarm rate. This was the one comparison fixed in the plan before training, and
+C was ahead in all five folds. Brackets are 95% intervals. The other two comparisons are exploratory
+and are in the [full tables](results/cv/tables.md).
+
+![Melanomas found against false alarms](results/cv/melanoma_roc.png)
+
+**What these numbers hide:**
+
+- **The false-alarm rate depends on one easy source.** More than half of the lesions (3,922) come from
+  `vidir_molemax`, and only 16 of those are melanoma. Without it, model C clears only 75% of
+  non-melanomas, not 89%. It still finds more melanomas than A there (78.5% against 70.5%).
+- **The best model still misses 136 of 612 melanomas**, more than one in five.
+- **It is much weaker on younger people.** Model C finds 55% of melanomas under age 50 (112 lesions)
+  and 83% at 50 and over.
+- **The old CNN may be slightly undersold.** It chose the highest learning rate on offer in every
+  fold, so a higher one might have helped it.
+- **One training run per fold.** The intervals cover which lesions were sampled, not training luck.
+
+All groups are in [`slices.csv`](results/cv/slices.csv).
+
+## Locked test set
+
+Opened once, after the cross-validation report was committed. It has 1,202 lesions, 108 of them
+melanoma. Each model here is the average of its five fold models, so these numbers are not directly
+comparable with the table above.
+
+| Model | Melanomas found | Others correctly cleared | Melanomas missed | False alarms |
+|---|---|---|---|---|
+| A: 2023 CNN, rebuilt | 74.1% [65.7, 82.4] | 83.5% [81.4, 85.6] | 28 | 180 |
+| B: ResNet-18 from scratch | 78.7% [71.3, 86.1] | 86.3% [84.4, 88.2] | 23 | 150 |
+| C: ResNet-18 pretrained | 85.2% [77.8, 91.7] | 88.2% [86.3, 90.0] | 16 | 129 |
+
+**The result held on new images.** C found 11.1 points more melanomas than A [+2.8, +19.4] and also
+cleared 4.7 points more of the other lesions [+2.6, +6.8]. With only 108 melanomas the first gap is
+uncertain, so the cross-validation figure stays the main one.
+
+- **Every model gave more false alarms than planned.** The cutoffs aimed to clear 90% of
+  non-melanomas. On this set C cleared 88%, B 86% and A 84%.
+- **The easy source matters here too.** Without `vidir_molemax`, C clears 79% of non-melanomas and
+  finds 86% of melanomas.
+- **On a source it never trained on,** labelled `external` (316 lesions, 32 melanomas), C found 29 of
+  the 32 and cleared 83% of the rest. That is encouraging, but it is a small group.
+- **20 lesions were left out** because the duplicate check found them in the training data. One more
+  image has a label but no file.
+- **Nothing was changed or retrained after this.** The [ledger](results/final_test/ledger.jsonl) shows
+  one attempt.
+
+## Where the model looks
+
+Exploratory, and not part of the plan. Grad-CAM shows which part of a photo raised model C's melanoma
+score. It was run on 1,036 cross-validation lesions, each with the model that never saw it. They were
+drawn at random with a fixed seed. The outer edge of the photo is 49% of its area.
+
+| Lesions | Photos | Typical share of attention on the edge | Photos with most attention on the edge |
+|---|---|---|---|
+| Melanoma, found | 300 | 28% | 0 |
+| Melanoma, missed | 136 (all) | 24% | 9 |
+| Not melanoma, false alarm | 300 | 24% | 6 |
+| Not melanoma, cleared | 300 | 20% | 44 |
+
+![Photos beside copies that stay bright only where the model looked](results/gradcam/gradcam.png)
+
+*Each photo is beside a copy that stays bright only where model C looked. The first four of each
+random group are shown. Photos: HAM10000 (Tschandl et al., 2018), CC BY-NC 4.0, cropped and dimmed.*
+
+- **When it finds a melanoma, it looks at the middle of the photo,** where the lesion normally is.
+- **It looks at the middle for most missed melanomas too.** So the misses are mostly not a matter of
+  looking in the wrong place.
+- **This does not rule out the camera shortcut.** Lesions are centred in these photos, and Grad-CAM
+  shows where the network looked, not why. Colour or lighting could still give the source away.
+- The map is coarse, 7 x 7 cells. In 41 photos nothing raised the melanoma score, so there is no map.
+
+Totals are in [`edge_share.csv`](results/gradcam/edge_share.csv) and each photo is in
+[`lesions.csv`](results/gradcam/lesions.csv).
+
+## What is done differently
+
+- **Split by lesion, not by image.** HAM10000 has 10,015 images but only 7,470 lesion IDs. Random
+  splitting would put photos of the same mole in both training and test data.
+- **The lesion IDs were checked, and they are incomplete.** Comparing all 11,526 photos by small skin
+  details found 122 pairs that clearly show one mole under two IDs. Trusting the IDs would have split
+  97 of those pairs across folds. It also found 20 lesions in the official test set that may already
+  be in the training data, and these are left out. See [section 4 of the plan](docs/EVAL_PLAN.md).
+- **The headline is melanomas found at a fixed false-alarm rate**, not accuracy. Always answering
+  "nevus" would be right for 72% of lesions and find no melanoma.
+- **Three models, not two**, so the effect of pretraining is separate from the effect of a newer
+  network and larger images.
+- **The test set is locked.** The code refuses to open it unless the plan is approved, tagged and
+  unchanged, and it logs every attempt.
+
+![Images per diagnosis, and diagnosis mix by source](results/eda/dataset_overview.png)
+
+## Run it
+
+Needs [uv](https://docs.astral.sh/uv/). Training needs a GPU and runs in
+[`notebooks/kaggle_train.ipynb`](notebooks/kaggle_train.ipynb); everything else runs on a laptop.
+
+```bash
+uv sync
+uv run pytest
+uv run lesionlab download
+uv run lesionlab prepare
+uv run lesionlab report
+uv run lesionlab gradcam
+```
+
+Data is stored next to the repo in `../data`, or wherever `LESIONLAB_DATA` points. The dataset
+and the weights are never committed; the only photos here are the 16 in the Grad-CAM picture.
+
+## Limitations
+
+- **Skin tone.** The images come from clinics in Austria and Australia. Darker skin is
+  under-represented and there are no skin-tone labels, so performance on darker skin is unknown.
+- **Dermatoscopic images only.** Nothing here applies to phone photos.
+- **No patient IDs.** Different lesions from the same patient may be in both training and test data.
+- **Some duplicates may remain.** The duplicate check finds 91% of repeat photos that are already known.
+- **Labels are not all biopsy-proven.** All melanomas are, but 75% of nevus lesions rest on follow-up
+  or expert consensus.
+- **Possible shortcut.** 94% of the images from one source are nevi, so a model could learn to
+  recognise the camera. Without that source, false alarms rise from 11% to 25% of non-melanomas.
+- **Not clinically validated.**
+
+## Data and licence
+
+HAM10000: Tschandl, P., Rosendahl, C. & Kittler, H. *The HAM10000 dataset, a large collection of
+multi-source dermatoscopic images of common pigmented skin lesions.* Sci. Data 5, 180161 (2018).
+[doi:10.7910/DVN/DBW86T](https://doi.org/10.7910/DVN/DBW86T), CC BY-NC 4.0.
+
+Images, trained weights and figures that show images are for non-commercial use only. No patient data
+was collected for this project.

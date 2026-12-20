@@ -1,0 +1,1037 @@
+lesion_id,dataset,group,image_id,fold,edge_share
+HAM_0001551,rosendahl,"Melanoma, found",ISIC_0027420,2,0.104612
+HAM_0003957,rosendahl,"Melanoma, found",ISIC_0030653,0,0.149479
+HAM_0006699,rosendahl,"Melanoma, found",ISIC_0024571,4,0.269592
+HAM_0006900,vidir_modern,"Melanoma, found",ISIC_0030080,4,0.203306
+HAM_0004998,vidir_modern,"Melanoma, found",ISIC_0033304,3,0.227092
+HAM_0000042,vidir_modern,"Melanoma, found",ISIC_0033905,0,0.332065
+HAM_0006253,vidir_modern,"Melanoma, found",ISIC_0028291,1,0.292144
+HAM_0000492,vidir_modern,"Melanoma, found",ISIC_0027076,4,0.127071
+HAM_0006445,vidir_modern,"Melanoma, found",ISIC_0033333,1,0.249866
+HAM_0006521,vidir_modern,"Melanoma, found",ISIC_0025155,1,0.113794
+HAM_0000373,rosendahl,"Melanoma, found",ISIC_0024806,3,0.301734
+HAM_0006435,vidir_modern,"Melanoma, found",ISIC_0033573,1,0.133345
+HAM_0004011,vidir_modern,"Melanoma, found",ISIC_0033023,2,0.329667
+HAM_0001444,vienna_dias,"Melanoma, found",ISIC_0024688,0,0.369163
+HAM_0005500,vidir_modern,"Melanoma, found",ISIC_0033636,1,0.433496
+HAM_0001344,vidir_modern,"Melanoma, found",ISIC_0032687,0,0.300948
+HAM_0001274,rosendahl,"Melanoma, found",ISIC_0032462,0,0.286127
+HAM_0003225,vidir_modern,"Melanoma, found",ISIC_0029740,1,0.379782
+HAM_0004844,vidir_modern,"Melanoma, found",ISIC_0033394,4,0.308742
+HAM_0002770,vidir_modern,"Melanoma, found",ISIC_0025265,4,0.209382
+HAM_0003449,vidir_modern,"Melanoma, found",ISIC_0027263,0,0.342635
+HAM_0001280,vidir_modern,"Melanoma, found",ISIC_0033704,1,0.014167
+HAM_0001428,vienna_dias,"Melanoma, found",ISIC_0026268,1,0.402553
+HAM_0003759,vidir_modern,"Melanoma, found",ISIC_0032630,0,0.256111
+HAM_0004254,rosendahl,"Melanoma, found",ISIC_0027030,0,0.286418
+HAM_0001877,rosendahl,"Melanoma, found",ISIC_0025409,2,0.125231
+HAM_0006635,vidir_modern,"Melanoma, found",ISIC_0028900,1,0.341553
+HAM_0001950,vienna_dias,"Melanoma, found",ISIC_0024449,1,0.381817
+HAM_0005777,vidir_modern,"Melanoma, found",ISIC_0033325,3,0.240876
+HAM_0001796,vidir_modern,"Melanoma, found",ISIC_0025363,3,0.156646
+HAM_0006764,rosendahl,"Melanoma, found",ISIC_0024647,2,0.324757
+HAM_0003495,vidir_modern,"Melanoma, found",ISIC_0032869,0,0.245044
+HAM_0001412,vidir_modern,"Melanoma, found",ISIC_0033678,3,0.304740
+HAM_0004984,vidir_modern,"Melanoma, found",ISIC_0032879,2,0.327286
+HAM_0002591,rosendahl,"Melanoma, found",ISIC_0028930,3,0.125624
+HAM_0001726,vidir_modern,"Melanoma, found",ISIC_0024367,4,0.213192
+HAM_0006824,vidir_modern,"Melanoma, found",ISIC_0032958,4,0.368279
+HAM_0007522,rosendahl,"Melanoma, found",ISIC_0027904,1,0.244845
+HAM_0005315,rosendahl,"Melanoma, found",ISIC_0029319,1,0.327665
+HAM_0005608,vidir_modern,"Melanoma, found",ISIC_0032685,3,0.214165
+HAM_0003566,vidir_modern,"Melanoma, found",ISIC_0032684,4,0.319676
+HAM_0002182,vidir_modern,"Melanoma, found",ISIC_0030539,2,0.174369
+HAM_0003530,rosendahl,"Melanoma, found",ISIC_0030929,0,0.302902
+HAM_0000152,vidir_modern,"Melanoma, found",ISIC_0032244,0,0.357185
+HAM_0007180,vidir_modern,"Melanoma, found",ISIC_0032726,1,0.350171
+HAM_0000624,rosendahl,"Melanoma, found",ISIC_0029089,3,0.260423
+HAM_0006886,vidir_modern,"Melanoma, found",ISIC_0032823,0,0.368369
+HAM_0005600,vienna_dias,"Melanoma, found",ISIC_0025520,3,0.338556
+HAM_0000653,vienna_dias,"Melanoma, found",ISIC_0024552,4,0.385375
+HAM_0006779,rosendahl,"Melanoma, found",ISIC_0028860,2,0.361970
+HAM_0001328,vidir_modern,"Melanoma, found",ISIC_0028442,2,0.161667
+HAM_0005064,vienna_dias,"Melanoma, found",ISIC_0027144,4,0.246323
+HAM_0007368,rosendahl,"Melanoma, found",ISIC_0032017,2,0.215647
+HAM_0004651,rosendahl,"Melanoma, found",ISIC_0027328,3,0.167306
+HAM_0006522,vidir_modern,"Melanoma, found",ISIC_0026369,2,0.293825
+HAM_0007511,rosendahl,"Melanoma, found",ISIC_0024333,3,0.314467
+HAM_0005623,rosendahl,"Melanoma, found",ISIC_0030616,3,0.271202
+HAM_0002509,vidir_modern,"Melanoma, found",ISIC_0024732,0,0.306705
+HAM_0006722,vidir_modern,"Melanoma, found",ISIC_0030443,1,0.122698
+HAM_0006908,vidir_modern,"Melanoma, found",ISIC_0025904,0,0.198383
+HAM_0005758,vidir_modern,"Melanoma, found",ISIC_0032586,4,0.369203
+HAM_0004980,vidir_modern,"Melanoma, found",ISIC_0027693,1,0.260840
+HAM_0004720,vidir_modern,"Melanoma, found",ISIC_0027277,1,0.249156
+HAM_0005555,vidir_modern,"Melanoma, found",ISIC_0032079,2,0.191814
+HAM_0000375,rosendahl,"Melanoma, found",ISIC_0030238,3,0.351027
+HAM_0005678,vidir_modern,"Melanoma, found",ISIC_0028086,1,0.363273
+HAM_0000483,vidir_modern,"Melanoma, found",ISIC_0032629,2,0.210665
+HAM_0007245,vidir_modern,"Melanoma, found",ISIC_0032870,0,0.378332
+HAM_0006636,rosendahl,"Melanoma, found",ISIC_0028051,1,0.246131
+HAM_0000075,rosendahl,"Melanoma, found",ISIC_0025651,3,0.285460
+HAM_0007031,rosendahl,"Melanoma, found",ISIC_0025616,3,0.321607
+HAM_0002752,rosendahl,"Melanoma, found",ISIC_0025748,0,0.276005
+HAM_0000392,vidir_modern,"Melanoma, found",ISIC_0033440,1,0.326611
+HAM_0001793,vidir_modern,"Melanoma, found",ISIC_0028520,1,0.264948
+HAM_0004853,vidir_modern,"Melanoma, found",ISIC_0030333,2,0.236004
+HAM_0002671,vidir_modern,"Melanoma, found",ISIC_0033068,2,0.204090
+HAM_0003531,vidir_molemax,"Melanoma, found",ISIC_0031999,3,0.121510
+HAM_0007592,rosendahl,"Melanoma, found",ISIC_0027149,0,0.270810
+HAM_0000179,vidir_modern,"Melanoma, found",ISIC_0032550,2,0.238949
+HAM_0005403,vidir_modern,"Melanoma, found",ISIC_0026086,0,0.309072
+HAM_0000553,vidir_modern,"Melanoma, found",ISIC_0032716,4,0.303479
+HAM_0000952,rosendahl,"Melanoma, found",ISIC_0024546,3,0.287410
+HAM_0000320,rosendahl,"Melanoma, found",ISIC_0026916,3,0.306108
+HAM_0000125,rosendahl,"Melanoma, found",ISIC_0027964,4,0.208186
+HAM_0007586,vienna_dias,"Melanoma, found",ISIC_0029819,4,0.426834
+HAM_0002119,vidir_modern,"Melanoma, found",ISIC_0032248,0,0.296643
+HAM_0005249,vidir_modern,"Melanoma, found",ISIC_0032526,2,0.271615
+HAM_0001953,rosendahl,"Melanoma, found",ISIC_0025611,3,0.143486
+HAM_0007114,rosendahl,"Melanoma, found",ISIC_0028418,2,0.306196
+HAM_0006088,vidir_molemax,"Melanoma, found",ISIC_0028760,2,0.082145
+HAM_0004129,vidir_modern,"Melanoma, found",ISIC_0032624,4,0.255932
+HAM_0004579,vidir_modern,"Melanoma, found",ISIC_0025603,1,0.248494
+HAM_0005481,vidir_modern,"Melanoma, found",ISIC_0025955,3,0.196100
+HAM_0006423,rosendahl,"Melanoma, found",ISIC_0028352,1,0.187495
+HAM_0001913,vidir_modern,"Melanoma, found",ISIC_0030798,4,0.398100
+HAM_0000220,rosendahl,"Melanoma, found",ISIC_0030360,1,0.249868
+HAM_0001655,rosendahl,"Melanoma, found",ISIC_0030110,3,0.191728
+HAM_0001928,vidir_modern,"Melanoma, found",ISIC_0032537,4,0.201467
+HAM_0005588,vidir_modern,"Melanoma, found",ISIC_0025219,3,0.228426
+HAM_0000388,vidir_modern,"Melanoma, found",ISIC_0032544,1,0.339042
+HAM_0005084,vidir_modern,"Melanoma, found",ISIC_0027261,1,0.349302
+HAM_0001143,vidir_modern,"Melanoma, found",ISIC_0033426,1,0.383738
+HAM_0003504,rosendahl,"Melanoma, found",ISIC_0026823,3,0.110065
+HAM_0001409,vidir_modern,"Melanoma, found",ISIC_0026188,3,0.239991
+HAM_0002955,vidir_modern,"Melanoma, found",ISIC_0029212,1,0.336135
+HAM_0004565,rosendahl,"Melanoma, found",ISIC_0027561,1,0.300006
+HAM_0003466,vidir_modern,"Melanoma, found",ISIC_0033038,2,0.288188
+HAM_0005970,vidir_modern,"Melanoma, found",ISIC_0032806,1,0.326195
+HAM_0003256,rosendahl,"Melanoma, found",ISIC_0028218,1,0.252086
+HAM_0003587,rosendahl,"Melanoma, found",ISIC_0026870,2,0.223430
+HAM_0002493,rosendahl,"Melanoma, found",ISIC_0024323,1,0.265637
+HAM_0002011,vidir_modern,"Melanoma, found",ISIC_0024729,3,0.172692
+HAM_0001863,vidir_modern,"Melanoma, found",ISIC_0032596,2,0.236956
+HAM_0001964,rosendahl,"Melanoma, found",ISIC_0024733,4,0.238792
+HAM_0003315,vidir_modern,"Melanoma, found",ISIC_0024481,4,0.104164
+HAM_0002609,rosendahl,"Melanoma, found",ISIC_0029318,1,0.349153
+HAM_0006130,rosendahl,"Melanoma, found",ISIC_0031670,3,0.303086
+HAM_0005640,rosendahl,"Melanoma, found",ISIC_0030382,1,0.329349
+HAM_0007117,vidir_modern,"Melanoma, found",ISIC_0033312,0,0.322449
+HAM_0003608,rosendahl,"Melanoma, found",ISIC_0028228,3,0.347757
+HAM_0002732,vidir_modern,"Melanoma, found",ISIC_0033017,2,0.160981
+HAM_0001607,rosendahl,"Melanoma, found",ISIC_0028508,4,0.390420
+HAM_0004754,vidir_modern,"Melanoma, found",ISIC_0032790,3,0.238789
+HAM_0003174,vidir_modern,"Melanoma, found",ISIC_0032873,1,0.382821
+HAM_0001703,vidir_modern,"Melanoma, found",ISIC_0024496,3,0.271907
+HAM_0001596,rosendahl,"Melanoma, found",ISIC_0027071,0,0.324009
+HAM_0005783,rosendahl,"Melanoma, found",ISIC_0029271,4,0.276707
+HAM_0002099,rosendahl,"Melanoma, found",ISIC_0026847,4,0.236007
+HAM_0005095,vidir_modern,"Melanoma, found",ISIC_0030324,4,0.278436
+HAM_0001600,vidir_modern,"Melanoma, found",ISIC_0024675,2,0.192736
+HAM_0005141,vidir_modern,"Melanoma, found",ISIC_0033217,1,0.263922
+HAM_0004596,rosendahl,"Melanoma, found",ISIC_0027187,0,0.334449
+HAM_0006011,vidir_modern,"Melanoma, found",ISIC_0034012,1,0.296759
+HAM_0005533,rosendahl,"Melanoma, found",ISIC_0027065,0,0.364696
+HAM_0001446,vidir_modern,"Melanoma, found",ISIC_0026754,0,0.239053
+HAM_0003182,vidir_modern,"Melanoma, found",ISIC_0027125,4,0.147167
+HAM_0002130,rosendahl,"Melanoma, found",ISIC_0029570,4,0.180018
+HAM_0003679,vidir_modern,"Melanoma, found",ISIC_0032840,0,0.248653
+HAM_0004304,vidir_modern,"Melanoma, found",ISIC_0033324,3,0.255885
+HAM_0005893,vidir_modern,"Melanoma, found",ISIC_0032833,3,0.193770
+HAM_0006744,rosendahl,"Melanoma, found",ISIC_0031561,2,0.329630
+HAM_0005986,rosendahl,"Melanoma, found",ISIC_0029574,4,0.296123
+HAM_0000888,vienna_dias,"Melanoma, found",ISIC_0025085,2,0.116372
+HAM_0005789,rosendahl,"Melanoma, found",ISIC_0028033,2,0.124836
+HAM_0005746,rosendahl,"Melanoma, found",ISIC_0030002,4,0.318878
+HAM_0002109,rosendahl,"Melanoma, found",ISIC_0028897,1,0.199503
+HAM_0002032,rosendahl,"Melanoma, found",ISIC_0030575,4,0.335932
+HAM_0005628,vidir_modern,"Melanoma, found",ISIC_0032940,4,0.325405
+HAM_0006802,vidir_modern,"Melanoma, found",ISIC_0032610,2,0.103994
+HAM_0004578,vidir_modern,"Melanoma, found",ISIC_0034239,3,0.270589
+HAM_0004164,rosendahl,"Melanoma, found",ISIC_0030695,2,0.180326
+HAM_0005535,rosendahl,"Melanoma, found",ISIC_0025391,2,0.290963
+HAM_0006400,rosendahl,"Melanoma, found",ISIC_0031741,3,0.206042
+HAM_0000766,rosendahl,"Melanoma, found",ISIC_0029937,4,0.201258
+HAM_0000871,vidir_modern,"Melanoma, found",ISIC_0025964,1,0.095182
+HAM_0003782,rosendahl,"Melanoma, found",ISIC_0027102,4,0.294008
+HAM_0000322,vidir_modern,"Melanoma, found",ISIC_0033473,4,0.229021
+HAM_0003176,vienna_dias,"Melanoma, found",ISIC_0028148,2,0.288248
+HAM_0000767,rosendahl,"Melanoma, found",ISIC_0031239,4,0.365153
+HAM_0006751,vidir_modern,"Melanoma, found",ISIC_0024400,4,0.337467
+HAM_0003497,vienna_dias,"Melanoma, found",ISIC_0030970,2,0.262095
+HAM_0007502,vidir_molemax,"Melanoma, found",ISIC_0030754,1,0.309803
+HAM_0000048,vidir_modern,"Melanoma, found",ISIC_0032774,4,0.222791
+HAM_0005274,vidir_modern,"Melanoma, found",ISIC_0032766,2,0.187689
+HAM_0001791,rosendahl,"Melanoma, found",ISIC_0027956,2,0.297096
+HAM_0001113,rosendahl,"Melanoma, found",ISIC_0031900,3,0.209040
+HAM_0000107,vidir_modern,"Melanoma, found",ISIC_0033299,1,0.297786
+HAM_0002981,vidir_modern,"Melanoma, found",ISIC_0026664,1,0.229392
+HAM_0002552,vidir_modern,"Melanoma, found",ISIC_0032936,1,0.336982
+HAM_0002338,rosendahl,"Melanoma, found",ISIC_0028103,2,0.264941
+HAM_0006955,rosendahl,"Melanoma, found",ISIC_0025105,2,0.296451
+HAM_0001135,vidir_modern,"Melanoma, found",ISIC_0033152,0,0.157529
+HAM_0007558,vidir_modern,"Melanoma, found",ISIC_0028410,3,0.167916
+HAM_0004364,vidir_modern,"Melanoma, found",ISIC_0026697,0,0.258404
+HAM_0004654,rosendahl,"Melanoma, found",ISIC_0027130,2,0.156968
+HAM_0006257,rosendahl,"Melanoma, found",ISIC_0029843,2,0.153256
+HAM_0005251,rosendahl,"Melanoma, found",ISIC_0026868,2,0.145337
+HAM_0005280,vidir_modern,"Melanoma, found",ISIC_0033063,4,0.285538
+HAM_0006803,vidir_modern,"Melanoma, found",ISIC_0024545,3,0.254229
+HAM_0003534,rosendahl,"Melanoma, found",ISIC_0028493,0,0.392284
+HAM_0005752,vidir_modern,"Melanoma, found",ISIC_0028317,1,0.199988
+HAM_0007171,vidir_modern,"Melanoma, found",ISIC_0026909,1,0.218551
+HAM_0007454,vidir_modern,"Melanoma, found",ISIC_0032214,0,0.328282
+HAM_0006940,rosendahl,"Melanoma, found",ISIC_0027021,4,0.151674
+HAM_0006975,vidir_modern,"Melanoma, found",ISIC_0024967,4,0.302983
+HAM_0000201,vienna_dias,"Melanoma, found",ISIC_0031408,0,0.340107
+HAM_0004559,rosendahl,"Melanoma, found",ISIC_0028220,2,0.198251
+HAM_0000040,rosendahl,"Melanoma, found",ISIC_0027190,3,0.337723
+HAM_0006453,vidir_modern,"Melanoma, found",ISIC_0025744,3,0.181738
+HAM_0002391,vidir_modern,"Melanoma, found",ISIC_0027260,0,0.187160
+HAM_0002471,vidir_modern,"Melanoma, found",ISIC_0027060,4,0.298927
+HAM_0006527,rosendahl,"Melanoma, found",ISIC_0029094,0,0.307020
+HAM_0000645,vidir_modern,"Melanoma, found",ISIC_0024853,0,0.251223
+HAM_0001095,rosendahl,"Melanoma, found",ISIC_0026647,0,0.351356
+HAM_0002131,rosendahl,"Melanoma, found",ISIC_0030901,4,0.314184
+HAM_0001532,rosendahl,"Melanoma, found",ISIC_0027204,4,0.393607
+HAM_0007574,vidir_modern,"Melanoma, found",ISIC_0033238,2,0.261306
+HAM_0003350,vidir_modern,"Melanoma, found",ISIC_0024310,1,0.313879
+HAM_0007498,rosendahl,"Melanoma, found",ISIC_0025546,2,0.106746
+HAM_0004709,rosendahl,"Melanoma, found",ISIC_0026558,2,0.046837
+HAM_0001397,rosendahl,"Melanoma, found",ISIC_0026796,1,0.277100
+HAM_0001753,vienna_dias,"Melanoma, found",ISIC_0024929,2,0.428783
+HAM_0005409,vidir_modern,"Melanoma, found",ISIC_0032531,2,0.287621
+HAM_0001155,vidir_modern,"Melanoma, found",ISIC_0032987,3,0.200347
+HAM_0002911,rosendahl,"Melanoma, found",ISIC_0029272,1,0.256707
+HAM_0005336,vidir_modern,"Melanoma, found",ISIC_0033154,0,0.342719
+HAM_0003031,vidir_modern,"Melanoma, found",ISIC_0030445,0,0.239286
+HAM_0001729,vidir_modern,"Melanoma, found",ISIC_0024537,4,0.282092
+HAM_0006833,rosendahl,"Melanoma, found",ISIC_0030512,2,0.120863
+HAM_0006214,vidir_modern,"Melanoma, found",ISIC_0031189,4,0.240796
+HAM_0000534,rosendahl,"Melanoma, found",ISIC_0025235,2,0.153184
+HAM_0005911,vidir_modern,"Melanoma, found",ISIC_0028127,4,0.350342
+HAM_0004949,vidir_modern,"Melanoma, found",ISIC_0032981,1,0.098447
+HAM_0005078,rosendahl,"Melanoma, found",ISIC_0030784,4,0.314931
+HAM_0006626,vienna_dias,"Melanoma, found",ISIC_0029914,2,0.350342
+HAM_0003330,vidir_modern,"Melanoma, found",ISIC_0028696,1,0.232758
+HAM_0006006,rosendahl,"Melanoma, found",ISIC_0024961,2,0.381302
+HAM_0002194,rosendahl,"Melanoma, found",ISIC_0025814,2,0.305039
+HAM_0003083,vidir_modern,"Melanoma, found",ISIC_0032604,2,0.330238
+HAM_0007229,vidir_modern,"Melanoma, found",ISIC_0031545,1,0.189794
+HAM_0007032,vidir_modern,"Melanoma, found",ISIC_0033034,4,0.289888
+HAM_0006092,vidir_modern,"Melanoma, found",ISIC_0029241,2,0.295383
+HAM_0000059,vidir_modern,"Melanoma, found",ISIC_0027033,1,0.348992
+HAM_0005846,vienna_dias,"Melanoma, found",ISIC_0024459,3,0.358563
+HAM_0001202,vidir_modern,"Melanoma, found",ISIC_0028022,1,0.288832
+HAM_0002772,rosendahl,"Melanoma, found",ISIC_0026897,1,0.235961
+HAM_0006330,vidir_modern,"Melanoma, found",ISIC_0026745,2,0.306565
+HAM_0005186,vidir_modern,"Melanoma, found",ISIC_0026993,3,0.208110
+HAM_0000169,vidir_modern,"Melanoma, found",ISIC_0032960,0,0.197387
+HAM_0003749,rosendahl,"Melanoma, found",ISIC_0025268,2,0.310613
+HAM_0007021,vidir_modern,"Melanoma, found",ISIC_0033477,0,0.310491
+HAM_0000814,vidir_modern,"Melanoma, found",ISIC_0025751,4,0.224621
+HAM_0004936,rosendahl,"Melanoma, found",ISIC_0025573,3,0.293020
+HAM_0001847,vidir_modern,"Melanoma, found",ISIC_0024792,2,0.292641
+HAM_0003073,vidir_modern,"Melanoma, found",ISIC_0032836,0,0.386002
+HAM_0004171,rosendahl,"Melanoma, found",ISIC_0024644,3,0.307807
+HAM_0004607,vidir_modern,"Melanoma, found",ISIC_0026150,1,0.150861
+HAM_0005581,vidir_modern,"Melanoma, found",ISIC_0033337,3,0.214863
+HAM_0005040,vidir_modern,"Melanoma, found",ISIC_0033302,1,0.208187
+HAM_0004637,rosendahl,"Melanoma, found",ISIC_0032036,2,0.293663
+HAM_0003212,vidir_modern,"Melanoma, found",ISIC_0024767,4,0.235897
+HAM_0005724,rosendahl,"Melanoma, found",ISIC_0024805,0,0.332704
+HAM_0004047,rosendahl,"Melanoma, found",ISIC_0025500,1,0.315730
+HAM_0001150,vidir_modern,"Melanoma, found",ISIC_0030486,4,0.351343
+HAM_0000423,vidir_modern,"Melanoma, found",ISIC_0033813,1,0.225582
+HAM_0002196,vienna_dias,"Melanoma, found",ISIC_0024930,1,0.277463
+HAM_0005061,vienna_dias,"Melanoma, found",ISIC_0032466,4,0.184086
+HAM_0000619,rosendahl,"Melanoma, found",ISIC_0026690,1,0.331852
+HAM_0005909,rosendahl,"Melanoma, found",ISIC_0026045,3,0.297547
+HAM_0004547,rosendahl,"Melanoma, found",ISIC_0031303,2,0.239227
+HAM_0005490,vidir_modern,"Melanoma, found",ISIC_0033931,0,0.324281
+HAM_0000876,vidir_modern,"Melanoma, found",ISIC_0026531,1,0.236905
+HAM_0003149,rosendahl,"Melanoma, found",ISIC_0030246,1,0.314543
+HAM_0003280,vidir_modern,"Melanoma, found",ISIC_0032841,1,0.195439
+HAM_0002477,vidir_molemax,"Melanoma, found",ISIC_0025145,1,0.388417
+HAM_0006004,rosendahl,"Melanoma, found",ISIC_0027702,2,0.274381
+HAM_0002970,rosendahl,"Melanoma, found",ISIC_0026930,1,0.270420
+HAM_0006426,vidir_modern,"Melanoma, found",ISIC_0032922,1,0.277566
+HAM_0001986,vienna_dias,"Melanoma, found",ISIC_0024999,0,0.386164
+HAM_0004910,vidir_modern,"Melanoma, found",ISIC_0026115,2,0.142385
+HAM_0002377,vidir_modern,"Melanoma, found",ISIC_0033856,4,0.419960
+HAM_0007086,vidir_modern,"Melanoma, found",ISIC_0033267,4,0.236568
+HAM_0006152,vidir_modern,"Melanoma, found",ISIC_0027238,4,0.341592
+HAM_0007305,vienna_dias,"Melanoma, found",ISIC_0029933,4,0.292115
+HAM_0005692,rosendahl,"Melanoma, found",ISIC_0031931,0,0.215823
+HAM_0003354,vidir_modern,"Melanoma, found",ISIC_0032892,4,0.408509
+HAM_0000337,rosendahl,"Melanoma, found",ISIC_0026081,0,0.322692
+HAM_0006828,vidir_modern,"Melanoma, found",ISIC_0031977,4,0.252629
+HAM_0001598,rosendahl,"Melanoma, found",ISIC_0029238,1,0.198605
+HAM_0004284,vidir_modern,"Melanoma, found",ISIC_0032709,1,0.276530
+HAM_0002491,vienna_dias,"Melanoma, found",ISIC_0026770,1,0.329251
+HAM_0004281,vidir_molemax,"Melanoma, found",ISIC_0028965,4,0.377042
+HAM_0000880,vidir_modern,"Melanoma, found",ISIC_0033089,4,0.290993
+HAM_0000241,rosendahl,"Melanoma, found",ISIC_0030932,4,0.164595
+HAM_0002824,vidir_modern,"Melanoma, found",ISIC_0025987,4,0.190229
+HAM_0000531,vidir_modern,"Melanoma, found",ISIC_0025674,1,0.173045
+HAM_0006097,vidir_modern,"Melanoma, found",ISIC_0027306,4,0.303529
+HAM_0003509,rosendahl,"Melanoma, found",ISIC_0027832,2,0.057100
+HAM_0002800,rosendahl,"Melanoma, found",ISIC_0026239,4,0.327800
+HAM_0004881,vidir_modern,"Melanoma, found",ISIC_0032913,2,0.250593
+HAM_0007343,vidir_modern,"Melanoma, found",ISIC_0032447,0,0.255557
+HAM_0002993,vidir_modern,"Melanoma, found",ISIC_0032547,1,0.328967
+HAM_0005381,vidir_modern,"Melanoma, found",ISIC_0025153,4,0.323793
+HAM_0002436,rosendahl,"Melanoma, found",ISIC_0025127,2,0.151404
+HAM_0000062,rosendahl,"Melanoma, found",ISIC_0028878,3,0.209708
+HAM_0002430,vienna_dias,"Melanoma, found",ISIC_0027673,3,0.277570
+HAM_0004571,vidir_modern,"Melanoma, found",ISIC_0033578,2,0.119243
+HAM_0003484,vidir_molemax,"Melanoma, found",ISIC_0028003,3,0.297727
+HAM_0007310,vidir_modern,"Melanoma, found",ISIC_0026120,2,0.283205
+HAM_0003885,rosendahl,"Melanoma, found",ISIC_0027560,1,0.273993
+HAM_0002557,vidir_modern,"Melanoma, found",ISIC_0025927,3,0.365679
+HAM_0004428,rosendahl,"Melanoma, found",ISIC_0025317,3,0.202495
+HAM_0007243,vidir_modern,"Melanoma, found",ISIC_0028029,2,0.100601
+HAM_0005992,vidir_modern,"Melanoma, found",ISIC_0032597,4,0.414696
+HAM_0004326,rosendahl,"Melanoma, found",ISIC_0030883,2,0.329380
+HAM_0006566,vidir_modern,"Melanoma, found",ISIC_0032535,0,0.182725
+HAM_0006964,rosendahl,"Melanoma, found",ISIC_0027163,0,0.310470
+HAM_0004240,vidir_modern,"Melanoma, found",ISIC_0032517,3,0.418467
+HAM_0006651,vidir_modern,"Melanoma, found",ISIC_0032182,2,0.368393
+HAM_0003445,rosendahl,"Melanoma, found",ISIC_0026229,2,0.181573
+HAM_0006696,rosendahl,"Melanoma, missed",ISIC_0026094,0,0.179371
+HAM_0000022,rosendahl,"Melanoma, missed",ISIC_0031377,0,0.245554
+HAM_0001266,vidir_modern,"Melanoma, missed",ISIC_0029909,1,0.489776
+HAM_0003386,vidir_modern,"Melanoma, missed",ISIC_0032662,0,0.275757
+HAM_0002143,rosendahl,"Melanoma, missed",ISIC_0025451,1,0.177745
+HAM_0000055,vidir_modern,"Melanoma, missed",ISIC_0033546,4,0.350111
+HAM_0004622,rosendahl,"Melanoma, missed",ISIC_0028666,1,0.096887
+HAM_0003376,vidir_modern,"Melanoma, missed",ISIC_0025394,3,0.319936
+HAM_0000917,vienna_dias,"Melanoma, missed",ISIC_0024701,0,0.376802
+HAM_0001811,vidir_molemax,"Melanoma, missed",ISIC_0027793,3,0.195232
+HAM_0004850,vienna_dias,"Melanoma, missed",ISIC_0026438,0,0.364070
+HAM_0005636,vidir_modern,"Melanoma, missed",ISIC_0032984,4,0.703258
+HAM_0005719,vidir_modern,"Melanoma, missed",ISIC_0029453,4,0.252039
+HAM_0001741,vidir_modern,"Melanoma, missed",ISIC_0026963,0,0.159913
+HAM_0004767,rosendahl,"Melanoma, missed",ISIC_0025531,3,0.000000
+HAM_0001506,vidir_modern,"Melanoma, missed",ISIC_0033051,0,0.315547
+HAM_0006538,vidir_molemax,"Melanoma, missed",ISIC_0029397,2,0.140836
+HAM_0000442,rosendahl,"Melanoma, missed",ISIC_0031565,0,0.125268
+HAM_0002235,vidir_modern,"Melanoma, missed",ISIC_0032569,2,0.224474
+HAM_0001353,vidir_modern,"Melanoma, missed",ISIC_0024886,4,0.123430
+HAM_0004265,vidir_modern,"Melanoma, missed",ISIC_0025018,3,0.074527
+HAM_0006965,rosendahl,"Melanoma, missed",ISIC_0026475,4,0.194782
+HAM_0006545,vidir_modern,"Melanoma, missed",ISIC_0032598,3,0.256299
+HAM_0000079,vidir_modern,"Melanoma, missed",ISIC_0033424,0,0.499996
+HAM_0002838,vidir_molemax,"Melanoma, missed",ISIC_0025316,0,0.224009
+HAM_0000433,vienna_dias,"Melanoma, missed",ISIC_0025472,2,0.358220
+HAM_0005557,vidir_modern,"Melanoma, missed",ISIC_0028215,1,0.214996
+HAM_0005010,vidir_modern,"Melanoma, missed",ISIC_0033180,2,0.038915
+HAM_0006593,vienna_dias,"Melanoma, missed",ISIC_0025708,2,0.265379
+HAM_0001203,vidir_modern,"Melanoma, missed",ISIC_0025081,3,0.228837
+HAM_0004102,vidir_modern,"Melanoma, missed",ISIC_0029726,3,0.166471
+HAM_0004979,vidir_modern,"Melanoma, missed",ISIC_0026596,3,0.097580
+HAM_0006497,rosendahl,"Melanoma, missed",ISIC_0027302,3,0.466257
+HAM_0003558,vidir_modern,"Melanoma, missed",ISIC_0025303,3,0.109718
+HAM_0004476,vidir_modern,"Melanoma, missed",ISIC_0030417,0,0.297633
+HAM_0001657,rosendahl,"Melanoma, missed",ISIC_0031529,1,0.190603
+HAM_0003602,vidir_modern,"Melanoma, missed",ISIC_0032533,1,0.284072
+HAM_0005627,vidir_modern,"Melanoma, missed",ISIC_0033568,2,0.151316
+HAM_0000709,vidir_modern,"Melanoma, missed",ISIC_0032559,2,0.103756
+HAM_0000856,rosendahl,"Melanoma, missed",ISIC_0028537,0,0.727387
+HAM_0000563,rosendahl,"Melanoma, missed",ISIC_0027900,0,0.431224
+HAM_0002086,vidir_modern,"Melanoma, missed",ISIC_0033814,2,0.436904
+HAM_0002696,rosendahl,"Melanoma, missed",ISIC_0026207,4,0.256488
+HAM_0007272,rosendahl,"Melanoma, missed",ISIC_0024756,0,0.448508
+HAM_0001105,vidir_modern,"Melanoma, missed",ISIC_0025592,1,0.100843
+HAM_0003506,vidir_modern,"Melanoma, missed",ISIC_0033336,0,0.226064
+HAM_0000611,vidir_modern,"Melanoma, missed",ISIC_0033216,2,0.122018
+HAM_0002906,rosendahl,"Melanoma, missed",ISIC_0026604,2,0.044683
+HAM_0003832,vidir_modern,"Melanoma, missed",ISIC_0024586,3,0.147052
+HAM_0003617,vienna_dias,"Melanoma, missed",ISIC_0029502,1,0.052088
+HAM_0002869,rosendahl,"Melanoma, missed",ISIC_0024313,3,0.184612
+HAM_0006223,rosendahl,"Melanoma, missed",ISIC_0025791,2,0.006593
+HAM_0002720,vidir_modern,"Melanoma, missed",ISIC_0025277,1,0.307615
+HAM_0005504,rosendahl,"Melanoma, missed",ISIC_0027480,0,0.589106
+HAM_0007583,vidir_modern,"Melanoma, missed",ISIC_0033081,4,0.384887
+HAM_0005006,rosendahl,"Melanoma, missed",ISIC_0031146,2,0.151354
+HAM_0003700,vidir_modern,"Melanoma, missed",ISIC_0029606,3,0.226029
+HAM_0003335,vidir_modern,"Melanoma, missed",ISIC_0032509,0,0.352570
+HAM_0003556,vidir_modern,"Melanoma, missed",ISIC_0033175,4,0.182714
+HAM_0003194,vidir_molemax,"Melanoma, missed",ISIC_0026954,3,0.428361
+HAM_0002534,vidir_modern,"Melanoma, missed",ISIC_0024898,3,0.330814
+HAM_0001814,rosendahl,"Melanoma, missed",ISIC_0028567,4,0.341552
+HAM_0005328,vidir_modern,"Melanoma, missed",ISIC_0028969,1,0.368554
+HAM_0006207,vidir_molemax,"Melanoma, missed",ISIC_0030034,1,0.519823
+HAM_0006556,vidir_modern,"Melanoma, missed",ISIC_0027402,1,0.015353
+HAM_0007016,vienna_dias,"Melanoma, missed",ISIC_0027838,2,0.384807
+HAM_0007530,rosendahl,"Melanoma, missed",ISIC_0024410,2,0.088714
+HAM_0001378,vienna_dias,"Melanoma, missed",ISIC_0025313,2,0.175288
+HAM_0000233,vidir_modern,"Melanoma, missed",ISIC_0026314,4,0.123645
+HAM_0004676,vidir_modern,"Melanoma, missed",ISIC_0026247,1,0.043336
+HAM_0003102,rosendahl,"Melanoma, missed",ISIC_0025709,3,0.153376
+HAM_0000319,rosendahl,"Melanoma, missed",ISIC_0029209,1,0.110940
+HAM_0004914,vidir_modern,"Melanoma, missed",ISIC_0034062,4,0.280725
+HAM_0006899,rosendahl,"Melanoma, missed",ISIC_0025128,3,0.047156
+HAM_0002622,vienna_dias,"Melanoma, missed",ISIC_0030187,0,0.603785
+HAM_0001349,rosendahl,"Melanoma, missed",ISIC_0024351,1,0.443061
+HAM_0004779,vienna_dias,"Melanoma, missed",ISIC_0024823,2,0.208877
+HAM_0002113,rosendahl,"Melanoma, missed",ISIC_0029839,0,0.361402
+HAM_0004642,vienna_dias,"Melanoma, missed",ISIC_0025121,0,0.521165
+HAM_0001174,vidir_modern,"Melanoma, missed",ISIC_0033027,0,0.048672
+HAM_0005735,rosendahl,"Melanoma, missed",ISIC_0025543,1,0.846871
+HAM_0002525,rosendahl,"Melanoma, missed",ISIC_0025188,4,0.201097
+HAM_0006355,rosendahl,"Melanoma, missed",ISIC_0027663,1,0.122165
+HAM_0002004,vidir_modern,"Melanoma, missed",ISIC_0032847,2,0.183143
+HAM_0003448,vidir_modern,"Melanoma, missed",ISIC_0026158,3,0.215127
+HAM_0002834,vienna_dias,"Melanoma, missed",ISIC_0026500,0,0.461554
+HAM_0002051,vidir_modern,"Melanoma, missed",ISIC_0031784,3,0.133363
+HAM_0000064,vidir_modern,"Melanoma, missed",ISIC_0032603,1,0.142412
+HAM_0006380,rosendahl,"Melanoma, missed",ISIC_0028718,1,0.299977
+HAM_0002149,vidir_modern,"Melanoma, missed",ISIC_0033042,3,0.293260
+HAM_0004153,vidir_modern,"Melanoma, missed",ISIC_0026489,2,0.263258
+HAM_0007242,rosendahl,"Melanoma, missed",ISIC_0026774,0,0.331449
+HAM_0002897,vidir_modern,"Melanoma, missed",ISIC_0030552,0,0.167178
+HAM_0007560,vidir_modern,"Melanoma, missed",ISIC_0024987,3,0.273280
+HAM_0002186,vienna_dias,"Melanoma, missed",ISIC_0028463,0,0.408145
+HAM_0001284,vidir_modern,"Melanoma, missed",ISIC_0024972,2,0.667285
+HAM_0000095,vidir_modern,"Melanoma, missed",ISIC_0033186,1,0.305714
+HAM_0000417,rosendahl,"Melanoma, missed",ISIC_0025783,3,0.281275
+HAM_0003521,vidir_modern,"Melanoma, missed",ISIC_0032220,1,0.000000
+HAM_0006184,vidir_modern,"Melanoma, missed",ISIC_0033024,1,0.143093
+HAM_0000796,vidir_modern,"Melanoma, missed",ISIC_0028041,0,0.467577
+HAM_0000988,rosendahl,"Melanoma, missed",ISIC_0031186,0,0.254943
+HAM_0003167,rosendahl,"Melanoma, missed",ISIC_0024864,1,0.370197
+HAM_0000210,vidir_modern,"Melanoma, missed",ISIC_0024624,0,0.335598
+HAM_0001069,rosendahl,"Melanoma, missed",ISIC_0028898,4,0.293735
+HAM_0004784,vidir_modern,"Melanoma, missed",ISIC_0027872,3,0.473718
+HAM_0003351,vidir_modern,"Melanoma, missed",ISIC_0033878,2,0.346658
+HAM_0005400,rosendahl,"Melanoma, missed",ISIC_0029363,4,0.115486
+HAM_0002841,vidir_modern,"Melanoma, missed",ISIC_0032653,3,0.341949
+HAM_0002764,vidir_molemax,"Melanoma, missed",ISIC_0030366,0,0.448427
+HAM_0003522,vidir_molemax,"Melanoma, missed",ISIC_0029013,3,0.240805
+HAM_0005368,vidir_modern,"Melanoma, missed",ISIC_0032722,0,0.209547
+HAM_0006376,vidir_modern,"Melanoma, missed",ISIC_0032845,2,0.152194
+HAM_0006739,vidir_modern,"Melanoma, missed",ISIC_0028901,1,0.192423
+HAM_0006896,vidir_modern,"Melanoma, missed",ISIC_0024911,3,0.283271
+HAM_0007091,vidir_molemax,"Melanoma, missed",ISIC_0027552,3,0.191285
+HAM_0007390,vidir_modern,"Melanoma, missed",ISIC_0027043,2,0.062990
+HAM_0004739,vidir_modern,"Melanoma, missed",ISIC_0025234,3,0.364918
+HAM_0005425,rosendahl,"Melanoma, missed",ISIC_0029698,4,0.150765
+HAM_0005748,vidir_modern,"Melanoma, missed",ISIC_0032812,1,0.150007
+HAM_0000513,rosendahl,"Melanoma, missed",ISIC_0032207,3,0.296952
+HAM_0003869,rosendahl,"Melanoma, missed",ISIC_0025766,0,0.222210
+HAM_0000910,rosendahl,"Melanoma, missed",ISIC_0027797,0,0.217928
+HAM_0004081,rosendahl,"Melanoma, missed",ISIC_0031957,4,0.130498
+HAM_0000775,vienna_dias,"Melanoma, missed",ISIC_0025097,3,0.343776
+HAM_0004878,rosendahl,"Melanoma, missed",ISIC_0026802,0,0.265894
+HAM_0003601,rosendahl,"Melanoma, missed",ISIC_0027507,4,0.235273
+HAM_0004121,vidir_modern,"Melanoma, missed",ISIC_0025324,2,0.205424
+HAM_0006923,vidir_modern,"Melanoma, missed",ISIC_0032592,2,
+HAM_0000330,vidir_modern,"Melanoma, missed",ISIC_0030824,1,0.278081
+HAM_0005927,vienna_dias,"Melanoma, missed",ISIC_0028173,4,0.320567
+HAM_0004427,vienna_dias,"Melanoma, missed",ISIC_0029092,3,0.242333
+HAM_0002197,rosendahl,"Melanoma, missed",ISIC_0028709,4,0.155206
+HAM_0005545,vidir_modern,"Melanoma, missed",ISIC_0033881,4,0.221519
+HAM_0000536,rosendahl,"Melanoma, missed",ISIC_0027359,2,0.202150
+HAM_0002693,rosendahl,"Melanoma, missed",ISIC_0031550,0,0.322697
+HAM_0000364,rosendahl,"Not melanoma, false alarm",ISIC_0024505,0,0.191344
+HAM_0003281,rosendahl,"Not melanoma, false alarm",ISIC_0031903,4,0.337306
+HAM_0006123,rosendahl,"Not melanoma, false alarm",ISIC_0025275,0,0.277380
+HAM_0004020,rosendahl,"Not melanoma, false alarm",ISIC_0025245,2,0.263393
+HAM_0001938,rosendahl,"Not melanoma, false alarm",ISIC_0026245,1,0.352326
+HAM_0006559,vidir_modern,"Not melanoma, false alarm",ISIC_0033455,3,0.394251
+HAM_0005641,vidir_modern,"Not melanoma, false alarm",ISIC_0032554,0,0.244965
+HAM_0004091,vidir_modern,"Not melanoma, false alarm",ISIC_0032675,1,0.186300
+HAM_0003877,rosendahl,"Not melanoma, false alarm",ISIC_0031537,3,0.422422
+HAM_0004375,vidir_modern,"Not melanoma, false alarm",ISIC_0033102,2,0.255197
+HAM_0000744,rosendahl,"Not melanoma, false alarm",ISIC_0029474,3,0.166895
+HAM_0003912,vidir_modern,"Not melanoma, false alarm",ISIC_0028367,0,0.200399
+HAM_0005374,vidir_modern,"Not melanoma, false alarm",ISIC_0032871,4,0.240930
+HAM_0004708,vidir_modern,"Not melanoma, false alarm",ISIC_0033561,4,0.111290
+HAM_0003112,rosendahl,"Not melanoma, false alarm",ISIC_0030233,1,0.131177
+HAM_0002451,rosendahl,"Not melanoma, false alarm",ISIC_0028150,1,0.109062
+HAM_0001982,vidir_modern,"Not melanoma, false alarm",ISIC_0029012,2,0.209640
+HAM_0002670,vidir_modern,"Not melanoma, false alarm",ISIC_0027734,1,0.025386
+HAM_0006240,rosendahl,"Not melanoma, false alarm",ISIC_0030188,3,0.334866
+HAM_0003230,vidir_modern,"Not melanoma, false alarm",ISIC_0027640,3,0.340253
+HAM_0007625,vidir_modern,"Not melanoma, false alarm",ISIC_0033378,1,0.187801
+HAM_0002890,vidir_modern,"Not melanoma, false alarm",ISIC_0032704,0,0.244438
+HAM_0002358,rosendahl,"Not melanoma, false alarm",ISIC_0027973,4,0.207276
+HAM_0001319,rosendahl,"Not melanoma, false alarm",ISIC_0026053,1,0.306547
+HAM_0003451,rosendahl,"Not melanoma, false alarm",ISIC_0027098,1,0.225333
+HAM_0001846,rosendahl,"Not melanoma, false alarm",ISIC_0029457,2,0.095355
+HAM_0004724,vidir_modern,"Not melanoma, false alarm",ISIC_0024924,4,0.198385
+HAM_0002424,rosendahl,"Not melanoma, false alarm",ISIC_0028104,2,0.075922
+HAM_0003508,rosendahl,"Not melanoma, false alarm",ISIC_0030319,2,0.249934
+HAM_0004599,vidir_modern,"Not melanoma, false alarm",ISIC_0033861,1,0.325644
+HAM_0000851,rosendahl,"Not melanoma, false alarm",ISIC_0025074,0,0.252471
+HAM_0004255,vidir_modern,"Not melanoma, false alarm",ISIC_0033264,0,0.408138
+HAM_0005276,vidir_modern,"Not melanoma, false alarm",ISIC_0027008,2,0.112506
+HAM_0002490,rosendahl,"Not melanoma, false alarm",ISIC_0027889,3,0.146718
+HAM_0001883,vidir_modern,"Not melanoma, false alarm",ISIC_0033224,2,0.234042
+HAM_0000225,rosendahl,"Not melanoma, false alarm",ISIC_0029645,2,0.072324
+HAM_0005014,vienna_dias,"Not melanoma, false alarm",ISIC_0030504,4,0.291929
+HAM_0005960,vidir_modern,"Not melanoma, false alarm",ISIC_0028632,4,0.158399
+HAM_0000237,rosendahl,"Not melanoma, false alarm",ISIC_0027893,2,0.322041
+HAM_0004532,rosendahl,"Not melanoma, false alarm",ISIC_0026706,2,0.109167
+HAM_0000366,rosendahl,"Not melanoma, false alarm",ISIC_0027147,2,0.179613
+HAM_0000922,rosendahl,"Not melanoma, false alarm",ISIC_0031111,4,0.182950
+HAM_0005206,vidir_modern,"Not melanoma, false alarm",ISIC_0032521,2,0.121040
+HAM_0001435,rosendahl,"Not melanoma, false alarm",ISIC_0028970,0,0.480701
+HAM_0000933,rosendahl,"Not melanoma, false alarm",ISIC_0024358,2,0.112131
+HAM_0001354,vidir_modern,"Not melanoma, false alarm",ISIC_0033321,4,0.395586
+HAM_0003359,vidir_modern,"Not melanoma, false alarm",ISIC_0032979,2,0.201944
+HAM_0004673,vidir_modern,"Not melanoma, false alarm",ISIC_0027455,0,0.204588
+HAM_0002882,rosendahl,"Not melanoma, false alarm",ISIC_0026014,4,0.480074
+HAM_0002326,rosendahl,"Not melanoma, false alarm",ISIC_0027346,2,0.241444
+HAM_0004376,rosendahl,"Not melanoma, false alarm",ISIC_0024843,4,0.179566
+HAM_0000805,vidir_modern,"Not melanoma, false alarm",ISIC_0033306,4,0.281865
+HAM_0000279,vienna_dias,"Not melanoma, false alarm",ISIC_0028429,0,0.347796
+HAM_0006987,rosendahl,"Not melanoma, false alarm",ISIC_0027649,3,0.268404
+HAM_0003325,vidir_modern,"Not melanoma, false alarm",ISIC_0034190,2,0.130496
+HAM_0004279,rosendahl,"Not melanoma, false alarm",ISIC_0026610,0,0.245538
+HAM_0006558,vidir_modern,"Not melanoma, false alarm",ISIC_0031639,4,0.392054
+HAM_0004738,rosendahl,"Not melanoma, false alarm",ISIC_0027512,2,0.213485
+HAM_0000302,rosendahl,"Not melanoma, false alarm",ISIC_0025942,4,0.312461
+HAM_0002672,rosendahl,"Not melanoma, false alarm",ISIC_0025948,1,0.182267
+HAM_0002158,rosendahl,"Not melanoma, false alarm",ISIC_0025411,2,0.235057
+HAM_0005612,vidir_modern,"Not melanoma, false alarm",ISIC_0024981,2,0.076061
+HAM_0003321,vidir_modern,"Not melanoma, false alarm",ISIC_0032929,4,0.353879
+HAM_0006478,vienna_dias,"Not melanoma, false alarm",ISIC_0025210,1,0.248287
+HAM_0006619,rosendahl,"Not melanoma, false alarm",ISIC_0029983,3,0.220236
+HAM_0005060,vidir_modern,"Not melanoma, false alarm",ISIC_0027852,0,0.138324
+HAM_0003932,rosendahl,"Not melanoma, false alarm",ISIC_0026151,4,0.090962
+HAM_0000802,vidir_modern,"Not melanoma, false alarm",ISIC_0032553,3,0.321335
+HAM_0000163,vienna_dias,"Not melanoma, false alarm",ISIC_0025534,1,0.141680
+HAM_0003692,vidir_modern,"Not melanoma, false alarm",ISIC_0027684,1,0.175273
+HAM_0003035,vidir_modern,"Not melanoma, false alarm",ISIC_0024617,0,0.436927
+HAM_0002703,vidir_modern,"Not melanoma, false alarm",ISIC_0025402,4,0.180459
+HAM_0006018,vidir_modern,"Not melanoma, false alarm",ISIC_0033486,0,0.292530
+HAM_0001858,vidir_modern,"Not melanoma, false alarm",ISIC_0026085,3,0.388773
+HAM_0000437,vidir_molemax,"Not melanoma, false alarm",ISIC_0027731,3,0.263993
+HAM_0006520,vidir_modern,"Not melanoma, false alarm",ISIC_0032767,3,0.085473
+HAM_0003001,vidir_modern,"Not melanoma, false alarm",ISIC_0032514,4,0.120738
+HAM_0003770,vidir_modern,"Not melanoma, false alarm",ISIC_0032877,3,0.257438
+HAM_0000275,vienna_dias,"Not melanoma, false alarm",ISIC_0028645,4,0.198414
+HAM_0003143,vidir_modern,"Not melanoma, false alarm",ISIC_0033555,2,0.190925
+HAM_0006222,rosendahl,"Not melanoma, false alarm",ISIC_0025069,1,0.095294
+HAM_0000719,rosendahl,"Not melanoma, false alarm",ISIC_0026337,3,0.239295
+HAM_0006856,vidir_modern,"Not melanoma, false alarm",ISIC_0025909,1,0.243994
+HAM_0002835,vienna_dias,"Not melanoma, false alarm",ISIC_0028510,0,0.337880
+HAM_0002253,vidir_modern,"Not melanoma, false alarm",ISIC_0032548,0,0.308183
+HAM_0000777,rosendahl,"Not melanoma, false alarm",ISIC_0028364,3,0.084000
+HAM_0002518,rosendahl,"Not melanoma, false alarm",ISIC_0032028,3,0.275199
+HAM_0007341,vidir_modern,"Not melanoma, false alarm",ISIC_0032898,0,0.276448
+HAM_0000754,vidir_modern,"Not melanoma, false alarm",ISIC_0032967,2,0.299089
+HAM_0001036,rosendahl,"Not melanoma, false alarm",ISIC_0027588,0,0.704205
+HAM_0003452,rosendahl,"Not melanoma, false alarm",ISIC_0028920,2,0.280666
+HAM_0000208,vidir_modern,"Not melanoma, false alarm",ISIC_0032681,3,0.289483
+HAM_0005952,rosendahl,"Not melanoma, false alarm",ISIC_0027916,1,0.218652
+HAM_0000866,rosendahl,"Not melanoma, false alarm",ISIC_0024480,2,0.305363
+HAM_0002234,rosendahl,"Not melanoma, false alarm",ISIC_0032412,1,0.322253
+HAM_0007258,vidir_molemax,"Not melanoma, false alarm",ISIC_0025090,3,0.330163
+HAM_0000104,rosendahl,"Not melanoma, false alarm",ISIC_0031913,0,0.162506
+HAM_0002467,vidir_modern,"Not melanoma, false alarm",ISIC_0030893,3,0.171274
+HAM_0006174,rosendahl,"Not melanoma, false alarm",ISIC_0028116,4,0.254893
+HAM_0001817,vienna_dias,"Not melanoma, false alarm",ISIC_0024938,2,0.248356
+HAM_0003410,vidir_modern,"Not melanoma, false alarm",ISIC_0024635,3,0.245353
+HAM_0000525,rosendahl,"Not melanoma, false alarm",ISIC_0031510,0,0.145924
+HAM_0005972,vidir_modern,"Not melanoma, false alarm",ISIC_0033319,4,0.141190
+HAM_0004131,rosendahl,"Not melanoma, false alarm",ISIC_0025583,2,0.192250
+HAM_0000412,vidir_modern,"Not melanoma, false alarm",ISIC_0032706,1,0.240782
+HAM_0000861,vienna_dias,"Not melanoma, false alarm",ISIC_0026125,0,0.351794
+HAM_0005362,vidir_modern,"Not melanoma, false alarm",ISIC_0025622,1,0.098836
+HAM_0006147,vidir_modern,"Not melanoma, false alarm",ISIC_0032641,1,0.226466
+HAM_0001905,vidir_modern,"Not melanoma, false alarm",ISIC_0033116,1,0.211020
+HAM_0001936,rosendahl,"Not melanoma, false alarm",ISIC_0024704,4,0.196235
+HAM_0002556,rosendahl,"Not melanoma, false alarm",ISIC_0025436,1,0.283738
+HAM_0004866,rosendahl,"Not melanoma, false alarm",ISIC_0032184,2,0.147266
+HAM_0005790,rosendahl,"Not melanoma, false alarm",ISIC_0024547,2,0.216319
+HAM_0007543,vidir_modern,"Not melanoma, false alarm",ISIC_0024519,1,0.065543
+HAM_0001104,rosendahl,"Not melanoma, false alarm",ISIC_0027183,3,0.172161
+HAM_0004156,vidir_modern,"Not melanoma, false alarm",ISIC_0024387,0,0.170079
+HAM_0001941,rosendahl,"Not melanoma, false alarm",ISIC_0024790,4,0.304951
+HAM_0003364,vidir_modern,"Not melanoma, false alarm",ISIC_0033474,1,0.379358
+HAM_0006116,rosendahl,"Not melanoma, false alarm",ISIC_0028117,4,0.190356
+HAM_0006347,vidir_modern,"Not melanoma, false alarm",ISIC_0025702,2,0.025282
+HAM_0000207,rosendahl,"Not melanoma, false alarm",ISIC_0027451,1,0.352996
+HAM_0003868,rosendahl,"Not melanoma, false alarm",ISIC_0024708,0,0.298967
+HAM_0000892,vidir_modern,"Not melanoma, false alarm",ISIC_0024594,0,0.175052
+HAM_0006052,rosendahl,"Not melanoma, false alarm",ISIC_0025476,2,0.134719
+HAM_0007079,vienna_dias,"Not melanoma, false alarm",ISIC_0029904,1,0.160655
+HAM_0001134,vienna_dias,"Not melanoma, false alarm",ISIC_0026913,0,0.422947
+HAM_0000217,rosendahl,"Not melanoma, false alarm",ISIC_0029881,0,0.283223
+HAM_0003015,rosendahl,"Not melanoma, false alarm",ISIC_0025083,3,0.320036
+HAM_0000204,rosendahl,"Not melanoma, false alarm",ISIC_0026825,4,0.328882
+HAM_0006628,vidir_modern,"Not melanoma, false alarm",ISIC_0033111,2,0.175106
+HAM_0002909,vidir_modern,"Not melanoma, false alarm",ISIC_0032642,0,0.351828
+HAM_0005571,vidir_modern,"Not melanoma, false alarm",ISIC_0032803,0,0.887212
+HAM_0002244,vidir_modern,"Not melanoma, false alarm",ISIC_0032549,1,0.281352
+HAM_0004997,vidir_modern,"Not melanoma, false alarm",ISIC_0027305,0,0.219398
+HAM_0003793,vidir_molemax,"Not melanoma, false alarm",ISIC_0025382,4,0.226965
+HAM_0005466,vienna_dias,"Not melanoma, false alarm",ISIC_0024721,0,0.209032
+HAM_0007350,vidir_modern,"Not melanoma, false alarm",ISIC_0030892,2,0.017011
+HAM_0002644,vidir_modern,"Not melanoma, false alarm",ISIC_0029417,4,0.383759
+HAM_0000634,rosendahl,"Not melanoma, false alarm",ISIC_0026099,0,0.417338
+HAM_0000801,vidir_modern,"Not melanoma, false alarm",ISIC_0025619,0,0.294683
+HAM_0004018,vidir_molemax,"Not melanoma, false alarm",ISIC_0028112,1,0.365561
+HAM_0007097,vidir_modern,"Not melanoma, false alarm",ISIC_0033230,1,0.239380
+HAM_0002527,vidir_modern,"Not melanoma, false alarm",ISIC_0026717,4,0.300180
+HAM_0002876,vidir_modern,"Not melanoma, false alarm",ISIC_0033082,1,0.169701
+HAM_0001839,vidir_modern,"Not melanoma, false alarm",ISIC_0033434,0,0.265120
+HAM_0003997,vienna_dias,"Not melanoma, false alarm",ISIC_0030537,4,0.265063
+HAM_0002905,rosendahl,"Not melanoma, false alarm",ISIC_0029026,2,0.183536
+HAM_0006129,rosendahl,"Not melanoma, false alarm",ISIC_0027849,4,0.161072
+HAM_0002865,rosendahl,"Not melanoma, false alarm",ISIC_0031708,2,0.323133
+HAM_0007080,rosendahl,"Not melanoma, false alarm",ISIC_0029994,1,0.366936
+HAM_0000267,rosendahl,"Not melanoma, false alarm",ISIC_0026809,1,0.182140
+HAM_0005115,vidir_modern,"Not melanoma, false alarm",ISIC_0033008,3,0.271915
+HAM_0000287,rosendahl,"Not melanoma, false alarm",ISIC_0027203,3,0.205353
+HAM_0006390,vienna_dias,"Not melanoma, false alarm",ISIC_0025887,4,0.429202
+HAM_0005674,rosendahl,"Not melanoma, false alarm",ISIC_0031060,1,0.303649
+HAM_0003745,vienna_dias,"Not melanoma, false alarm",ISIC_0029704,1,0.301106
+HAM_0000332,vidir_modern,"Not melanoma, false alarm",ISIC_0033307,1,0.405008
+HAM_0002598,vidir_modern,"Not melanoma, false alarm",ISIC_0033873,1,0.185416
+HAM_0003614,vidir_modern,"Not melanoma, false alarm",ISIC_0032560,0,0.277848
+HAM_0001014,rosendahl,"Not melanoma, false alarm",ISIC_0031278,1,0.214600
+HAM_0003326,vidir_modern,"Not melanoma, false alarm",ISIC_0025548,2,0.210248
+HAM_0002432,vienna_dias,"Not melanoma, false alarm",ISIC_0029775,0,0.353970
+HAM_0007596,vidir_modern,"Not melanoma, false alarm",ISIC_0032764,3,0.209210
+HAM_0002268,rosendahl,"Not melanoma, false alarm",ISIC_0026070,4,0.311366
+HAM_0000261,vidir_modern,"Not melanoma, false alarm",ISIC_0026743,4,0.105817
+HAM_0006003,vidir_modern,"Not melanoma, false alarm",ISIC_0032827,4,0.296365
+HAM_0004324,rosendahl,"Not melanoma, false alarm",ISIC_0029898,4,0.270678
+HAM_0001022,rosendahl,"Not melanoma, false alarm",ISIC_0026414,1,0.185959
+HAM_0000019,rosendahl,"Not melanoma, false alarm",ISIC_0025396,0,0.266047
+HAM_0003627,vidir_modern,"Not melanoma, false alarm",ISIC_0024855,0,0.367798
+HAM_0000057,vidir_modern,"Not melanoma, false alarm",ISIC_0025122,2,0.142389
+HAM_0001407,vidir_molemax,"Not melanoma, false alarm",ISIC_0025931,3,0.213479
+HAM_0006837,vidir_modern,"Not melanoma, false alarm",ISIC_0025834,0,0.057091
+HAM_0002984,vidir_modern,"Not melanoma, false alarm",ISIC_0024602,0,0.339661
+HAM_0001230,rosendahl,"Not melanoma, false alarm",ISIC_0025295,0,0.230892
+HAM_0001264,vidir_modern,"Not melanoma, false alarm",ISIC_0032838,0,0.252273
+HAM_0002616,vidir_modern,"Not melanoma, false alarm",ISIC_0032555,2,0.310852
+HAM_0007255,vidir_modern,"Not melanoma, false alarm",ISIC_0026519,0,0.415038
+HAM_0000039,rosendahl,"Not melanoma, false alarm",ISIC_0026103,1,0.332729
+HAM_0006645,vidir_modern,"Not melanoma, false alarm",ISIC_0024818,0,0.163717
+HAM_0000779,vidir_modern,"Not melanoma, false alarm",ISIC_0032978,3,0.345057
+HAM_0001933,rosendahl,"Not melanoma, false alarm",ISIC_0025243,2,0.144531
+HAM_0001326,vidir_modern,"Not melanoma, false alarm",ISIC_0030145,4,0.188034
+HAM_0004318,vidir_modern,"Not melanoma, false alarm",ISIC_0031678,0,0.281668
+HAM_0002107,rosendahl,"Not melanoma, false alarm",ISIC_0028857,2,0.184640
+HAM_0000582,rosendahl,"Not melanoma, false alarm",ISIC_0025885,3,0.273233
+HAM_0005284,vienna_dias,"Not melanoma, false alarm",ISIC_0027707,4,0.419345
+HAM_0001769,rosendahl,"Not melanoma, false alarm",ISIC_0032176,3,0.159298
+HAM_0000186,rosendahl,"Not melanoma, false alarm",ISIC_0029080,4,0.140544
+HAM_0000772,vidir_modern,"Not melanoma, false alarm",ISIC_0032994,2,0.241930
+HAM_0003934,rosendahl,"Not melanoma, false alarm",ISIC_0027767,4,0.179628
+HAM_0001321,vidir_modern,"Not melanoma, false alarm",ISIC_0032831,4,0.177480
+HAM_0003768,rosendahl,"Not melanoma, false alarm",ISIC_0026634,1,0.336328
+HAM_0007373,vidir_modern,"Not melanoma, false alarm",ISIC_0024723,0,0.371651
+HAM_0007058,vidir_modern,"Not melanoma, false alarm",ISIC_0027642,0,0.230666
+HAM_0005022,rosendahl,"Not melanoma, false alarm",ISIC_0027367,1,0.245000
+HAM_0006379,vidir_modern,"Not melanoma, false alarm",ISIC_0032937,4,0.300477
+HAM_0004194,vidir_modern,"Not melanoma, false alarm",ISIC_0033101,3,0.164215
+HAM_0003820,rosendahl,"Not melanoma, false alarm",ISIC_0029109,2,0.221139
+HAM_0007275,vienna_dias,"Not melanoma, false alarm",ISIC_0026705,1,0.323310
+HAM_0003941,rosendahl,"Not melanoma, false alarm",ISIC_0028419,4,0.688696
+HAM_0005244,vidir_modern,"Not melanoma, false alarm",ISIC_0030473,3,0.173741
+HAM_0004412,vienna_dias,"Not melanoma, false alarm",ISIC_0029531,0,0.291793
+HAM_0000146,vienna_dias,"Not melanoma, false alarm",ISIC_0027667,4,0.261683
+HAM_0004830,vienna_dias,"Not melanoma, false alarm",ISIC_0027248,1,0.240082
+HAM_0004663,vidir_modern,"Not melanoma, false alarm",ISIC_0025809,4,0.177481
+HAM_0003699,rosendahl,"Not melanoma, false alarm",ISIC_0027397,4,0.168260
+HAM_0003088,rosendahl,"Not melanoma, false alarm",ISIC_0029736,1,0.066228
+HAM_0000836,rosendahl,"Not melanoma, false alarm",ISIC_0025505,3,0.245143
+HAM_0000639,vidir_modern,"Not melanoma, false alarm",ISIC_0025257,3,0.246699
+HAM_0005878,vidir_modern,"Not melanoma, false alarm",ISIC_0033254,1,0.282145
+HAM_0001623,vidir_modern,"Not melanoma, false alarm",ISIC_0027099,1,0.171657
+HAM_0004531,rosendahl,"Not melanoma, false alarm",ISIC_0025799,1,0.152820
+HAM_0002323,vidir_modern,"Not melanoma, false alarm",ISIC_0029976,1,0.282180
+HAM_0001236,rosendahl,"Not melanoma, false alarm",ISIC_0030615,4,0.064337
+HAM_0006623,vidir_modern,"Not melanoma, false alarm",ISIC_0033404,4,0.324953
+HAM_0000383,rosendahl,"Not melanoma, false alarm",ISIC_0024612,2,0.041276
+HAM_0004717,vienna_dias,"Not melanoma, false alarm",ISIC_0025227,2,0.278823
+HAM_0002400,rosendahl,"Not melanoma, false alarm",ISIC_0024772,3,0.115309
+HAM_0001702,rosendahl,"Not melanoma, false alarm",ISIC_0028592,3,0.342372
+HAM_0006972,rosendahl,"Not melanoma, false alarm",ISIC_0027051,4,0.209581
+HAM_0005318,rosendahl,"Not melanoma, false alarm",ISIC_0026347,2,0.112610
+HAM_0000741,vidir_modern,"Not melanoma, false alarm",ISIC_0025956,2,0.499198
+HAM_0005847,vidir_modern,"Not melanoma, false alarm",ISIC_0033460,0,0.216523
+HAM_0000494,vidir_modern,"Not melanoma, false alarm",ISIC_0032557,4,0.125849
+HAM_0002494,vidir_modern,"Not melanoma, false alarm",ISIC_0033686,4,0.326475
+HAM_0000976,rosendahl,"Not melanoma, false alarm",ISIC_0030833,1,0.134422
+HAM_0007148,vidir_modern,"Not melanoma, false alarm",ISIC_0032858,4,0.321903
+HAM_0001515,rosendahl,"Not melanoma, false alarm",ISIC_0028842,2,0.289719
+HAM_0004399,rosendahl,"Not melanoma, false alarm",ISIC_0028905,1,0.089677
+HAM_0005896,vidir_modern,"Not melanoma, false alarm",ISIC_0024814,3,0.113542
+HAM_0007598,rosendahl,"Not melanoma, false alarm",ISIC_0026514,2,0.199750
+HAM_0002121,rosendahl,"Not melanoma, false alarm",ISIC_0032486,0,0.113009
+HAM_0000924,vienna_dias,"Not melanoma, false alarm",ISIC_0026804,0,0.296597
+HAM_0007553,vidir_modern,"Not melanoma, false alarm",ISIC_0031676,3,0.251913
+HAM_0006420,rosendahl,"Not melanoma, false alarm",ISIC_0029905,0,0.132394
+HAM_0003675,vienna_dias,"Not melanoma, false alarm",ISIC_0028573,4,0.334738
+HAM_0002839,rosendahl,"Not melanoma, false alarm",ISIC_0025982,2,0.314710
+HAM_0006547,vienna_dias,"Not melanoma, false alarm",ISIC_0027258,4,0.361150
+HAM_0005982,vidir_modern,"Not melanoma, false alarm",ISIC_0026766,0,0.728431
+HAM_0006258,rosendahl,"Not melanoma, false alarm",ISIC_0028484,4,0.191688
+HAM_0002087,rosendahl,"Not melanoma, false alarm",ISIC_0027949,2,0.207545
+HAM_0007101,vidir_modern,"Not melanoma, false alarm",ISIC_0032513,3,0.139265
+HAM_0001358,vidir_modern,"Not melanoma, false alarm",ISIC_0032680,1,0.232364
+HAM_0000402,vidir_modern,"Not melanoma, false alarm",ISIC_0032612,0,0.171565
+HAM_0004387,vidir_modern,"Not melanoma, false alarm",ISIC_0033132,3,0.311215
+HAM_0006190,rosendahl,"Not melanoma, false alarm",ISIC_0025507,3,0.342464
+HAM_0002701,vienna_dias,"Not melanoma, false alarm",ISIC_0024328,0,0.360739
+HAM_0001712,vidir_modern,"Not melanoma, false alarm",ISIC_0030793,2,0.097814
+HAM_0006706,vidir_molemax,"Not melanoma, false alarm",ISIC_0031725,3,0.347221
+HAM_0006666,vidir_modern,"Not melanoma, false alarm",ISIC_0032908,4,0.319596
+HAM_0004788,vidir_modern,"Not melanoma, false alarm",ISIC_0032835,4,0.292483
+HAM_0005590,vienna_dias,"Not melanoma, false alarm",ISIC_0024458,4,0.394181
+HAM_0001967,rosendahl,"Not melanoma, false alarm",ISIC_0025471,2,0.151190
+HAM_0000110,rosendahl,"Not melanoma, false alarm",ISIC_0025703,0,0.292605
+HAM_0006512,rosendahl,"Not melanoma, false alarm",ISIC_0027614,3,0.213705
+HAM_0001785,vidir_modern,"Not melanoma, false alarm",ISIC_0032941,3,0.241405
+HAM_0004988,rosendahl,"Not melanoma, false alarm",ISIC_0025659,4,0.387376
+HAM_0003156,vidir_modern,"Not melanoma, false alarm",ISIC_0026494,0,0.134809
+HAM_0004054,vienna_dias,"Not melanoma, false alarm",ISIC_0031756,1,0.179528
+HAM_0004923,rosendahl,"Not melanoma, false alarm",ISIC_0030444,2,0.153909
+HAM_0003050,vidir_modern,"Not melanoma, false alarm",ISIC_0033659,4,0.145504
+HAM_0005994,rosendahl,"Not melanoma, false alarm",ISIC_0029975,3,0.196828
+HAM_0003698,rosendahl,"Not melanoma, false alarm",ISIC_0025518,1,0.279416
+HAM_0002722,rosendahl,"Not melanoma, false alarm",ISIC_0027991,4,0.378714
+HAM_0006616,rosendahl,"Not melanoma, false alarm",ISIC_0031794,4,0.214607
+HAM_0007317,rosendahl,"Not melanoma, false alarm",ISIC_0030008,2,0.118236
+HAM_0007297,vidir_molemax,"Not melanoma, false alarm",ISIC_0029940,3,0.325040
+HAM_0005924,rosendahl,"Not melanoma, false alarm",ISIC_0025196,3,0.655706
+HAM_0007585,vienna_dias,"Not melanoma, false alarm",ISIC_0032347,4,0.216116
+HAM_0003940,rosendahl,"Not melanoma, false alarm",ISIC_0029803,2,0.150739
+HAM_0005415,vidir_modern,"Not melanoma, false alarm",ISIC_0027154,4,0.177848
+HAM_0004245,vidir_modern,"Not melanoma, false alarm",ISIC_0033701,1,0.205696
+HAM_0006154,rosendahl,"Not melanoma, false alarm",ISIC_0030082,0,0.328781
+HAM_0004209,vidir_modern,"Not melanoma, false alarm",ISIC_0034075,4,0.219858
+HAM_0003076,rosendahl,"Not melanoma, false alarm",ISIC_0029062,3,0.290270
+HAM_0005820,vidir_modern,"Not melanoma, false alarm",ISIC_0033265,2,0.079974
+HAM_0003363,vidir_modern,"Not melanoma, false alarm",ISIC_0033381,0,0.319936
+HAM_0005459,rosendahl,"Not melanoma, false alarm",ISIC_0029268,0,0.213385
+HAM_0004187,vidir_modern,"Not melanoma, false alarm",ISIC_0032956,1,0.252365
+HAM_0004956,rosendahl,"Not melanoma, false alarm",ISIC_0030810,3,0.252082
+HAM_0006934,vidir_modern,"Not melanoma, false alarm",ISIC_0028287,4,0.122192
+HAM_0005693,rosendahl,"Not melanoma, false alarm",ISIC_0027781,0,0.208106
+HAM_0006145,vidir_modern,"Not melanoma, false alarm",ISIC_0031713,0,0.171870
+HAM_0000579,vidir_modern,"Not melanoma, false alarm",ISIC_0032742,1,0.213585
+HAM_0001673,vidir_modern,"Not melanoma, false alarm",ISIC_0033966,4,0.119041
+HAM_0005319,vienna_dias,"Not melanoma, false alarm",ISIC_0025133,1,0.361306
+HAM_0002879,rosendahl,"Not melanoma, false alarm",ISIC_0025693,3,0.152139
+HAM_0005049,rosendahl,"Not melanoma, false alarm",ISIC_0028201,0,0.291706
+HAM_0001190,rosendahl,"Not melanoma, false alarm",ISIC_0026071,3,0.231171
+HAM_0005931,rosendahl,"Not melanoma, false alarm",ISIC_0031191,4,0.103567
+HAM_0000347,rosendahl,"Not melanoma, false alarm",ISIC_0029665,1,0.185753
+HAM_0002299,vidir_modern,"Not melanoma, false alarm",ISIC_0025819,4,0.258322
+HAM_0002823,rosendahl,"Not melanoma, false alarm",ISIC_0031354,1,0.140823
+HAM_0004125,rosendahl,"Not melanoma, false alarm",ISIC_0027437,3,0.070317
+HAM_0001429,vidir_molemax,"Not melanoma, false alarm",ISIC_0027875,4,0.298929
+HAM_0000676,vidir_modern,"Not melanoma, false alarm",ISIC_0032969,0,0.232166
+HAM_0003663,vidir_modern,"Not melanoma, false alarm",ISIC_0026403,3,0.309095
+HAM_0000118,vidir_modern,"Not melanoma, false alarm",ISIC_0025030,2,0.149127
+HAM_0001920,vidir_modern,"Not melanoma, false alarm",ISIC_0029486,4,0.285592
+HAM_0007164,vienna_dias,"Not melanoma, cleared",ISIC_0025972,3,0.428966
+HAM_0001731,vidir_molemax,"Not melanoma, cleared",ISIC_0028172,2,0.026408
+HAM_0006183,vidir_molemax,"Not melanoma, cleared",ISIC_0028397,4,0.447337
+HAM_0002747,vidir_molemax,"Not melanoma, cleared",ISIC_0025242,0,0.875000
+HAM_0006327,rosendahl,"Not melanoma, cleared",ISIC_0028237,4,0.190048
+HAM_0005958,rosendahl,"Not melanoma, cleared",ISIC_0027577,2,0.255096
+HAM_0000310,vidir_molemax,"Not melanoma, cleared",ISIC_0032386,2,0.036859
+HAM_0007330,vidir_molemax,"Not melanoma, cleared",ISIC_0024521,1,0.123397
+HAM_0005273,vidir_modern,"Not melanoma, cleared",ISIC_0025065,3,0.168834
+HAM_0002332,vidir_modern,"Not melanoma, cleared",ISIC_0025670,2,0.131068
+HAM_0003536,vidir_molemax,"Not melanoma, cleared",ISIC_0028819,3,0.000000
+HAM_0007067,vidir_molemax,"Not melanoma, cleared",ISIC_0027251,2,0.162194
+HAM_0002588,vidir_molemax,"Not melanoma, cleared",ISIC_0031452,1,0.133353
+HAM_0006045,vidir_molemax,"Not melanoma, cleared",ISIC_0029910,4,0.475570
+HAM_0001391,vidir_molemax,"Not melanoma, cleared",ISIC_0024584,4,0.143891
+HAM_0005618,vidir_molemax,"Not melanoma, cleared",ISIC_0027280,2,0.106320
+HAM_0001878,rosendahl,"Not melanoma, cleared",ISIC_0025434,4,0.804091
+HAM_0002486,rosendahl,"Not melanoma, cleared",ISIC_0028947,1,0.001564
+HAM_0003262,rosendahl,"Not melanoma, cleared",ISIC_0026212,3,0.025165
+HAM_0007260,rosendahl,"Not melanoma, cleared",ISIC_0028336,0,0.845713
+HAM_0004678,vidir_molemax,"Not melanoma, cleared",ISIC_0025952,2,0.018537
+HAM_0006827,rosendahl,"Not melanoma, cleared",ISIC_0031702,2,0.002754
+HAM_0001325,rosendahl,"Not melanoma, cleared",ISIC_0030522,3,0.057504
+HAM_0003652,rosendahl,"Not melanoma, cleared",ISIC_0025784,0,0.108801
+HAM_0006864,vidir_molemax,"Not melanoma, cleared",ISIC_0030045,2,
+HAM_0002306,rosendahl,"Not melanoma, cleared",ISIC_0027606,3,0.257951
+HAM_0000284,rosendahl,"Not melanoma, cleared",ISIC_0025225,1,0.048491
+HAM_0005103,vidir_molemax,"Not melanoma, cleared",ISIC_0025079,0,0.917537
+HAM_0004890,vidir_molemax,"Not melanoma, cleared",ISIC_0028054,3,
+HAM_0005200,vidir_molemax,"Not melanoma, cleared",ISIC_0032393,1,0.112078
+HAM_0006762,vidir_molemax,"Not melanoma, cleared",ISIC_0029467,4,0.259857
+HAM_0001013,vidir_molemax,"Not melanoma, cleared",ISIC_0031533,2,0.269453
+HAM_0003565,vidir_molemax,"Not melanoma, cleared",ISIC_0027289,3,0.430248
+HAM_0000875,vidir_molemax,"Not melanoma, cleared",ISIC_0031022,0,
+HAM_0005744,vidir_molemax,"Not melanoma, cleared",ISIC_0025880,0,0.818533
+HAM_0002052,vidir_molemax,"Not melanoma, cleared",ISIC_0032155,3,0.348732
+HAM_0004569,vidir_modern,"Not melanoma, cleared",ISIC_0026104,0,0.793886
+HAM_0004172,vidir_modern,"Not melanoma, cleared",ISIC_0033996,4,0.053571
+HAM_0005110,vienna_dias,"Not melanoma, cleared",ISIC_0025412,1,0.331322
+HAM_0000447,vidir_molemax,"Not melanoma, cleared",ISIC_0024817,3,
+HAM_0002550,vidir_molemax,"Not melanoma, cleared",ISIC_0027682,4,0.525256
+HAM_0002735,vidir_molemax,"Not melanoma, cleared",ISIC_0029992,3,0.224524
+HAM_0002729,vidir_modern,"Not melanoma, cleared",ISIC_0026346,2,0.049610
+HAM_0001388,rosendahl,"Not melanoma, cleared",ISIC_0032225,1,0.046375
+HAM_0005035,vidir_molemax,"Not melanoma, cleared",ISIC_0025536,1,0.236899
+HAM_0000674,rosendahl,"Not melanoma, cleared",ISIC_0028983,4,0.159689
+HAM_0005855,rosendahl,"Not melanoma, cleared",ISIC_0031727,3,0.047340
+HAM_0001341,vidir_molemax,"Not melanoma, cleared",ISIC_0025191,1,0.310530
+HAM_0007060,vidir_molemax,"Not melanoma, cleared",ISIC_0025947,4,0.242943
+HAM_0006100,vidir_molemax,"Not melanoma, cleared",ISIC_0032288,3,0.227985
+HAM_0005310,rosendahl,"Not melanoma, cleared",ISIC_0027231,0,0.387342
+HAM_0003684,vidir_modern,"Not melanoma, cleared",ISIC_0031385,3,0.467061
+HAM_0000745,rosendahl,"Not melanoma, cleared",ISIC_0027796,2,0.045634
+HAM_0005306,vidir_molemax,"Not melanoma, cleared",ISIC_0027056,3,0.198298
+HAM_0001907,vidir_modern,"Not melanoma, cleared",ISIC_0025383,3,0.232177
+HAM_0007291,vidir_molemax,"Not melanoma, cleared",ISIC_0027633,3,0.204071
+HAM_0005390,vidir_molemax,"Not melanoma, cleared",ISIC_0024574,3,
+HAM_0006099,vidir_modern,"Not melanoma, cleared",ISIC_0026311,0,0.770596
+HAM_0005554,vidir_molemax,"Not melanoma, cleared",ISIC_0027521,1,0.300394
+HAM_0001884,vidir_modern,"Not melanoma, cleared",ISIC_0025718,3,0.903799
+HAM_0002060,vidir_modern,"Not melanoma, cleared",ISIC_0026979,2,0.028859
+HAM_0004158,rosendahl,"Not melanoma, cleared",ISIC_0028229,0,0.241544
+HAM_0006247,vidir_molemax,"Not melanoma, cleared",ISIC_0031393,1,0.079184
+HAM_0002797,vidir_modern,"Not melanoma, cleared",ISIC_0026883,0,0.872696
+HAM_0005602,vidir_molemax,"Not melanoma, cleared",ISIC_0027532,3,
+HAM_0007176,rosendahl,"Not melanoma, cleared",ISIC_0032144,4,0.296485
+HAM_0004733,vidir_molemax,"Not melanoma, cleared",ISIC_0027565,0,
+HAM_0006846,vidir_molemax,"Not melanoma, cleared",ISIC_0027199,0,
+HAM_0003122,vidir_molemax,"Not melanoma, cleared",ISIC_0031069,4,0.315614
+HAM_0006305,vidir_molemax,"Not melanoma, cleared",ISIC_0031274,0,0.162965
+HAM_0001803,rosendahl,"Not melanoma, cleared",ISIC_0026330,2,0.051352
+HAM_0002819,vidir_molemax,"Not melanoma, cleared",ISIC_0024467,0,0.066852
+HAM_0002614,vidir_molemax,"Not melanoma, cleared",ISIC_0027637,3,
+HAM_0007394,vidir_molemax,"Not melanoma, cleared",ISIC_0030864,1,0.511260
+HAM_0001348,vidir_molemax,"Not melanoma, cleared",ISIC_0028259,3,
+HAM_0005506,vidir_molemax,"Not melanoma, cleared",ISIC_0032484,1,0.199466
+HAM_0004381,vidir_molemax,"Not melanoma, cleared",ISIC_0027426,0,
+HAM_0006212,vidir_molemax,"Not melanoma, cleared",ISIC_0029721,3,0.000848
+HAM_0006568,vidir_molemax,"Not melanoma, cleared",ISIC_0025615,1,0.272739
+HAM_0004470,vidir_molemax,"Not melanoma, cleared",ISIC_0028387,0,0.453923
+HAM_0007315,vidir_modern,"Not melanoma, cleared",ISIC_0026249,0,0.878990
+HAM_0007092,vidir_molemax,"Not melanoma, cleared",ISIC_0031370,1,0.443020
+HAM_0001776,vidir_molemax,"Not melanoma, cleared",ISIC_0030044,1,0.316730
+HAM_0003059,vidir_molemax,"Not melanoma, cleared",ISIC_0032223,3,0.097503
+HAM_0006576,vidir_molemax,"Not melanoma, cleared",ISIC_0024606,0,
+HAM_0007351,vidir_molemax,"Not melanoma, cleared",ISIC_0032183,3,0.168870
+HAM_0005443,vidir_molemax,"Not melanoma, cleared",ISIC_0025758,2,0.058776
+HAM_0004328,vidir_molemax,"Not melanoma, cleared",ISIC_0027164,2,0.262031
+HAM_0006106,vidir_molemax,"Not melanoma, cleared",ISIC_0032295,3,
+HAM_0006111,rosendahl,"Not melanoma, cleared",ISIC_0030138,4,
+HAM_0000731,vidir_molemax,"Not melanoma, cleared",ISIC_0026813,1,0.122594
+HAM_0000622,vidir_molemax,"Not melanoma, cleared",ISIC_0030161,3,0.050810
+HAM_0003375,vidir_molemax,"Not melanoma, cleared",ISIC_0031422,1,0.404218
+HAM_0005993,vidir_molemax,"Not melanoma, cleared",ISIC_0026441,3,
+HAM_0000422,vidir_molemax,"Not melanoma, cleared",ISIC_0027664,2,0.069199
+HAM_0001148,vidir_molemax,"Not melanoma, cleared",ISIC_0030103,4,0.219105
+HAM_0004468,vidir_molemax,"Not melanoma, cleared",ISIC_0030480,2,0.000000
+HAM_0006220,rosendahl,"Not melanoma, cleared",ISIC_0024470,4,0.264852
+HAM_0001035,vidir_molemax,"Not melanoma, cleared",ISIC_0026129,2,0.060479
+HAM_0003295,vidir_molemax,"Not melanoma, cleared",ISIC_0026110,0,0.075166
+HAM_0004538,vidir_molemax,"Not melanoma, cleared",ISIC_0029273,1,0.140930
+HAM_0004630,rosendahl,"Not melanoma, cleared",ISIC_0025292,0,0.680806
+HAM_0004310,vidir_molemax,"Not melanoma, cleared",ISIC_0027871,2,0.011156
+HAM_0001900,vidir_modern,"Not melanoma, cleared",ISIC_0025557,4,0.325775
+HAM_0001843,vidir_molemax,"Not melanoma, cleared",ISIC_0028279,2,0.035645
+HAM_0002132,vidir_molemax,"Not melanoma, cleared",ISIC_0027647,0,0.252273
+HAM_0000083,vidir_modern,"Not melanoma, cleared",ISIC_0025470,1,0.114477
+HAM_0007036,rosendahl,"Not melanoma, cleared",ISIC_0026655,4,0.186904
+HAM_0001963,vidir_molemax,"Not melanoma, cleared",ISIC_0025721,4,0.173281
+HAM_0002686,rosendahl,"Not melanoma, cleared",ISIC_0031716,4,0.167684
+HAM_0006640,vidir_molemax,"Not melanoma, cleared",ISIC_0029551,0,0.227948
+HAM_0006311,vidir_molemax,"Not melanoma, cleared",ISIC_0024392,2,0.108438
+HAM_0001837,vidir_modern,"Not melanoma, cleared",ISIC_0033635,1,0.300125
+HAM_0002269,rosendahl,"Not melanoma, cleared",ISIC_0024443,2,0.000000
+HAM_0001510,rosendahl,"Not melanoma, cleared",ISIC_0028100,4,0.831747
+HAM_0004140,vidir_molemax,"Not melanoma, cleared",ISIC_0028298,3,0.402080
+HAM_0002813,vidir_molemax,"Not melanoma, cleared",ISIC_0030751,1,0.111265
+HAM_0001800,vidir_molemax,"Not melanoma, cleared",ISIC_0031073,0,0.935707
+HAM_0007561,vidir_molemax,"Not melanoma, cleared",ISIC_0031458,3,
+HAM_0004855,vidir_molemax,"Not melanoma, cleared",ISIC_0026642,3,0.153508
+HAM_0005346,vidir_molemax,"Not melanoma, cleared",ISIC_0028171,4,0.112742
+HAM_0006297,vidir_molemax,"Not melanoma, cleared",ISIC_0025962,3,0.875000
+HAM_0005375,rosendahl,"Not melanoma, cleared",ISIC_0028814,3,
+HAM_0003606,vidir_modern,"Not melanoma, cleared",ISIC_0032661,2,0.107254
+HAM_0001094,rosendahl,"Not melanoma, cleared",ISIC_0031150,4,0.170581
+HAM_0007205,vidir_molemax,"Not melanoma, cleared",ISIC_0026269,4,0.013496
+HAM_0001675,vidir_molemax,"Not melanoma, cleared",ISIC_0024433,0,0.196986
+HAM_0000793,vidir_molemax,"Not melanoma, cleared",ISIC_0030286,3,
+HAM_0005743,vidir_modern,"Not melanoma, cleared",ISIC_0025038,2,
+HAM_0002512,vidir_molemax,"Not melanoma, cleared",ISIC_0025768,3,0.085740
+HAM_0005904,vidir_molemax,"Not melanoma, cleared",ISIC_0024956,0,0.394505
+HAM_0004633,vidir_molemax,"Not melanoma, cleared",ISIC_0025772,3,0.037064
+HAM_0001287,vidir_molemax,"Not melanoma, cleared",ISIC_0024535,2,0.108384
+HAM_0002388,vidir_molemax,"Not melanoma, cleared",ISIC_0025200,4,0.202271
+HAM_0007339,vidir_molemax,"Not melanoma, cleared",ISIC_0031536,2,0.010415
+HAM_0001619,vidir_modern,"Not melanoma, cleared",ISIC_0033065,1,0.200562
+HAM_0005130,vidir_molemax,"Not melanoma, cleared",ISIC_0032002,2,0.039135
+HAM_0004122,vidir_molemax,"Not melanoma, cleared",ISIC_0031102,3,0.000000
+HAM_0001778,vidir_molemax,"Not melanoma, cleared",ISIC_0026792,2,0.072890
+HAM_0004336,vidir_molemax,"Not melanoma, cleared",ISIC_0031760,1,0.351784
+HAM_0006880,vidir_molemax,"Not melanoma, cleared",ISIC_0029672,0,
+HAM_0004351,vidir_modern,"Not melanoma, cleared",ISIC_0034193,3,0.048038
+HAM_0007048,vidir_molemax,"Not melanoma, cleared",ISIC_0029284,3,0.000000
+HAM_0005912,vidir_molemax,"Not melanoma, cleared",ISIC_0027028,3,
+HAM_0004682,vidir_molemax,"Not melanoma, cleared",ISIC_0028474,3,0.021735
+HAM_0000627,vidir_modern,"Not melanoma, cleared",ISIC_0034019,4,0.139047
+HAM_0002270,vidir_molemax,"Not melanoma, cleared",ISIC_0031607,1,0.114176
+HAM_0006604,rosendahl,"Not melanoma, cleared",ISIC_0030821,0,0.039882
+HAM_0002283,vidir_molemax,"Not melanoma, cleared",ISIC_0028869,1,0.137484
+HAM_0005002,vidir_molemax,"Not melanoma, cleared",ISIC_0031869,4,0.000000
+HAM_0005996,vidir_molemax,"Not melanoma, cleared",ISIC_0031338,2,0.124231
+HAM_0000673,rosendahl,"Not melanoma, cleared",ISIC_0029659,2,0.125767
+HAM_0004737,vidir_molemax,"Not melanoma, cleared",ISIC_0027221,3,0.071165
+HAM_0005388,rosendahl,"Not melanoma, cleared",ISIC_0027815,1,0.896706
+HAM_0006543,rosendahl,"Not melanoma, cleared",ISIC_0026096,4,0.366579
+HAM_0004424,vidir_modern,"Not melanoma, cleared",ISIC_0033557,1,0.167880
+HAM_0006397,vidir_modern,"Not melanoma, cleared",ISIC_0029475,0,0.588103
+HAM_0001756,vidir_molemax,"Not melanoma, cleared",ISIC_0027484,1,0.253260
+HAM_0006492,vidir_molemax,"Not melanoma, cleared",ISIC_0031092,0,0.512011
+HAM_0003835,rosendahl,"Not melanoma, cleared",ISIC_0024412,4,0.306356
+HAM_0003904,vidir_modern,"Not melanoma, cleared",ISIC_0025871,4,0.167591
+HAM_0003928,vidir_molemax,"Not melanoma, cleared",ISIC_0031755,0,0.027888
+HAM_0006665,vidir_molemax,"Not melanoma, cleared",ISIC_0030775,2,0.000000
+HAM_0004652,vidir_molemax,"Not melanoma, cleared",ISIC_0024583,3,0.195666
+HAM_0007331,vidir_molemax,"Not melanoma, cleared",ISIC_0031752,0,0.296603
+HAM_0007449,vidir_molemax,"Not melanoma, cleared",ISIC_0025912,2,0.100608
+HAM_0006259,vidir_molemax,"Not melanoma, cleared",ISIC_0027785,2,0.015763
+HAM_0002574,vidir_modern,"Not melanoma, cleared",ISIC_0032666,4,0.280564
+HAM_0003706,vidir_molemax,"Not melanoma, cleared",ISIC_0028099,1,0.221341
+HAM_0005384,vidir_molemax,"Not melanoma, cleared",ISIC_0030072,1,0.120136
+HAM_0002446,vidir_molemax,"Not melanoma, cleared",ISIC_0028521,1,0.271639
+HAM_0000333,vidir_molemax,"Not melanoma, cleared",ISIC_0029098,1,0.325033
+HAM_0003742,vienna_dias,"Not melanoma, cleared",ISIC_0027150,2,0.390651
+HAM_0006289,vidir_molemax,"Not melanoma, cleared",ISIC_0031835,1,0.298145
+HAM_0003374,vidir_molemax,"Not melanoma, cleared",ISIC_0030265,4,0.004400
+HAM_0001233,vidir_molemax,"Not melanoma, cleared",ISIC_0029110,4,0.478754
+HAM_0006679,vidir_molemax,"Not melanoma, cleared",ISIC_0031267,4,0.206931
+HAM_0000989,vidir_molemax,"Not melanoma, cleared",ISIC_0028070,2,0.001045
+HAM_0003415,rosendahl,"Not melanoma, cleared",ISIC_0027789,1,0.267779
+HAM_0002805,vidir_molemax,"Not melanoma, cleared",ISIC_0031722,4,0.577405
+HAM_0002718,vidir_molemax,"Not melanoma, cleared",ISIC_0024316,2,0.267571
+HAM_0001676,vidir_molemax,"Not melanoma, cleared",ISIC_0031587,2,0.091663
+HAM_0003701,vidir_molemax,"Not melanoma, cleared",ISIC_0027191,3,
+HAM_0006398,rosendahl,"Not melanoma, cleared",ISIC_0027568,1,0.178422
+HAM_0007471,vidir_modern,"Not melanoma, cleared",ISIC_0032536,4,0.873016
+HAM_0005231,rosendahl,"Not melanoma, cleared",ISIC_0025247,1,
+HAM_0005187,vidir_molemax,"Not melanoma, cleared",ISIC_0029385,2,0.130882
+HAM_0000722,vidir_molemax,"Not melanoma, cleared",ISIC_0025875,4,0.000000
+HAM_0001523,vidir_molemax,"Not melanoma, cleared",ISIC_0028523,2,0.251631
+HAM_0006505,vidir_molemax,"Not melanoma, cleared",ISIC_0031343,1,0.239866
+HAM_0006519,vidir_molemax,"Not melanoma, cleared",ISIC_0025258,4,0.203503
+HAM_0001931,vidir_molemax,"Not melanoma, cleared",ISIC_0026755,3,0.891774
+HAM_0004624,rosendahl,"Not melanoma, cleared",ISIC_0028329,4,0.984375
+HAM_0006700,vidir_modern,"Not melanoma, cleared",ISIC_0032659,2,0.337366
+HAM_0006070,vidir_molemax,"Not melanoma, cleared",ISIC_0026833,4,0.009172
+HAM_0001997,vidir_molemax,"Not melanoma, cleared",ISIC_0029251,3,0.259739
+HAM_0000485,rosendahl,"Not melanoma, cleared",ISIC_0024959,2,0.043194
+HAM_0006816,vidir_molemax,"Not melanoma, cleared",ISIC_0026254,0,0.951455
+HAM_0002710,vidir_molemax,"Not melanoma, cleared",ISIC_0025241,3,
+HAM_0002289,vidir_molemax,"Not melanoma, cleared",ISIC_0032266,0,0.858027
+HAM_0003097,vidir_modern,"Not melanoma, cleared",ISIC_0033181,0,0.845007
+HAM_0007289,rosendahl,"Not melanoma, cleared",ISIC_0031263,0,
+HAM_0003777,vidir_modern,"Not melanoma, cleared",ISIC_0033118,0,0.377178
+HAM_0004372,rosendahl,"Not melanoma, cleared",ISIC_0026964,0,
+HAM_0007535,rosendahl,"Not melanoma, cleared",ISIC_0024829,3,0.984375
+HAM_0000885,vidir_molemax,"Not melanoma, cleared",ISIC_0025293,2,0.068203
+HAM_0004402,vidir_molemax,"Not melanoma, cleared",ISIC_0025397,1,0.240252
+HAM_0004244,vidir_molemax,"Not melanoma, cleared",ISIC_0032352,2,0.200210
+HAM_0007159,vidir_molemax,"Not melanoma, cleared",ISIC_0031637,1,0.053469
+HAM_0001381,rosendahl,"Not melanoma, cleared",ISIC_0028870,3,
+HAM_0001632,vidir_molemax,"Not melanoma, cleared",ISIC_0029132,1,0.248589
+HAM_0006884,rosendahl,"Not melanoma, cleared",ISIC_0029459,3,0.133195
+HAM_0000510,vidir_molemax,"Not melanoma, cleared",ISIC_0027342,1,0.614065
+HAM_0004432,vienna_dias,"Not melanoma, cleared",ISIC_0024529,3,0.280368
+HAM_0006139,vidir_molemax,"Not melanoma, cleared",ISIC_0025349,2,
+HAM_0001739,vidir_modern,"Not melanoma, cleared",ISIC_0032884,2,0.068221
+HAM_0001624,rosendahl,"Not melanoma, cleared",ISIC_0032277,0,0.213970
+HAM_0004999,vidir_molemax,"Not melanoma, cleared",ISIC_0027690,0,
+HAM_0001484,vidir_modern,"Not melanoma, cleared",ISIC_0032623,2,0.247427
+HAM_0000260,vidir_molemax,"Not melanoma, cleared",ISIC_0026436,2,0.022877
+HAM_0004136,vidir_molemax,"Not melanoma, cleared",ISIC_0029787,3,0.000000
+HAM_0001226,rosendahl,"Not melanoma, cleared",ISIC_0030636,3,0.620926
+HAM_0000230,vidir_modern,"Not melanoma, cleared",ISIC_0029720,4,0.065563
+HAM_0006689,vidir_molemax,"Not melanoma, cleared",ISIC_0024493,2,
+HAM_0005629,vidir_molemax,"Not melanoma, cleared",ISIC_0029317,2,0.030974
+HAM_0001909,vidir_molemax,"Not melanoma, cleared",ISIC_0025481,3,0.304668
+HAM_0006904,rosendahl,"Not melanoma, cleared",ISIC_0027281,2,0.311922
+HAM_0006464,rosendahl,"Not melanoma, cleared",ISIC_0025424,3,0.179352
+HAM_0002065,vidir_molemax,"Not melanoma, cleared",ISIC_0028776,0,0.359317
+HAM_0000336,rosendahl,"Not melanoma, cleared",ISIC_0028859,0,0.324955
+HAM_0004552,vidir_molemax,"Not melanoma, cleared",ISIC_0027593,0,0.840559
+HAM_0003662,rosendahl,"Not melanoma, cleared",ISIC_0028757,3,0.204569
+HAM_0007256,vidir_molemax,"Not melanoma, cleared",ISIC_0031480,2,0.225831
+HAM_0005463,vidir_modern,"Not melanoma, cleared",ISIC_0028411,2,0.194861
+HAM_0002168,vidir_molemax,"Not melanoma, cleared",ISIC_0028002,3,
+HAM_0000833,rosendahl,"Not melanoma, cleared",ISIC_0025719,3,0.313346
+HAM_0006148,vidir_modern,"Not melanoma, cleared",ISIC_0033987,2,0.281254
+HAM_0001365,vidir_molemax,"Not melanoma, cleared",ISIC_0026307,1,0.236193
+HAM_0007384,vidir_modern,"Not melanoma, cleared",ISIC_0032725,4,
+HAM_0002743,vidir_molemax,"Not melanoma, cleared",ISIC_0030439,1,0.353099
+HAM_0006759,vidir_molemax,"Not melanoma, cleared",ISIC_0030254,3,
+HAM_0006501,vidir_molemax,"Not melanoma, cleared",ISIC_0025873,0,0.984375
+HAM_0000033,vidir_molemax,"Not melanoma, cleared",ISIC_0031861,4,0.124436
+HAM_0005189,vidir_molemax,"Not melanoma, cleared",ISIC_0025762,2,0.772647
+HAM_0002635,vidir_molemax,"Not melanoma, cleared",ISIC_0029364,3,0.309571
+HAM_0004339,vidir_molemax,"Not melanoma, cleared",ISIC_0026332,1,0.136265
+HAM_0006115,rosendahl,"Not melanoma, cleared",ISIC_0025576,0,0.932688
+HAM_0002242,vidir_molemax,"Not melanoma, cleared",ISIC_0026511,1,0.914141
+HAM_0006118,rosendahl,"Not melanoma, cleared",ISIC_0026429,0,0.984375
+HAM_0000047,vidir_molemax,"Not melanoma, cleared",ISIC_0027810,2,0.193491
+HAM_0000281,vidir_molemax,"Not melanoma, cleared",ISIC_0030577,2,0.103476
+HAM_0003155,vidir_modern,"Not melanoma, cleared",ISIC_0028247,0,0.906440
+HAM_0000857,vidir_molemax,"Not melanoma, cleared",ISIC_0025229,0,
+HAM_0007000,vidir_molemax,"Not melanoma, cleared",ISIC_0026042,1,0.646489
+HAM_0001290,vidir_molemax,"Not melanoma, cleared",ISIC_0032263,0,0.060673
+HAM_0002294,vidir_molemax,"Not melanoma, cleared",ISIC_0025221,3,0.179977
+HAM_0000026,vidir_molemax,"Not melanoma, cleared",ISIC_0029325,3,
+HAM_0002319,rosendahl,"Not melanoma, cleared",ISIC_0026600,4,0.208736
+HAM_0006023,vidir_molemax,"Not melanoma, cleared",ISIC_0025002,2,0.083622
+HAM_0002995,vidir_molemax,"Not melanoma, cleared",ISIC_0028886,4,0.172656
+HAM_0007093,vidir_molemax,"Not melanoma, cleared",ISIC_0026858,0,
+HAM_0003712,vidir_molemax,"Not melanoma, cleared",ISIC_0024513,4,0.066507
+HAM_0007576,vidir_molemax,"Not melanoma, cleared",ISIC_0027115,3,0.115871
+HAM_0005728,rosendahl,"Not melanoma, cleared",ISIC_0025781,4,0.368814
+HAM_0002650,vidir_molemax,"Not melanoma, cleared",ISIC_0029742,1,0.093521
+HAM_0004084,rosendahl,"Not melanoma, cleared",ISIC_0025285,2,0.000000
+HAM_0002615,vidir_modern,"Not melanoma, cleared",ISIC_0033413,2,0.195384
+HAM_0005501,rosendahl,"Not melanoma, cleared",ISIC_0025711,1,0.875000
+HAM_0003058,rosendahl,"Not melanoma, cleared",ISIC_0028032,3,0.147569
+HAM_0003872,vidir_modern,"Not melanoma, cleared",ISIC_0028903,1,0.395199
+HAM_0002624,vidir_molemax,"Not melanoma, cleared",ISIC_0028282,0,0.404452
+HAM_0007185,vidir_molemax,"Not melanoma, cleared",ISIC_0025189,0,0.639827
+HAM_0005344,vidir_molemax,"Not melanoma, cleared",ISIC_0029383,4,0.137518
+HAM_0005126,vidir_modern,"Not melanoma, cleared",ISIC_0028822,1,0.386628
+HAM_0004505,rosendahl,"Not melanoma, cleared",ISIC_0029369,3,0.150010
+HAM_0002070,rosendahl,"Not melanoma, cleared",ISIC_0028659,4,0.930599
+HAM_0002990,vidir_molemax,"Not melanoma, cleared",ISIC_0028437,3,0.041451
+HAM_0002642,vidir_molemax,"Not melanoma, cleared",ISIC_0031467,1,0.035078
+HAM_0004303,vidir_modern,"Not melanoma, cleared",ISIC_0033737,0,0.420144
+HAM_0001822,vidir_molemax,"Not melanoma, cleared",ISIC_0031244,1,0.138473
+HAM_0006153,vidir_molemax,"Not melanoma, cleared",ISIC_0030749,0,0.377975
+HAM_0000484,vidir_molemax,"Not melanoma, cleared",ISIC_0024309,2,0.009149
+HAM_0005097,vidir_molemax,"Not melanoma, cleared",ISIC_0031018,4,-0.000000
+HAM_0006188,vidir_modern,"Not melanoma, cleared",ISIC_0024330,4,0.984375
+HAM_0004542,vidir_modern,"Not melanoma, cleared",ISIC_0024402,4,0.186183
+HAM_0004175,vidir_molemax,"Not melanoma, cleared",ISIC_0028806,4,0.179339
+HAM_0003702,vidir_molemax,"Not melanoma, cleared",ISIC_0029800,3,
+HAM_0001368,vidir_molemax,"Not melanoma, cleared",ISIC_0029445,2,0.004284
+HAM_0007627,rosendahl,"Not melanoma, cleared",ISIC_0026118,3,
+HAM_0002962,vidir_molemax,"Not melanoma, cleared",ISIC_0028331,2,0.158466
+HAM_0006712,vidir_molemax,"Not melanoma, cleared",ISIC_0025072,3,0.164059
+HAM_0000999,vidir_modern,"Not melanoma, cleared",ISIC_0026567,0,0.321359
+HAM_0004992,rosendahl,"Not melanoma, cleared",ISIC_0026132,3,0.665567
+HAM_0006872,rosendahl,"Not melanoma, cleared",ISIC_0024345,0,0.927357
+HAM_0003084,vidir_molemax,"Not melanoma, cleared",ISIC_0026191,3,
+HAM_0004650,vidir_molemax,"Not melanoma, cleared",ISIC_0028149,2,0.014099
+HAM_0001323,vidir_molemax,"Not melanoma, cleared",ISIC_0032087,1,0.199323
+HAM_0003789,vidir_modern,"Not melanoma, cleared",ISIC_0024915,1,0.477873
+HAM_0002830,vidir_molemax,"Not melanoma, cleared",ISIC_0025796,0,0.875000
+HAM_0001914,rosendahl,"Not melanoma, cleared",ISIC_0028702,1,
