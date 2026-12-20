@@ -213,3 +213,29 @@ questions. That picks 5, by one question. But with 5 the small model explained a
 and put a citation behind it. The rule had no limit on invented answers, which was a mistake, so 5 was dropped.
 Between 1 and 4 there is nearly nothing. 1 stayed because the models refuse a diagnosis on their own slightly more often
 with it. Azure answers the same number right with every prompt, so this choice does not favor it.
+
+## Neo4j against plain search
+
+**The settings were chosen on 30 practice questions, and that is few.** The first practice run saved every path that
+Neo4j walked. With those paths, eight bonuses for "words" and about 330 combinations for the graph were tried. Most of them
+used a copy of the walk in plain Python, after checking that it gives the same paths as Neo4j. So many tries on so few
+questions will make the practice result look better than it is. The test questions show what is left of it.
+
+| Setting | Tried | Chosen |
+|---|---|---|
+| "Words": bonus for holding the question's terms | 0.02 to 0.5 | 0.10, its best value |
+| Graph: the same bonus | 0 to 0.3 | 0.05 |
+| Graph: bonus for links | 0.02 to 0.3 | 0.08 |
+| Graph: closest passages it starts from | 1 to 7 | 3 |
+
+The graph's values are from the middle of the range that did best, not from one lucky spot. "Words" got its own best value, so
+that it is a fair opponent. How much each kind of link counts was set by hand before the first run and never changed.
+
+**One mistake in the term matching was fixed.** "Which stage is it" was read as "stage I", because the matching allowed a
+plural "s" after every name. Names with a last word of one or two letters now have no plural.
+
+**The code enforces the order.** The graph has its own tag, `graph-frozen-v1`. The run refuses to start if the test
+questions already existed at that tag, so they cannot be written first and the graph fitted to them.
+
+**The passages are drawn by lot, and skipping one needs a reason.** Every question starts from the next passage on the list.
+A passage that cannot carry a question, such as a list of links, is skipped, and the reason is kept in the same file.

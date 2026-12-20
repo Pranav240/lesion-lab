@@ -24,7 +24,11 @@ class Term:
     @cached_property
     def pattern(self) -> re.Pattern[str]:
         longest_first = sorted({self.name, *self.names}, key=len, reverse=True)
-        return re.compile(rf"(?<!\w)(?:{'|'.join(map(re.escape, longest_first))})(?:e?s)?(?!\w)")
+        # No plural after a short last word: "stage is" is not "stage i".
+        ways = [
+            re.escape(n) + ("(?:e?s)?" if len(n.split()[-1]) > 2 else "") for n in longest_first
+        ]
+        return re.compile(rf"(?<!\w)(?:{'|'.join(ways)})(?!\w)")
 
 
 @dataclass(frozen=True)

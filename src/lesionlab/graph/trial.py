@@ -17,6 +17,7 @@ from lesionlab.assistant.passages import Passage
 from lesionlab.assistant.questions import Fact, Question
 from lesionlab.assistant.rules import check_after
 from lesionlab.assistant.trial import is_right
+from lesionlab.config import SEED
 from lesionlab.evaluate.bootstrap import bootstrap
 from lesionlab.graph.search import SEARCHES, Library, Settings, pick, starts
 from lesionlab.graph.terms import FOLDER
@@ -50,6 +51,30 @@ def load(which: str, folder: Path = FOLDER) -> list[Question]:
     names = {"one": "one", "multi": "two"}
     old = [replace(q, kind=names[q.kind], id=q.id.replace(q.kind, names[q.kind])) for q in old]
     return [*old, *_read(folder / "practice.toml", ("chain",))]
+
+
+def drawn(kind: str, passages: list[Passage]) -> list[str]:
+    """The order in which passages must start the test questions of one type, drawn by lot."""
+    order = np.random.default_rng([SEED, KINDS.index(kind)]).permutation(len(passages))
+    return [passages[i].id for i in order]
+
+
+def draw_problems(passages: list[Passage], folder: Path = FOLDER) -> list[str]:
+    """Nobody may pick an easy passage: each drawn one is used, or skipped with a reason."""
+    raw, found = tomllib.loads((folder / "test.toml").read_text(encoding="utf-8")), []
+    for kind in KINDS:
+        rows, skipped = raw[kind], raw["skipped"].get(kind, [])
+        used = [r["drawn"] for r in rows]
+        seen = used + [pid for pid, _ in skipped]
+        if sorted(seen) != sorted(drawn(kind, passages)[: len(seen)]):
+            found.append(f"{kind}: the passages are not the first {len(seen)} that were drawn")
+        found += [f"{kind}: {pid} is skipped without a reason" for pid, why in skipped if not why]
+        found += [
+            f"{kind}-{n:02d} does not use {r['drawn']}"
+            for n, r in enumerate(rows, 1)
+            if not any(r["drawn"] in f["in"] for f in r["facts"])
+        ]
+    return found
 
 
 def problems(questions: list[Question], passages: list[Passage]) -> list[str]:

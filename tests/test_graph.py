@@ -38,6 +38,8 @@ def test_wrong_links_are_noticed():
         ("stage iii melanoma", "stage iii", True),
         ("stage iii melanoma", "stage ii", False),
         ("stages iiia and iiib", "stage iii", True),
+        ("which stage is it", "stage i", False),
+        ("stage i melanoma", "stage i", True),
         ("many biopsies", "biopsy", True),
         ("a tan", "suntan", True),
         ("an important result", "suntan", False),
@@ -52,6 +54,35 @@ def test_terms_are_matched_as_whole_words(text, name, expected):
 def test_practice_questions_fit_the_sources():
     assert [sum(q.kind == k for q in PRACTICE) for k in trial.KINDS] == [10, 10, 10]
     assert trial.problems(PRACTICE, TEXTS) == []
+
+
+def test_passages_are_drawn_by_lot_and_none_is_passed_over(tmp_path):
+    first = {k: trial.drawn(k, TEXTS)[:3] for k in trial.KINDS}
+    assert first["one"] != first["two"] != first["chain"]
+    assert sorted(trial.drawn("one", TEXTS)) == sorted(p.id for p in TEXTS)
+
+    def check(use, skip, why="only a heading"):
+        rows = "".join(
+            f"[[{k}]]\nask = '?'\ndrawn = '{first[k][use]}'\n"
+            f"facts = [{{ need = 'x', accept = 'x', in = ['{first[k][use]}'] }}]\n"
+            for k in trial.KINDS
+        )
+        skipped = "".join(f"{k} = [['{first[k][skip]}', '{why}']]\n" for k in trial.KINDS)
+        (tmp_path / "test.toml").write_text(f"{rows}[skipped]\n{skipped}", encoding="utf-8")
+        return trial.draw_problems(TEXTS, tmp_path)
+
+    assert check(use=1, skip=0) == []
+    assert len(check(use=1, skip=0, why="")) == 3
+    assert "not the first 2 that were drawn" in check(use=2, skip=0)[0]  # one was passed over
+
+
+@pytest.mark.skipif(not (terms.FOLDER / "test.toml").exists(), reason="not written yet")
+def test_locked_questions_fit_the_sources():
+    """Looks at the keys only. Nothing is searched here."""
+    asked = trial.load("test")
+    assert [sum(q.kind == k for q in asked) for k in trial.KINDS] == [40, 40, 40]
+    assert trial.problems(asked, TEXTS) == []
+    assert trial.draw_problems(TEXTS) == []
 
 
 def test_rare_terms_count_more():

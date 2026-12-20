@@ -24,6 +24,8 @@ class Lock:
     ledger: str
     frozen: tuple[str, ...] = ()  # code that must also be unchanged since the tag
     frozen_tag: str = ""  # for code that is finished after the plan: its own tag
+    written_after: tuple[str, ...] = ()  # files that must not exist yet when the code is frozen
+    written_tag: str = ""  # the tag that locks those files
 
 
 IMAGE_TEST = Lock(PLAN, PLAN_TAG, LEDGER)
@@ -39,13 +41,21 @@ ASSISTANT_TEST = Lock(
     ("src/lesionlab/assistant", "sources", "questions"),
     "assistant-frozen-v",
 )
-# The graph is frozen together with its questions, and so is everything both searches stand on.
+# The graph is frozen first, with everything its searches stand on. Its questions come after that.
 GRAPH_TEST = Lock(
     "docs/GRAPH_PLAN.md",
     "graph-plan-v",
     "results/graph/ledger.jsonl",
-    ("src/lesionlab/graph", "graph", "src/lesionlab/assistant", "sources"),
+    (
+        "src/lesionlab/graph",
+        "graph/terms.toml",
+        "graph/practice.toml",
+        "src/lesionlab/assistant",
+        "sources",
+    ),
     "graph-frozen-v",
+    ("graph/test.toml",),
+    "graph-questions-v",
 )
 
 
@@ -71,6 +81,8 @@ def open_test_set(repo: Path, reason: str | None = None, lock: Lock = IMAGE_TEST
         checks = [(lock.tag, (lock.plan,)), (lock.frozen_tag, lock.frozen)]
     else:
         checks = [(lock.tag, (lock.plan, *lock.frozen))]
+    if lock.written_tag:
+        checks.append((lock.written_tag, lock.written_after))
     newest = []
     for prefix, paths in checks:
         tags = _git(repo, "tag", "--list", f"{prefix}*", "--sort=-version:refname").splitlines()
@@ -82,6 +94,10 @@ def open_test_set(repo: Path, reason: str | None = None, lock: Lock = IMAGE_TEST
                 f"changed after it was tagged {tags[0]}: {changed.replace(chr(10), ', ')}"
             )
         newest.append(tags[0])
+    if lock.written_tag and _git(
+        repo, "ls-tree", "-r", "--name-only", newest[1], "--", *lock.written_after
+    ):
+        raise TestSetLocked(f"{', '.join(lock.written_after)} was there before {newest[1]}")
     if _git(repo, "status", "--porcelain"):
         raise TestSetLocked("commit or stash your changes first, so the result matches a commit")
     ledger = repo / lock.ledger
@@ -97,6 +113,7 @@ def open_test_set(repo: Path, reason: str | None = None, lock: Lock = IMAGE_TEST
         "commit": _git(repo, "rev-parse", "HEAD"),
         "plan": newest[0],
         **({"frozen": newest[1]} if lock.frozen_tag else {}),
+        **({"questions": newest[2]} if lock.written_tag else {}),
         "reason": reason or "first and planned use",
     }
     ledger.parent.mkdir(parents=True, exist_ok=True)

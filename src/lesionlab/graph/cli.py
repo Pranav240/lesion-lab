@@ -24,6 +24,8 @@ def cmd_search(args: argparse.Namespace) -> None:
     if wrong := terms.problems(names, links, texts) + trial.problems(asked, texts):
         raise SystemExit("\n".join(wrong))
     if args.set == "test":
+        if wrong := trial.draw_problems(texts):
+            raise SystemExit("\n".join(wrong))
         from lesionlab.evaluate.testlock import GRAPH_TEST, open_test_set
 
         print(open_test_set(REPO_ROOT, args.reason, GRAPH_TEST))
@@ -74,6 +76,12 @@ def cmd_report(args: argparse.Namespace) -> None:
     print(json.dumps(result, indent=1))
 
 
+def cmd_draw(args: argparse.Namespace) -> None:
+    """Show the passages that start the test questions, in the order drawn by lot."""
+    for kind in trial.KINDS:
+        print(kind, *trial.drawn(kind, passages.load())[: args.first])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="lesionlab-graph", description=__doc__)
     parser.add_argument("--out", type=Path, default=RESULTS, help="folder for results")
@@ -86,6 +94,9 @@ def main() -> None:
             p.add_argument("--reason", help="why the test set is opened again")
         if name == "ask":
             p.add_argument("--part", default="1/1", help="a share of the questions, such as 1/8")
+    p = sub.add_parser("draw", help=cmd_draw.__doc__)
+    p.set_defaults(run=cmd_draw)
+    p.add_argument("--first", type=int, default=50)
     args = parser.parse_args()
     args.run(args)
 

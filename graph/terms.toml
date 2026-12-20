@@ -147,7 +147,7 @@
 
 # --- this project: image model ---
 "ham10000" = { names = ["dataset"], explained = ["project-readme-24", "project-readme-10"] }
-"lesion id" = { names = [], explained = ["project-readme-10", "project-decisions-03"] }
+"lesion id" = { names = ["lesion ids"], explained = ["project-readme-10", "project-decisions-03"] }
 "duplicate check" = { names = ["duplicate", "twin", "sift", "small detail", "skin detail", "small skin detail"], explained = ["project-decisions-04", "project-readme-10"] }
 "split by lesion" = { names = ["random splitting", "image-level split", "random image split"], explained = ["project-decisions-01", "project-readme-10"] }
 "cross-validation" = { names = ["every fold", "per fold"], explained = ["project-readme-02", "project-readme-03"] }

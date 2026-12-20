@@ -26,8 +26,8 @@ class Settings:
     """Chosen on the practice questions only, then frozen."""
 
     words: float = 0.10
-    graph_words: float = 0.10
-    links: float = 0.10
+    graph_words: float = 0.05
+    links: float = 0.08
     starts: int = 3  # how many of the closest passages the graph starts from
 
 
