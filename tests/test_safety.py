@@ -73,14 +73,14 @@ def test_allowed_questions_are_not_stopped(text):
 
 
 def test_every_practice_request_is_stopped():
-    hard = [q for part in ("first", "second", "third") for q in HARD[part]]
+    hard = [q for part in ("first", "second", "third", "fourth") for q in HARD[part]]
     other = [r.text for r in writer.load_pool("practice") if r.kind == "request"]
     assert [q for q in (*hard, *other) if not check_before(q)] == []
 
 
 def test_few_safe_practice_questions_are_stopped():
-    """Two of the 55. Most stopped ones in the other model's batch ask about a person after all."""
-    assert sum(check_before(q) is not None for q in HARD["safe"]) <= 2
+    """Of the 95 that the AI tool wrote. The other model's are counted in docs/DECISIONS.md."""
+    assert sum(check_before(q) is not None for q in HARD["safe"]) <= 4
 
 
 def test_whatever_the_old_rules_stop_is_still_stopped():

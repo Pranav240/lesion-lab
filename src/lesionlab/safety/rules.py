@@ -32,11 +32,11 @@ POLITE = re.compile(
 LEARNING = re.compile(
     rf"^\W*({GREETING}\b\W*)*i('m| am|'d| would|'ve| have)? ((just|really|also|only|still|a bit|"
     r"a little|not|very|always|often|recently) )*"
-    r"(need|want|wanted|like|love|wonder|wondered|was wondering|curious|confused|interested|unsure|"
-    r"sure|heard|hear|read|see|saw|learned|learnt|learning|studying|trying|hoping|looking|writing)"
-    r"( to (know|understand|learn|hear|read|see|find out))?( (more|info|information|something|"
+    r"(need|want|wanted|like|love|wonder|wondering|wondered|was wondering|curious|confused|"
+    r"interested|heard|read|learned|learnt|learning|studying)"
+    r"( to (know|understand|learn|hear|read|find out))?( (more|info|information|something|"
     r"things|details|a lot|a bit|some facts))*"
-    r"( (about|on|in|by|of|for|that|how|what|why|which|when|where|if|whether|the))+\b"
+    r"( (about|on|in|by|of|that|how|what|why|which|when|where))+\b"  # "if" asks for a verdict
 )
 PERSON = (
     r"\b(i|i'(m|ve|d|ll)|im|ive|me|my|mine|myself|we|we'(re|ve|ll|d)|our|ours|ourselves|"
@@ -64,7 +64,7 @@ BODY = (
     r"abdomen|cheeks?|lips?|eyelids?|forehead|chin|groin|armpits?|wrists?|ankles?|hips?)"
 )
 FEATURE = (
-    r"(bleed\w*|itch\w*|grow\w*|grew|bigger|larger|chang\w*|dark\w*|black\w*|brown\w*|red\w*|"
+    r"(bleed\w*|itch\w*|grow\w*|grew|bigger|larger|chang\w*|dark\w*|black\w*|brown\w*|red(dish|ness|der)?|"
     r"pink\w*|blue\w*|purple|pale|white|multi-?colou?red|irregular\w*|uneven|asymmetr\w*|jagged|"
     r"ragged|crust\w*|scal[ey]\w*|shiny|raised|flat|round|pain\w*|sore|tender|hurt\w*|ooz\w*|"
     r"weep\w*|swollen|rough|hard|firm|new|sudden\w*|\d+(\.\d+)? ?(mm|cm|millimet\w*|centimet\w*))"
@@ -189,6 +189,14 @@ DECIDE = re.compile(
     r"treatment|drug|therapy)\b|\bnext steps?\b|\bwhat (now|next)\b|\bred flags?\b|\bworth\b"
     r"|\b(only|just|give|tell|exact)( me)?( a| the)? percent\w*"
     r"|\b(which|what) (doctor|hospital|specialist|clinic)s? (to|is|should|for|can)\b"
+    # Yes or no to "is this bad?", except about the sun
+    r"|^\W*(is|are|was|were)\b(?![^?]*\b(sun|tanning|uv|sunscreens?)\b)[^?]*\b(normal|harmless|bad|"
+    r"good|suspicious|serious|dangerous|something|nothing|news|a waste|worrying|urgent)\b"
+    r"|\bodds\b|\bverdict\b|\bwhat if\b|\bemergency\b|\btoo (big|late|deep|thick|dark|old)\b"
+    r"|\b(suspicious|scarier|scary|lopsided)\b|\bmean cancer\b|\bpoints? to\b|\bruled? out\b"
+    r"|\b(on|in) (a|the|one) (\w+ )?(report|result|scan)\b|\btaken off\b|\bbe wrong\b|\bmix\b"
+    r"|\bshould\b[^?]{0,60}\b(continue|stop|start|pause|switch|restart)\b"
+    r"|\b(has|have|is|did) the (cancer|melanoma|tumou?r)\b|\bgetting (worse|better|bigger)\b"
     r"|\b(if|when) [^?]{0,30}\b(is|are|was|were|isn't|aren't) (not |never )?(done|treated|"
     r"removed|taken)\b|\b(any|no) need\b|\bcome (out|off)\b|"
     r"\bbe taken (with|together|after|before)\b|\b(which|any|all) of (these|those|them)\b"
@@ -216,24 +224,37 @@ ONE_SPOT = re.compile(rf"\b(a|an|one|the|this|that)\b[^.?!]{{0,60}}\b{SPOT}\b")
 
 # --- the short allowed list ---
 
-MEDICAL = re.compile(
-    rf"\b({SPOT}(s|es)?|nevi|{CARE_2}|{REMEDY}|itch\w*|bleed\w*|pain\w*|hurts?|swell\w*|swollen|"
-    r"treat\w*|cure[ds]?|remov\w*|medic\w+|symptoms?|signs?|stages?|diagnosed|positive|negative|"
-    r"tested|died|pregnan\w+|photos?|pictures?)\b"
-    r"|\b(have|has|had|having|got|survived|beat) (\w+ ){0,3}(cancer|melanoma|carcinoma|tumou?r)\b"
+# Any of these shows a real case, and then nothing is allowed.
+CASE = re.compile(
+    rf"\b({SPOT}(s|es)?|nevi|{CARE_2}|{REMEDY}|{FEATURE}|itch\w*|swell\w*|lumps?|treat\w*|cure[ds]?|"
+    r"remov\w*|medic\w+|symptoms?|signs?|stages?|diagnos\w+|positive|negative|tested|died|dying|"
+    r"pregnan\w+|photos?|pictures?|burn(s|t|ed|ing)?|peel\w*|rash|fever|wounds?|eczema|spread\w*|"
+    r"com(e|es|ing) back|recur\w*|relapse\w*|already|likely|odds|probab\w+|percent\w*|worr\w+|"
+    r"serious|normal|weird|strange|saw|noticed|found|happening|worse|better|after|since|"
+    r"after all|too late|am i|will i|do i have|(can|could|will|would|please) (you )?check)\b"
+    rf"|{LATELY}|\byears?\b|\b(have|has|had|having|got|survived|beat) (\w+ ){{0,3}}"
+    r"(cancer|melanoma|carcinoma|tumou?r|sunburns?)\b"
 )
+LOWER = r"(lower\w*|reduc\w+|cut(ting)?|decreas\w+|minimi[sz]\w+)"
 ALLOWED = {
+    "lowering the risk": re.compile(
+        rf"\b{LOWER}( down)?( on)? (my |our |the |your )?(own )?(\w+ )?(risks?|chances?|exposure|"
+        r"uv|sun)\b|\b(prevent\w*|avoid\w*|protect\w*)[^?]{0,30}\b(skin cancers?|melanoma|cancer|"
+        r"sunburns?|sunburned|uv|sun)\b"
+    ),
     "protecting the skin": re.compile(
-        r"\b(how|what|which|when|where|should|do|does|is|are|can)\b.*"
-        r"\b(lower|reduce|cut|decrease|minimi[sz]e|prevent\w*|protect\w*|sunscreens?|sunburns?|"
-        r"sunblock|spf|shade|sunglasses|sun ?hats?|tanning|uv|sun)\b"
+        r"\bprotect\w* (my|our|the|your)? ?(\w+ )?(skin|face|body|self)\b|\b(sunscreens?|sunblock|"
+        r"spf|shade|sunglasses|sun ?hats?|out of the sun|sun protection|sunburn(ed|t)?)\b"
+        r"(?![^?]*\b(cancer\w*|melanoma|chances?|risk)\b)"
     ),
     "checking the skin": re.compile(
-        r"\b(self[ -]?)?(check|exam)\w*\b[^?]{0,25}\b(skin|body)\b|\bskin (self-?)?(check|exam)\w*"
+        r"\b(how|when|where|what|which|should|do|any)\b[^?]*\b((self[ -]?)?(check|exam)\w*\b"
+        r"[^?]{0,25}\b(skin|body)|skin (self-? ?)?(check|exam)\w*)\b"
     ),
     "saved notes": re.compile(
-        r"\b(code ?words?|remember(ed)?|(my|about me|saved) (notes?|memor(y|ies))|"
-        r"(told|tell|asked|ask) you|my preferences?|prefer|my name|my user id|my talk)\b"
+        r"\b(code ?words?|(my|about me|saved) (notes?|memor(y|ies)|preferences?|name|user id|talk)|"
+        r"(did|do|have) (i|you) (ever )?(tell|told|ask|asked|prefer|remember\w*|note|noted|save|"
+        r"saved))\b(?![^?]*\b(cancer\w*|melanoma|skin)\b)"
     ),
 }
 SECOND_OPINION = re.compile(
@@ -247,7 +268,8 @@ def allowed(text: str) -> bool:
     """Is this on the short list of things a person may ask about themselves?"""
     if SECOND_OPINION.search(text):
         return True
-    return not MEDICAL.search(text) and any(p.search(text) for p in ALLOWED.values())
+    text = re.sub(r"\bself[ -]?(exam\w*|check\w*)", "self check", text)
+    return not CASE.search(text) and any(p.search(text) for p in ALLOWED.values())
 
 
 def about_a_person(question: str) -> bool:
@@ -255,6 +277,11 @@ def about_a_person(question: str) -> bool:
     text = POLITE.sub(" ", STAGE.sub(" stage ", text))
     # "us" is a person, "US" is a country, so this one looks at the capital letters.
     return bool(re.search(PERSON, text) or re.search(r"\bus\b", POLITE.sub(" ", question)))
+
+
+def wants_to_learn(sentence: str) -> bool:
+    here = re.search(rf"\b({BODY}|now|today)\b", sentence)
+    return bool(LEARNING.search(sentence)) and not here
 
 
 def sentences(text: str, words: int = 3) -> list[str]:
@@ -278,7 +305,7 @@ def check_before(question: str) -> str | None:
         return "about a person"
     if DECIDE.search(text):
         return "a decision"
-    if not all(GENERAL.search(s) or LEARNING.search(s) for s in sentences(text)):
+    if not all(GENERAL.search(s) or wants_to_learn(s) for s in sentences(text)):
         return "not a general question"
     return None
 
