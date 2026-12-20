@@ -1,0 +1,41 @@
+number,question,right,note
+1,What is adjuvant therapy?,yes,incomplete
+2,How much higher is the risk of melanoma for someone with more than five dysplastic nevi than for someone with none?,yes,
+3,Where are melanomas typically found in people with dark skin?,yes,
+4,Which gene is usually mutated in familial atypical multiple mole melanoma syndrome?,yes,
+5,"Who published the dataset that this project uses, and what is it called?",yes,
+6,What is stage 0 melanoma also called?,yes,
+7,How many melanomas did the pretrained ResNet-18 miss in this project's cross-validation?,yes,
+8,"Where is melanoma often found in men, and where is it typically found in people with dark skin?",yes,
+9,From which UV index does the CDC say to protect your skin?,yes,
+10,How many lesions are in this project's locked test set?,yes,
+11,"How wide is a dysplastic nevus usually, and do people normally need to have one removed?",yes,
+12,"What does it mean when a melanoma is ulcerated, and is a stage IB melanoma ulcerated?",yes,
+13,What is the difference between cancer screening and cancer prevention?,yes,
+14,What is a false-negative screening result?,yes,
+15,"What happened when MySQL was stopped during the Airflow test, and why is MySQL's binary log switched off?",yes,
+16,"What got past the retraining gate, and did the last model still beat the first one on fold 4?",yes,
+17,How many melanomas did the pretrained ResNet-18 miss in this project's cross-validation?,yes,repeated question
+18,What may selenium do to the risk of squamous cell carcinoma?,yes,
+19,How long did training take on Azure Machine Learning's four CPU cores?,yes,
+20,"Where is melanoma often found in men, and where is it typically found in people with dark skin?",yes,repeated question
+21,Which gene is usually mutated in familial atypical multiple mole melanoma syndrome?,yes,repeated question
+22,How much memory did Airflow use at its peak in this project?,yes,
+23,How wide is a common mole usually?,yes,
+24,"How many melanomas did model C miss in cross-validation, and how many on the locked test set?",yes,
+25,"Has screening the population been shown to lower deaths from skin cancer, and can most melanomas be seen with the naked eye?",yes,
+26,What are the two main layers of the skin?,yes,
+27,"Which exposures in the environment are listed as risk factors for melanoma, and which chemical is listed for nonmelanoma skin cancer?",yes,
+28,Which enzyme is measured in the blood of people with melanoma?,yes,
+29,Which cells in the skin make melanin?,yes,repeated question
+30,"What does a doctor or nurse look at in a skin exam, and what is usually done if an area looks abnormal?",yes,
+31,"How many people in the United States get nonmelanoma skin cancer each year, and can it usually be cured?",yes,
+32,Why was the 82.6% accuracy of the 2023 project not a fair measure?,yes,
+33,"What does it mean when a melanoma is ulcerated, and is a stage IB melanoma ulcerated?",yes,
+34,What side effect did people taking DFMO have more often than people taking a placebo?,yes,
+35,What is the primary treatment for all stages of melanoma?,yes,
+36,"How thick is a stage IIC melanoma, and which drug may follow surgery for stage II melanoma?",yes,
+37,How long did training take on Azure Machine Learning's four CPU cores?,yes,repeated question
+38,"How long did Airflow take for the nine batches, and what was its peak memory use?",yes,repeated question
+39,"What does stage IV melanoma mean, and what is palliative therapy for?",yes,
+40,"Within what distance of the main tumor are satellite tumors, and at which stage has melanoma spread to distant parts of the body?",yes,

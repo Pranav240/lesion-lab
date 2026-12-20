@@ -1,0 +1,26 @@
+{
+ "agree": [
+  35,
+  40
+ ],
+ "must_agree": 36,
+ "code_can_be_trusted": false,
+ "code_says_right_hand_says_not": [],
+ "hand_says_right_code_says_not": [
+  12,
+  16,
+  19,
+  20,
+  33
+ ],
+ "right_by_hand": {
+  "azure": [
+   20,
+   20
+  ],
+  "local": [
+   20,
+   20
+  ]
+ }
+}

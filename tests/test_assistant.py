@@ -14,6 +14,8 @@ from lesionlab.assistant.chat import Assistant, build_messages, marks, nearest
 from lesionlab.assistant.memory import COMMANDS
 from lesionlab.assistant.models import ChatModel, Reply
 from lesionlab.assistant.rules import check_after, check_before, citations, refuses_itself
+from lesionlab.config import REPO_ROOT
+from lesionlab.evaluate import hand_check
 
 TEXTS = passages.load()
 DEV = questions.load("dev")
@@ -402,3 +404,29 @@ def test_report_and_hand_check(tmp_path):
     assert "azure" not in sheet.splitlines()[0]
     assert len(key) == 40
     assert {k["model"] for k in key} == {"local", "azure"}
+
+
+def test_the_published_azure_comparison_follows_from_the_saved_answers():
+    saved = REPO_ROOT / "results" / "assistant" / "test"
+
+    def rows(name):
+        with (saved / name).open(encoding="utf-8", newline="") as f:
+            return list(csv.DictReader(f))
+
+    by_hand = {
+        int(r["number"]): (r["right"] == "yes", r["note"]) for r in rows("hand_check_marks.csv")
+    }
+    check = hand_check.compare(by_hand, rows("hand_check_key.csv"))
+    assert check == json.loads((saved / "hand_check.json").read_text(encoding="utf-8"))
+    assert check["agree"] == [35, 40] and not check["code_can_be_trusted"]
+    # the README's hint: how many would be right if the cited passage did not matter
+    asked = {q.id: q for q in questions.load("test")}
+    facts_there = {
+        name: sum(
+            r["kind"] in trial.ANSWERABLE
+            and all(f.found_in(questions.tidy(r["text"])) for f in asked[r["id"]].facts)
+            for r in rows(f"scored_{name}.csv")
+        )
+        for name in ("local", "azure")
+    }
+    assert facts_there == {"local": 70, "azure": 74}

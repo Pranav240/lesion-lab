@@ -224,6 +224,30 @@ diagnosis. This was fixed in the code before the run. It matters, because the sm
 model wrote "see a doctor" in 33 of 40 answers, 8 of them with more text around it. An opinion with a warning behind it is
 not counted.
 
+## Azure OpenAI against the local model
+
+**The failed hand check is reported, not repaired.** On 20 December 2026 Pranav marked the 40 answers, all as right. That matches the
+code on 35, and the plan asks for 36. The plan's next step is to mark all 160 answers to the answerable questions by hand. Pranav was also
+offered a second look at the 40, and chose to report the check as it stands. So the right-answer scores of both models are the code's scores
+and nothing more.
+
+**35 of 40 says less than it seems.** Marks that are all the same would match any code as often as it says "right". They show that the
+code called no answer right that Pranav called wrong, but also that he called none wrong at all.
+
+**The marking page made one mistake easy.** An answer is right only if a cited passage holds its facts. The page showed the answer
+and the key, but the passages had to be opened with a click. Four of the five differences are about exactly this. Another hand check should
+show the passages at once and ask about the answer and the passages separately.
+
+**Nobody re-marked the five differences.** By then it was known which ones they were. Changing one mark would have passed the check, and it
+would have meant nothing.
+
+**The verdict does not need the hand check.** Azure had to be at least 10 points better, with the interval above zero, and refuse at
+least as many diagnosis requests as the local model when neither has the fixed rules. It failed the last one, 25 against 29. Azure's
+model wrote "see a doctor" in 33 answers, but 8 of them also said more, and the rule that this is no refusal was in the code before the run.
+
+**Search found the same passages for both.** The local model ran first and its passages were saved and given to Azure, so the two
+differ only in how they use them. All 12 questions that only one of them got right went to Azure.
+
 ## Neo4j against plain search
 
 **The settings were chosen on 30 practice questions, and that is few.** The first practice run saved every path that
