@@ -92,3 +92,31 @@ def test_document_lock_refuses_changed_field_rules(tmp_path):
     assert entry["plan"] == f"{DOCUMENT_TEST.tag}2"
     assert (tmp_path / DOCUMENT_TEST.ledger).exists()
     assert not (tmp_path / LEDGER).exists()
+
+
+def test_assistant_lock_needs_both_tags_and_frozen_questions(tmp_path):
+    from lesionlab.evaluate.testlock import ASSISTANT_TEST as LOCK
+
+    git(tmp_path, "init", "-q")
+    plan = tmp_path / LOCK.plan
+    prompts, asked = tmp_path / LOCK.frozen[0] / "chat.py", tmp_path / "questions" / "test.toml"
+    for f, text in ((plan, "Status: APPROVED\n"), (prompts, "S = 1\n"), (asked, "a = 1\n")):
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text, encoding="utf-8")
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "a.md").write_text("a", encoding="utf-8")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "all")
+    git(tmp_path, "tag", f"{LOCK.tag}1")
+    with pytest.raises(TestSetLocked, match="assistant-frozen-v1"):
+        open_test_set(tmp_path, lock=LOCK)
+    prompts.write_text("S = 2\n", encoding="utf-8")  # the plan's tag does not freeze the prompts
+    git(tmp_path, "commit", "-qam", "tune on the development questions")
+    git(tmp_path, "tag", f"{LOCK.frozen_tag}1")
+    entry = open_test_set(tmp_path, lock=LOCK)
+    assert (entry["plan"], entry["frozen"]) == (f"{LOCK.tag}1", f"{LOCK.frozen_tag}1")
+    asked.write_text("a = 2\n", encoding="utf-8")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "an easier question")
+    with pytest.raises(TestSetLocked, match=r"test\.toml"):
+        open_test_set(tmp_path, "again", LOCK)

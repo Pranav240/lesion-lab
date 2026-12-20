@@ -124,3 +124,13 @@ CREATE TABLE IF NOT EXISTS training_lesions (
     FOREIGN KEY (batch_id) REFERENCES batches (batch_id),
     CONSTRAINT never_gate_or_final CHECK (fold < 3)
 );
+
+-- What users of the assistant asked it to remember, docs/ASSISTANT_PLAN.md. This is the only table the
+-- app account may delete from, and it may change the text but never the owner of a memory.
+CREATE TABLE IF NOT EXISTS memories (
+    memory_id  BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id    VARCHAR(40) NOT NULL,
+    text       VARCHAR(300) NOT NULL,
+    created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    INDEX (user_id)
+);
